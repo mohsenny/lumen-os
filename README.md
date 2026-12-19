@@ -1,54 +1,62 @@
 # Lumen
 
-Lumen is an open design for an AI-first operating system, built on Linux. You talk to your computer and it does the work: the AI operates your apps through their own interfaces, out of sight, and you see the effect as it happens. Today it is a clickable prototype and a detailed blueprint, and we are looking for people to build the real thing with us.
+**An open design for an AI-first operating system, built on Linux.**
 
-<!-- DEMO: replace this comment with a demo video or GIF of the prototype, for example:
-![Lumen prototype: the citizenship application scenario](docs/media/demo.gif)
--->
-> **Demo video coming soon.** Until then, run the prototype locally (below).
+[![Code licence: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-blue.svg)](LICENSE)
+[![Docs licence: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
+[![Status: concept and prototype](https://img.shields.io/badge/status-concept%20and%20prototype-orange.svg)](#what-exists-today)
 
-## The core idea
+![The Lumen prototype: a morning summary of meetings and mail, spoken by the assistant](docs/images/hero.jpg)
 
-AI that operates apps is not new. Assistants such as ChatGPT, Claude, Gemini and Copilot already work with apps through structured interfaces, above all the Model Context Protocol (MCP): with Blender's own MCP server, an assistant builds a scene through Blender's Python API without a single click. Where no such interface exists, computer use reads the screen and clicks, on Mac and Windows today. Windows, Android and Apple are starting to build pieces of this into their systems.
+<!-- DEMO: replace the line below with a demo video or GIF of the prototype. -->
+> Demo video: coming soon. Until then, [try the prototype](#try-the-prototype).
 
-What Lumen adds is making that layer the operating system's own job, and the main way the computer is used. Lumen treats app capability interfaces as a first-class system service, wrapped in system-level sandboxing, per-activity permissions, snapshots and Rewind across every app, previews extracted by the system, and one assistant that is always present. The interface is built around the effect of the work (the photo changing, the form filling in, the model turning), not around app windows and menus. Elsewhere these pieces exist one at a time, per product or in preview, on systems whose interface is still built for hands and eyes.
+## What is Lumen
 
-Anything serious (paying, submitting, deleting) waits for your fingerprint or click. Every local change can be undone, system-wide. Touch the mouse and you are in control at once.
+You talk to your computer and it does the work. The AI operates your apps through their own interfaces, out of sight, and you see the effect as it happens: the photo changing, the form filling in, the model turning. Anything serious (paying, submitting, deleting) waits for your fingerprint or click. Every local change can be undone. Touch the mouse and you are in control at once.
 
-What makes it different:
+The main ideas:
 
 - **The AI is part of the system**, not an app: one voice, one memory, aware of what you look at and what is running.
-- **Activities, not windows**: each goal has a preview and a visible state in the activity bar.
-- **Apps run without their interface**, reached through the best interface each one offers (see below).
-- **Secrets the model never sees**: the Vault types passwords straight into the page or the app.
+- **Activities, not windows.** Each goal has a live preview and a visible state in the activity bar.
+- **Apps run without their interface**, reached through the best interface each one offers.
+- **Secrets the model never sees.** The Vault types passwords straight into the page or the app.
 - **Rewind** for every local change, in every app. What has left the computer (a sent message, a payment) cannot be rewound, and Lumen says so.
 
-### How Lumen talks to an app
+## Why
+
+AI that operates apps is not new. Assistants such as ChatGPT, Claude, Gemini and Copilot reach apps through structured interfaces, above all the [Model Context Protocol](https://modelcontextprotocol.io/specification/latest) (MCP). With [Blender's official MCP server](https://www.blender.org/lab/mcp-server/), for example, an assistant builds a scene through Blender's Python API without a single click. Where no such interface exists, [computer use](https://learn.chatgpt.com/docs/computer-use) reads the screen and clicks.
+
+What is missing is an operating system built around it. Today each assistant is added to a system whose main interface is windows, menus and a pointer. Each product has its own permissions, its own preview or none, and no shared undo.
+
+Lumen makes this layer the operating system's job: app interfaces as a system service, one sandbox model, per-activity permissions, snapshots and Rewind across every app, previews extracted by the system, and one assistant that is always present.
+
+Windows ([MCP registry and agent workspace](https://learn.microsoft.com/en-us/windows/ai/mcp/overview)), [Android](https://android-developers.googleblog.com/2026/02/the-intelligent-os-making-ai-agents.html) (AppFunctions and UI automation) and Apple ([App Intents and onscreen awareness](https://developer.apple.com/videos/play/wwdc2026/240/)) are each building parts of this into their own platforms, each controlled by one vendor. Lumen is the open, inspectable, cross-vendor reference that builds the whole idea on Linux, including an interface built around the effect of the work rather than around app windows.
+
+### How Lumen reaches an app
 
 Through the highest rung of a capability ladder that the app supports:
 
-1. **The app's own interface**: it ships an MCP server or a Lumen-native one. Best: fast and typed.
-2. **A wrapped scripting API**: Blender Python, LibreOffice UNO, Krita Python, GIMP Script-Fu, the Chrome DevTools Protocol, wrapped as an MCP server by Lumen or the community.
+1. **The app's own interface**: it ships an MCP server or a Lumen-native one. Fast and typed.
+2. **A wrapped scripting API**: Blender Python, LibreOffice UNO, Krita Python, GIMP Script-Fu, the Chrome DevTools Protocol.
 3. **The accessibility tree**: AT-SPI on Linux. Works without an API, but fragile.
 4. **Pixels**: computer use on a hidden virtual display. Slowest and least reliable.
-5. **You drive**: the full app, when nothing else is possible or allowed (DRM, terms that forbid automation).
+5. **You drive**: the full app, when nothing else is possible or allowed.
 
-The Lumen experience needs rung 1 or 2. Rungs 3 and 4 are fallbacks. That makes cooperation from app vendors a real risk, and the details are in [Engines and sandboxes](docs/blueprint/05-engines-and-sandboxes.md).
-
-The full picture is in the [proposal](docs/proposal.md) and the [blueprint](docs/blueprint/README.md).
+The Lumen experience needs rung 1 or 2. That makes vendor cooperation a real risk. The details, and what Lumen does when a vendor says no, are in [Engines and sandboxes](docs/blueprint/05-engines-and-sandboxes.md).
 
 ## What exists today
 
 | | Status |
 |---|---|
-| Proposal: vision, principles, decisions | Done. [docs/proposal.md](docs/proposal.md) |
-| Blueprint: one chapter per subsystem, with a Linux implementation approach | Draft, open for contributions. [docs/blueprint/](docs/blueprint/README.md) |
-| Clickable prototype: looks and behaves like the finished product, scripted, no AI calls | In progress. [prototype/](prototype/) |
-| The operating system itself | Not started. This is where we need you. |
+| [Proposal](docs/proposal.md): vision, principles, first decisions | Done |
+| [Blueprint](docs/blueprint/README.md): one chapter per subsystem, with a Linux implementation approach | Draft, open for contributions |
+| [Clickable prototype](prototype/): looks and behaves like the finished product, scripted, no AI calls | In progress |
+| The operating system itself | Not started |
 
-There is **no OS yet**. The prototype is a web app that shows what Lumen should feel like. The blueprint describes how to build it on Linux.
+There is no OS yet. The prototype is a web app that shows what Lumen should feel like. The blueprint describes how to build it on Linux.
 
-## Run the prototype
+## Try the prototype
 
 You need Node.js (a current LTS version) and npm.
 
@@ -58,35 +66,28 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:5300 and press **Space** to play the guided scenario. You can also click through freely. For the best effect, use full screen.
+Open http://127.0.0.1:5300 and press **Space** to play the guided scenario, or click through freely. Full screen works best. All data in the prototype is invented.
 
-All data in the prototype is invented.
+## The blueprint
 
-## How to help
+The [blueprint](docs/blueprint/README.md) is the living design. Each chapter covers one subsystem: what the person experiences, how it differs from today's systems, a concrete Linux implementation, open questions, and how to contribute. Decisions and open questions are collected in [chapter 14](docs/blueprint/14-open-questions-and-decisions.md).
 
-The highest-value open problems right now:
+## How to contribute
 
-1. **Boot into Lumen.** A Linux VM image that starts straight into a full-screen shell (milestone 1). [Roadmap](docs/blueprint/13-roadmap.md)
+The most useful open problems:
+
+1. **Boot into Lumen.** A Linux VM image that starts straight into a full-screen shell. [Roadmap](docs/blueprint/13-roadmap.md)
 2. **An app without its interface.** Blender on a hidden display, driven through its Python API, with only the viewport shown. [Engines](docs/blueprint/05-engines-and-sandboxes.md)
-3. **The capability bridge.** Conventions on top of the Model Context Protocol for effect classes, undo hooks and previews. [Engines](docs/blueprint/05-engines-and-sandboxes.md)
+3. **The capability bridge.** Conventions on top of MCP for effect classes, undo hooks and previews. [Engines](docs/blueprint/05-engines-and-sandboxes.md)
 4. **Is that sentence for Lumen?** Local addressee detection with an open microphone. [The Presence](docs/blueprint/02-presence.md)
 5. **An unforgeable yes.** The trusted path for confirmations. [Vault and the physical yes](docs/blueprint/09-vault-identity-physical-yes.md)
 6. **Prompt injection by design.** Keeping web content from steering the AI. [Security](docs/blueprint/12-security-and-threat-model.md)
 7. **Design.** The activity bar at scale, takeover and hand-back, the System view. [Activities](docs/blueprint/04-activities-and-previews.md)
 
-Every blueprint chapter ends with "How to contribute to this chapter". Start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions and ideas go to GitHub Discussions.
-
-## Project documents
-
-- [Blueprint](docs/blueprint/README.md): the living design.
-- [Proposal](docs/proposal.md): the original vision and decisions.
-- [CONTRIBUTING](CONTRIBUTING.md): how to contribute, the RFC process.
-- [GOVERNANCE](GOVERNANCE.md): who decides and how that grows.
-- [CODE OF CONDUCT](CODE_OF_CONDUCT.md).
-- [archive/](archive/README.md): early design explorations under the old name Halden.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Every blueprint chapter ends with a section on how to contribute to it. Design changes go through an RFC ([template](docs/rfcs/0000-template.md)). Questions and ideas go to GitHub Discussions. See also [GOVERNANCE.md](GOVERNANCE.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [archive](archive/README.md) of early explorations under the old name Halden.
 
 ## Licence
 
-<!-- LICENCE SENTENCE: this section is the only place in this file that states the licence. If the licence changes, change it here. -->
+<!-- LICENCE SENTENCE: this section is the only place in this file that states the licence. If the licence changes, change it here and in the badges above. -->
 Code is licensed under the [Apache License 2.0](LICENSE). Documentation, including the blueprint and the proposal, is licensed under [CC BY 4.0](LICENSE-docs). The name Lumen is not licensed under either; see [NOTICE](NOTICE).
 <!-- END LICENCE SENTENCE -->

@@ -10,7 +10,7 @@ Every chapter has the same shape:
 4. **Open questions**: what we do not know yet.
 5. **How to contribute**: the most useful things to do for this chapter.
 
-Where a chapter states something about a third-party product or project that we have not verified ourselves, it says so and marks it as an assumption. If you know better, a pull request that fixes it is one of the most useful contributions there is.
+Statements about third-party products and projects link to the vendor's or project's own source. Where a chapter states something we could not confirm from such a source, it marks it as an assumption. If you know better, a pull request that fixes it is one of the most useful contributions there is.
 
 ## Chapters
 
