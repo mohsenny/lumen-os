@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.win { position: absolute; border-radius: 12px; background: #141418; border: 1px solid var(--line2); box-shadow: 0 30px 80px rgba(0,0,0,0.55); overflow: hidden; }
+.win .tb { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #18181d; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--t2); }
+.win .tb .url { flex: 1; height: 26px; border-radius: 8px; background: #101014; border: 1px solid var(--line); display: flex; align-items: center; padding: 0 10px; color: var(--t2); }
+.win .tb .ctl { letter-spacing: 10px; color: var(--t3); }
+.video { height: 540px; position: relative; background:
+  radial-gradient(260px 170px at 58% 56%, #f3e6c9 0 40%, #e9d3a6 41% 60%, transparent 61%),
+  radial-gradient(330px 210px at 58% 58%, #fbfaf6 0 62%, #d9d4ca 63% 66%, transparent 67%),
+  radial-gradient(500px 300px at 30% 30%, #6b4a2c, transparent 70%),
+  linear-gradient(160deg, #3b2a1d, #1c1510 70%); }
+.video .noodle { position: absolute; left: 49%; top: 46%; width: 200px; height: 110px; border-radius: 50%; background: repeating-radial-gradient(ellipse at 50% 50%, #f0d590 0 3px, #e2c174 3px 6px, transparent 6px 9px); opacity: 0.95; }
+.video .basil { position: absolute; width: 26px; height: 14px; border-radius: 50% 0; background: #3f8a3a; }
+.prog { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); }
+.prog .t { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.25); }
+.prog .t b { display: block; height: 100%; width: 41%; background: #ef5a4f; border-radius: 4px; }
+.vinfo { padding: 16px 20px; }
+.notes { padding: 26px 30px; font-family: var(--serif); color: var(--ink); background: var(--paper); height: 100%; }
+.notes h3 { font: 600 20px var(--sans); margin-bottom: 4px; }
+.notes li { font-size: 14.5px; line-height: 1.75; margin-left: 18px; color: #34343b; }
+.fresh { background: rgba(108,110,245,0.1); border-left: 3px solid #6c6ef5; padding: 10px 14px; margin: 14px -14px 0; border-radius: 4px; }
+.toast { position: absolute; right: 40px; bottom: 102px; width: 430px; padding: 12px 14px; border-radius: 12px; background: #1c1c22; border: 1px solid var(--accb); font-size: 13px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); z-index: 3; }
+</style></head><body>
+<template id="stage">
+  <div class="win" style="left:34px;top:30px;width:1000px;height:792px">
+    <div class="tb"><span class="ctl">‹ ›</span><div class="url">clipstream.example/watch/pasta-from-scratch</div><span class="ctl">− □ ×</span></div>
+    <div class="video"><div class="noodle"></div><span class="basil" style="left:55%;top:50%;transform:rotate(20deg)"></span><span class="basil" style="left:61%;top:58%;transform:rotate(-30deg)"></span>
+      <div class="prog"><div class="t"><b></b></div><div class="row" style="justify-content:space-between;margin-top:8px;font-size:12.5px;color:#ddd"><span>▶ &nbsp; 07:40 / 22:02</span><span>CC &nbsp; ⚙ &nbsp; ⛶</span></div></div></div>
+    <div class="vinfo"><div style="font-size:18px;font-weight:600">Pasta from scratch: the only dough you need</div><div class="faint" style="margin-top:4px">Nonna's Kitchen · 1.2M views · 3 weeks ago</div>
+      <div class="row" style="margin-top:14px;gap:8px"><span class="chip">Chapters</span><span class="chip">03:12 Dough</span><span class="chip">07:40 Rolling</span><span class="chip">12:05 Sauce</span></div></div>
+  </div>
+  <div class="win" style="left:1060px;top:118px;width:560px;height:620px">
+    <div class="tb"><span style="color:var(--t1);font-weight:500">Recipes</span><span style="flex:1"></span><span class="ctl">− □ ×</span></div>
+    <div class="notes">
+      <h3>Recipes</h3><div class="meta" style="font:12px var(--sans);color:#8a8a92">Notes · 14 recipes</div>
+      <div class="fresh"><div style="font:600 15px var(--sans);margin-bottom:6px">Fresh pasta <span style="font:12px var(--sans);color:#6c6ef5">· added just now</span></div>
+        <ul><li>400 g type 00 flour</li><li>4 eggs, room temperature</li><li>Knead 10 min, rest 30 min under a bowl</li><li>Roll to setting 6, cut while dry</li></ul>
+        <div style="font:12px var(--sans);color:#8a8a92;margin-top:6px">From "Pasta from scratch", 03:12 to 07:40</div></div>
+      <div style="font:600 15px var(--sans);margin:18px 0 6px">Weeknight dal</div><ul><li>250 g red lentils</li><li>1 onion, 3 garlic cloves</li></ul>
+    </div>
+  </div>
+  <div class="toast"><div class="row"><span class="dot ok"></span><b>Saved to Recipes</b><span style="flex:1"></span><span class="faint">Undo</span></div><div class="muted" style="margin-top:4px">Converted cups to grams. The video keeps playing.</div></div>
+  <div class="bar"><span class="chip acc">This video</span><span class="txt typed">save the recipe to my notes, in grams</span><span class="go">↑</span></div>
+</template>
+<script>window.CFG = { focus: 'video', run: 'none', time: '19:41', needs: 0 };</script>
+<script src="shell.js"></script>
+</body></html>

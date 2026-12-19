@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.slide { width: 1060px; height: 596px; margin: 36px auto 0; padding: 46px 56px; position: relative; font-family: var(--sans); }
+.slide .k { font-size: 12px; color: #8a8a92; letter-spacing: 0.6px; text-transform: uppercase; }
+.slide .tt { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; margin: 6px 0 26px; color: #121216; }
+.bars { display: grid; grid-template-columns: 150px 1fr 70px; row-gap: 14px; align-items: center; font-size: 14px; color: #34343b; width: 640px; }
+.bars .tr { height: 22px; position: relative; border-left: 1px solid #d8d6d0; }
+.bars .b { height: 100%; background: #5b5de8; border-radius: 0 4px 4px 0; }
+.bars .b.grow { background: linear-gradient(90deg, #5b5de8, #9fa0ff); box-shadow: 0 0 14px rgba(91,93,232,0.5); }
+.bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+.side { position: absolute; right: 56px; top: 140px; width: 280px; font-size: 14px; color: #34343b; line-height: 1.55; }
+.side .f { margin-top: 12px; padding: 10px 12px; background: rgba(240,176,79,0.16); border-left: 3px solid #e0a03a; border-radius: 3px; font-size: 13px; }
+.cursor { position: absolute; display: flex; align-items: center; gap: 6px; font: 600 11.5px var(--sans); color: #fff; background: #5b5de8; padding: 3px 8px; border-radius: 6px 6px 6px 0; }
+.thumbs { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
+.th { width: 150px; height: 84px; border-radius: 6px; background: #f3f2ee; opacity: 0.9; position: relative; }
+.th::before { content: ""; position: absolute; left: 12px; top: 12px; width: 60%; height: 7px; border-radius: 3px; background: #cfcdc6; }
+.th::after { content: ""; position: absolute; left: 12px; top: 30px; right: 30px; bottom: 14px; border-radius: 3px; background: repeating-linear-gradient(#e3e1db 0 5px, transparent 5px 10px); }
+.th.on { outline: 2px solid var(--acc); outline-offset: 3px; }
+.th.empty { background: transparent; border: 1.5px dashed #3a3a44; }
+.th.empty::before, .th.empty::after { display: none; }
+/* run panel */
+.rph { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.rst { padding: 6px 10px; }
+.s { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 10px; border-radius: 10px; font-size: 13.5px; }
+.s .i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line2); margin-top: 1px; display: grid; place-items: center; font-size: 10px; }
+.s.done .i { border-color: var(--green); color: var(--green); background: rgba(83,207,140,0.12); }
+.s.now { background: var(--accd); }
+.s.now .i { border-color: var(--acc); box-shadow: 0 0 0 4px var(--accd); }
+.s .d { font-size: 12px; color: var(--t3); margin-top: 2px; }
+.s.q { color: var(--t3); }
+.you { margin: 6px 20px 0; padding: 10px 12px; border-radius: 10px; background: #1b1b21; border: 1px solid var(--line2); font-size: 13px; }
+.rpf { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); }
+</style></head><body>
+<template id="stage">
+  <div class="lenshead"><span class="nm">Board update, Q4</span><span class="chip">Draft</span><span class="faint">Deck · 6 slides · building live</span><span style="flex:1"></span><span class="chip">You can edit while it works</span></div>
+  <div class="paper slide">
+    <div class="k">Slide 4 of 6 · Revenue</div>
+    <div class="tt">Revenue by region, Q4</div>
+    <div class="bars">
+      <span>Germany</span><div class="tr"><div class="b" style="width:92%"></div></div><span class="v">18.4 m</span>
+      <span>Nordics</span><div class="tr"><div class="b" style="width:61%"></div></div><span class="v">12.2 m</span>
+      <span>Benelux</span><div class="tr"><div class="b" style="width:44%"></div></div><span class="v">8.8 m</span>
+      <span>Austria</span><div class="tr"><div class="b grow" style="width:23%"></div></div><span class="v">4.6 m</span>
+      <span style="color:#b5b5bb">Switzerland</span><div class="tr"></div><span class="v" style="color:#b5b5bb">…</span>
+    </div>
+    <div class="side">Germany is steady. <b>Nordics grew 14%</b>, driven by two new hospital contracts.<div class="f">Flag: Benelux fell 11% against Q3. Reason being checked.</div></div>
+    <div style="position:absolute;left:56px;bottom:34px;font-size:12px;color:#8a8a92">Source: Q4 sales sheet, EU tab, rows 2 to 9 · Q3 board deck, slide 4</div>
+    <div class="cursor" style="left:312px;top:250px">Halden · writing</div>
+  </div>
+  <div class="thumbs"><div class="th"></div><div class="th"></div><div class="th"></div><div class="th on"></div><div class="th empty"></div><div class="th empty"></div></div>
+  <div class="bar"><span class="chip acc">To: Board update</span><span class="txt">Steer it: say what to change, it adjusts at the next step</span><span class="go">↑</span></div>
+</template>
+<template id="run">
+  <div class="rph"><div class="row"><span class="dot run"></span><b style="font-size:15px">Board update</b><span style="flex:1"></span><span class="faint mono" style="font-size:12px">2:14</span></div>
+    <div class="row" style="margin-top:12px;gap:8px"><span class="btn" style="height:30px;font-size:12.5px">Pause</span><span class="btn red" style="height:30px;font-size:12.5px">Stop</span></div></div>
+  <div class="rst">
+    <div class="s done"><span class="i">✓</span><div>Read sales sheet and Q3 deck<div class="d">2 objects · 412 rows</div></div></div>
+    <div class="s done"><span class="i">✓</span><div>Compare Q3 with Q4<div class="d">3 moves over 10% found</div></div></div>
+    <div class="s now"><span class="i"></span><div>Rebuild the 6 slides<div class="d" style="color:#cfd0ff">Slide 4 of 6</div></div></div>
+    <div class="s q"><span class="i"></span><div>Flag big moves with a reason</div></div>
+    <div class="s q"><span class="i"></span><div>Check every figure has a source</div></div>
+  </div>
+  <div class="you"><div class="faint" style="font-size:11.5px;margin-bottom:3px">You, 2:02</div>"Use the EU figures, not global."<div style="color:#cfd0ff;font-size:12px;margin-top:4px">Taken in at slide 4. Slides 1 to 3 already used EU.</div></div>
+  <div class="rpf"><div class="eyebrow" style="margin-bottom:8px">This job can</div><div class="row" style="flex-wrap:wrap;gap:6px"><span class="chip">Read 2 objects</span><span class="chip">Write a draft</span><span class="chip">No sending</span><span class="chip">No internet</span></div></div>
+</template>
+<script>window.CFG = { focus: 'board', run: 'open', time: '09:13', over: { board: { a: 'slide 4 of 6' } } };</script>
+<script src="shell.js"></script>
+</body></html>

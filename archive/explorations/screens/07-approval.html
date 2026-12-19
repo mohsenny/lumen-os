@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.list { margin: 26px 28px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.em { height: 170px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); padding: 14px; font-size: 12.5px; color: var(--t2); }
+.card { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 820px; border-radius: 18px; background: #17171c; border: 1px solid var(--line2); box-shadow: 0 40px 110px rgba(0,0,0,0.75); z-index: 3; overflow: hidden; }
+.ch { padding: 22px 26px 16px; border-bottom: 1px solid var(--line); }
+.pay { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+.to { border-right: 1px solid var(--line); padding: 10px 0; }
+.to div { padding: 9px 20px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.to .on { background: #1f1f26; }
+.mail { padding: 20px 26px; font-size: 14px; line-height: 1.6; }
+.mail .m { font-size: 12.5px; color: var(--t3); margin-bottom: 12px; }
+.tbl { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 13px; }
+.tbl div { display: grid; grid-template-columns: 1fr 90px 90px; padding: 7px 12px; }
+.tbl .h { background: #1c1c22; color: var(--t3); font-size: 12px; }
+.cf { padding: 14px 26px; border-top: 1px solid var(--line); background: #141418; display: flex; align-items: center; gap: 10px; }
+</style></head><body>
+<template id="stage">
+  <div class="lenshead"><span class="nm">Renewal offers</span><span class="faint">12 drafts · checked against the 2027 price list</span></div>
+  <div class="list"><div class="em">Kessler Verpackung</div><div class="em">Mareo Logistics</div><div class="em">Teuber &amp; Sohn</div><div class="em">Alvar Components</div><div class="em">Rhein Kartonagen</div><div class="em">Lindqvist Metall</div></div>
+  <div class="dim"></div>
+  <div class="card">
+    <div class="ch"><div class="row"><span class="eyebrow">Leaves the company</span><span class="chip amber">Cannot be undone</span></div>
+      <div style="font-size:21px;font-weight:600;margin-top:8px">Send 12 renewal offers to 12 suppliers</div>
+      <div class="muted" style="font-size:13px;margin-top:4px">Exactly what will go out. Nordwerk and Baltic are held back, as you asked.</div></div>
+    <div class="pay">
+      <div class="to"><div class="on"><span class="dot ok"></span>Kessler Verpackung</div><div><span class="dot ok"></span>Mareo Logistics</div><div><span class="dot ok"></span>Teuber &amp; Sohn</div><div><span class="dot ok"></span>Alvar Components</div><div><span class="dot ok"></span>Rhein Kartonagen</div><div><span class="dot ok"></span>Lindqvist Metall</div><div class="faint">+ 6 more</div></div>
+      <div class="mail"><div class="m">To: m.kessler@kessler-verpackung.example · Attachment: Price schedule 2027.pdf</div>
+        Dear Mr Kessler,<br>thank you for a reliable year. Our offer for 2027 is attached. The two changes to your price schedule:
+        <div class="tbl"><div class="h"><span>Item</span><span>2026</span><span>2027</span></div><div><span>Folding box, size B</span><span>0.42</span><span>0.44</span></div><div><span>Print, 2 colours</span><span>0.08</span><span>0.08</span></div><div><span>Pallet delivery</span><span>96.00</span><span>99.50</span></div></div>
+      </div>
+    </div>
+    <div class="cf"><span class="faint" style="font-size:12.5px">Checks: prices match the approved list · recipients match signed contracts · no internal figures</span><span style="flex:1"></span><span class="btn ghost">Decline</span><span class="btn">Change</span><span class="btn primary">Send 12</span></div>
+  </div>
+</template>
+<template id="run">
+  <div style="padding:18px 20px;border-bottom:1px solid var(--line)"><div class="row"><span class="dot need"></span><b style="font-size:15px">Renewal offers</b></div><div class="faint" style="font-size:12.5px;margin-top:6px">Waiting for you since 08:51</div></div>
+  <div style="padding:14px 20px;font-size:13.5px;line-height:2.1"><div style="color:var(--green)">✓ <span style="color:var(--t1)">Draft 14 offers</span></div><div style="color:var(--green)">✓ <span style="color:var(--t1)">Check prices and recipients</span></div><div style="color:var(--green)">✓ <span style="color:var(--t1)">Hold back Nordwerk and Baltic</span></div><div style="color:var(--amber)">● <span style="color:var(--t1)">Send 12, after your OK</span></div></div>
+</template>
+<script>window.CFG = { focus: 'renew', run: 'open', time: '09:20' };</script>
+<script src="shell.js"></script>
+</body></html>

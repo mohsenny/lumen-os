@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.wrap { padding: 54px 72px 0; }
+.greet { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 30px; }
+.greet .h1 { font-size: 34px; }
+.away { margin-bottom: 26px; padding: 18px 22px; display: flex; gap: 40px; align-items: center; }
+.away .stat b { display: block; font-size: 26px; font-weight: 600; }
+.away .stat span { color: var(--t2); font-size: 12.5px; }
+.cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 20px; }
+.col h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--t2); }
+.item { padding: 16px 18px; margin-bottom: 12px; }
+.item .t { font-weight: 600; margin-bottom: 4px; }
+.item .d { color: var(--t2); font-size: 13px; margin-bottom: 12px; }
+.art { display: flex; gap: 14px; align-items: center; padding: 14px 16px; margin-bottom: 12px; }
+.thumb { width: 54px; height: 42px; border-radius: 8px; background: var(--s3); border: 1px solid var(--line); flex: none; position: relative; overflow: hidden; }
+.thumb.doc::before { content: ""; position: absolute; inset: 8px 10px; background: repeating-linear-gradient(to bottom, #3a3a44 0 2px, transparent 2px 6px); }
+.thumb.sheet::before { content: ""; position: absolute; inset: 6px; background: linear-gradient(90deg, transparent 32%, #33333c 32% 34%, transparent 34% 66%, #33333c 66% 68%, transparent 68%), repeating-linear-gradient(to bottom, #33333c 0 1px, transparent 1px 8px); }
+.thumb.render { background: radial-gradient(circle at 40% 40%, #8f90ff 0, #3c3d8a 35%, #17172a 70%); }
+.thumb.patch::before { content: ""; position: absolute; inset: 8px 8px; background: linear-gradient(#2f5c43 0 0) 0 0/70% 3px no-repeat, linear-gradient(#6b2f2f 0 0) 0 8px/55% 3px no-repeat, linear-gradient(#2f5c43 0 0) 0 16px/80% 3px no-repeat, linear-gradient(#3a3a44 0 0) 0 24px/40% 3px no-repeat; }
+.art .m { flex: 1; min-width: 0; }
+.art .m div:first-child { font-weight: 500; }
+.art .m div:last-child { font-size: 12px; color: var(--t3); }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Everywhere</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>3 running</span><span class="pill"><span class="dot need"></span>2 need you</span><span>Tue 15 Dec</span><span>09:12</span></div>
+
+<div class="wrap">
+  <div class="greet">
+    <div><div class="eyebrow" style="margin-bottom:8px">Good morning, Mohsen</div><div class="h1">Two things need your judgment. The rest is handled.</div></div>
+    <div class="row"><span class="chip">Focus: Q4 supplier review</span><span class="chip">Quiet until 11:00</span></div>
+  </div>
+
+  <div class="card away">
+    <div class="eyebrow" style="width:120px">While you were away</div>
+    <div class="stat"><b>11</b><span>runs finished and verified</span></div>
+    <div class="stat"><b>2</b><span>drafts queued for review</span></div>
+    <div class="stat"><b>1</b><span>drift fixed: price list out of sync</span></div>
+    <div class="stat"><b style="color:var(--bad)">1</b><span>run stopped: login to supplier portal expired</span></div>
+    <span class="sp" style="flex:1"></span><span class="btn">Open the night log</span>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h3><span class="dot need"></span>Needs you</h3>
+      <div class="card item">
+        <div class="row" style="justify-content:space-between"><div class="t">Send 14 renewal offers to suppliers</div><span class="chip warn">Cannot be undone</span></div>
+        <div class="d">Drafts checked against the new price list and each contract's notice period. 12 pass, 2 have a question.</div>
+        <div class="row"><span class="btn primary">Review the 14 emails</span><span class="btn">Later</span></div>
+      </div>
+      <div class="card item">
+        <div class="row" style="justify-content:space-between"><div class="t">Merge the invoice parser fix</div><span class="chip good">Tests pass</span></div>
+        <div class="d">Found while reconciling November invoices. 3 files changed, rollback ready.</div>
+        <div class="row"><span class="btn primary">See the diff</span><span class="btn">Later</span></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3><span class="dot run"></span>Running</h3>
+      <div class="card item">
+        <div class="t">Prepare the Q4 supplier review for Thursday</div>
+        <div class="d">Step 4 of 7: comparing delivery delays across 9 suppliers</div>
+        <div class="bar"><b style="width:58%"></b></div>
+      </div>
+      <div class="card item">
+        <div class="t">Watch the shared drive for signed contracts</div>
+        <div class="d">Always on. Last match 40 minutes ago.</div>
+        <div class="bar"><b style="width:100%;background:#3a3a55"></b></div>
+      </div>
+      <div class="card item">
+        <div class="t">Render 10 packaging variants</div>
+        <div class="d">6 of 10 done. 1 rejected by the size check.</div>
+        <div class="bar"><b style="width:60%"></b></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3><span class="dot ok"></span>Recently made</h3>
+      <div class="card art"><div class="thumb doc"></div><div class="m"><div>Q4 supplier review, draft 2</div><div>Report · from 214 emails, 3 sheets · 08:40</div></div></div>
+      <div class="card art"><div class="thumb sheet"></div><div class="m"><div>Delivery delays by supplier</div><div>Dataset · live, updates with new invoices</div></div></div>
+      <div class="card art"><div class="thumb render"></div><div class="m"><div>Packaging variant C</div><div>3D render · passed size and colour checks</div></div></div>
+      <div class="card art"><div class="thumb patch"></div><div class="m"><div>Invoice parser fix</div><div>Code change · waiting for you</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="intent"><span class="ph">What should be true when you come back?</span><span class="chip">Q4 supplier review</span><span class="go">↑</span></div>
+</body></html>

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.top { padding: 22px 32px 0; display: flex; align-items: center; gap: 14px; }
+.q { flex: 1; height: 46px; border-radius: 12px; background: var(--s1); border: 1px solid var(--line2); display: flex; align-items: center; padding: 0 16px; gap: 10px; font-size: 15px; }
+.tog { display: flex; background: var(--s1); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.tog span { padding: 7px 14px; border-radius: 8px; font-size: 13px; color: var(--t2); }
+.tog span.on { background: var(--s3); color: var(--t1); }
+.body { display: grid; grid-template-columns: 1fr 380px; gap: 22px; padding: 18px 32px 0; height: 800px; }
+.graph { position: relative; overflow: hidden; }
+.graph svg { position: absolute; inset: 0; }
+.node { position: absolute; transform: translate(-50%, -50%); background: var(--s2); border: 1px solid var(--line2); border-radius: 12px; padding: 9px 13px; font-size: 13px; white-space: nowrap; }
+.node .k { font-size: 10.5px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--t3); display: block; margin-bottom: 2px; }
+.node.c { background: #1d1d3a; border-color: var(--acc); padding: 14px 20px; font-size: 16px; font-weight: 600; box-shadow: 0 0 0 6px var(--acc-dim); }
+.legend { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 14px; font-size: 12px; color: var(--t3); }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.side .card { padding: 18px 20px; }
+.prov { font-size: 13px; }
+.prov .pr { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.prov .pr:last-child { border-bottom: 0; }
+.tree { font-family: var(--mono); font-size: 12.5px; color: var(--t2); line-height: 1.9; }
+.tree b { color: var(--t1); font-weight: 500; }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Memory</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>3 running</span><span class="pill"><span class="dot need"></span>1 needs you</span><span>Tue 15 Dec</span><span>09:31</span></div>
+
+<div class="top">
+  <div class="q"><span class="faint">⌕</span>Everything about Nordwerk since March, and who decided the price</div>
+  <div class="tog"><span class="on">Graph</span><span>Timeline</span><span>As folders</span></div>
+</div>
+
+<div class="body">
+  <div class="card graph">
+    <svg width="100%" height="100%">
+      <g stroke="#3a3a48" stroke-width="1.5" fill="none">
+        <line x1="50%" y1="48%" x2="20%" y2="18%"/><line x1="50%" y1="48%" x2="50%" y2="12%"/><line x1="50%" y1="48%" x2="80%" y2="18%"/>
+        <line x1="50%" y1="48%" x2="84%" y2="50%"/><line x1="50%" y1="48%" x2="78%" y2="80%"/><line x1="50%" y1="48%" x2="48%" y2="86%"/>
+        <line x1="50%" y1="48%" x2="18%" y2="78%"/><line x1="50%" y1="48%" x2="15%" y2="48%"/>
+        <line x1="20%" y1="18%" x2="50%" y2="12%" stroke-dasharray="4 4"/><line x1="78%" y1="80%" x2="84%" y2="50%" stroke-dasharray="4 4"/>
+      </g>
+      <g stroke="#8f90ff" stroke-width="2" fill="none"><line x1="50%" y1="48%" x2="80%" y2="18%"/><line x1="80%" y1="18%" x2="84%" y2="50%"/></g>
+    </svg>
+    <div class="node c" style="left:50%;top:48%"><span class="k">Organisation</span>Nordwerk GmbH</div>
+    <div class="node" style="left:20%;top:18%"><span class="k">Contract</span>Frame agreement 2024 to 2026</div>
+    <div class="node" style="left:50%;top:12%"><span class="k">Person</span>Petra Hartmann, purchasing</div>
+    <div class="node" style="left:80%;top:18%;border-color:#5e5fd0"><span class="k">Decision</span>Price +4.5% agreed, 3 Nov</div>
+    <div class="node" style="left:84%;top:50%;border-color:#5e5fd0"><span class="k">Meeting</span>Call with finance, 3 Nov</div>
+    <div class="node" style="left:78%;top:80%"><span class="k">Invoices</span>41 this year, 2 above list</div>
+    <div class="node" style="left:48%;top:86%"><span class="k">Shipments</span>63, 38 late days in Q4</div>
+    <div class="node" style="left:18%;top:78%"><span class="k">Emails</span>214 threads</div>
+    <div class="node" style="left:15%;top:48%"><span class="k">Report</span>Q4 supplier review</div>
+    <div class="legend"><span>Solid: stated in a source</span><span>Dashed: inferred, needs a check</span><span style="color:#c9c9ff">Highlighted: answers your question</span></div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px">Answer</div>
+      <div style="font-size:14.5px;line-height:1.55">The 4.5% increase was agreed by <b>Jonas Weber (finance)</b> on a call with Nordwerk on 3 November. It was confirmed in writing the same day.</div>
+    </div>
+    <div class="card prov">
+      <div class="eyebrow" style="margin-bottom:6px">Where this comes from</div>
+      <div class="pr"><span class="faint">Email</span><span>“Confirming 4.5% as discussed”, J. Weber, 3 Nov 16:12</span></div>
+      <div class="pr"><span class="faint">Meeting</span><span>Calendar entry and call notes, 3 Nov 14:00</span></div>
+      <div class="pr"><span class="faint">Sheet</span><span>Approved prices 2027, row 18, edited 4 Nov</span></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px">The same data, as folders</div>
+      <div class="tree">
+        <b>Suppliers/</b><br>
+        &nbsp;&nbsp;<b>Nordwerk/</b><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Contracts/ <span class="faint">(1)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Invoices/2026/ <span class="faint">(41)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Decisions/ <span class="faint">(3)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Mail/ <span class="faint">(214)</span>
+      </div>
+      <div class="faint" style="font-size:12px;margin-top:10px">Generated on request. Nothing is stored twice.</div>
+    </div>
+  </div>
+</div>
+<div class="intent"><span class="ph">Ask about anything you have seen, sent or made</span><span class="go">↑</span></div>
+</body></html>

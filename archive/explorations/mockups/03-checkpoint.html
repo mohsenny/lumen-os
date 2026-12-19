@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.dim { position: absolute; inset: 38px 0 0 0; background: rgba(5,5,8,0.62); }
+.ghost { position: absolute; inset: 64px 32px 0; opacity: 0.25; }
+.ghost .card { height: 200px; margin-bottom: 18px; }
+.sheet { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 1240px; height: 820px; background: var(--s1); border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 40px 120px rgba(0,0,0,0.7); display: grid; grid-template-columns: 330px 1fr; overflow: hidden; }
+.list { border-right: 1px solid var(--line); padding: 20px 0; }
+.list .hd { padding: 0 20px 14px; }
+.li { padding: 11px 20px; display: flex; gap: 10px; align-items: center; font-size: 13.5px; }
+.li.sel { background: var(--s3); }
+.li .nm { flex: 1; }
+.main { display: flex; flex-direction: column; }
+.mh { padding: 22px 28px 16px; border-bottom: 1px solid var(--line); }
+.mail { padding: 20px 28px; font-size: 14px; line-height: 1.6; color: var(--t1); }
+.mail .meta { font-size: 12.5px; color: var(--t3); margin-bottom: 14px; }
+.diff { margin: 4px 28px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: 12.5px; }
+.diff .r { display: grid; grid-template-columns: 26px 1fr 120px 120px; padding: 7px 12px; }
+.diff .r.h { background: var(--s2); color: var(--t3); font-family: var(--sans); font-size: 12px; }
+.diff .del { background: rgba(242,112,106,0.09); color: #f3b0ac; }
+.diff .add { background: rgba(79,209,139,0.09); color: #a6e9c4; }
+.checks { margin: 18px 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ck { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; background: var(--s2); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.ck .s { font-weight: 700; width: 16px; }
+.foot { margin-top: auto; padding: 16px 28px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+.warnbox { flex: 1; font-size: 12.5px; color: #f5cd8c; display: flex; gap: 8px; align-items: center; }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Q4 supplier review</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>3 running</span><span class="pill"><span class="dot need"></span>2 need you</span><span>Tue 15 Dec</span><span>09:20</span></div>
+<div class="ghost"><div class="card"></div><div class="card"></div><div class="card"></div></div>
+<div class="dim"></div>
+
+<div class="sheet">
+  <div class="list">
+    <div class="hd"><div class="eyebrow" style="margin-bottom:6px">Checkpoint</div><div class="h2">Send 14 renewal offers</div><div class="faint" style="font-size:12.5px;margin-top:4px">12 ready · 2 with a question</div></div>
+    <div class="li sel"><span class="dot need"></span><span class="nm">Nordwerk GmbH</span><span class="chip warn">Question</span></div>
+    <div class="li"><span class="dot need"></span><span class="nm">Baltic Freight</span><span class="chip warn">Question</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Kessler Verpackung</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Mareo Logistics</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Teuber &amp; Sohn</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Alvar Components</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Rhein Kartonagen</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Lindqvist Metall</span></div>
+    <div class="li"><span class="dot ok"></span><span class="nm">Oster Freight</span></div>
+    <div class="li faint">+ 5 more</div>
+  </div>
+  <div class="main">
+    <div class="mh"><div class="row" style="justify-content:space-between"><div class="h2">Nordwerk GmbH: renewal offer</div><span class="chip">Dry run: nothing sent yet</span></div>
+      <div class="faint" style="font-size:12.5px;margin-top:6px">Question for you: their notice period ends 31 Dec. The new price is 4.5% higher. Send now, or hold until the late-delivery talk on Thursday?</div></div>
+    <div class="mail">
+      <div class="meta">To: einkauf@nordwerk.example · From: you · Attachment: Price schedule 2027.pdf</div>
+      Dear Ms Hartmann,<br>thank you for the cooperation this year. Please find our renewal offer for 2027 attached. The changes to the price schedule are below. We would also like to discuss delivery times when we meet on Thursday.
+    </div>
+    <div class="diff">
+      <div class="r h"><span></span><span>Item</span><span>2026</span><span>2027</span></div>
+      <div class="r del"><span>−</span><span>Pallet freight, zone 2</span><span>118.00</span><span></span></div>
+      <div class="r add"><span>+</span><span>Pallet freight, zone 2</span><span></span><span>123.30</span></div>
+      <div class="r del"><span>−</span><span>Express surcharge</span><span>42.00</span><span></span></div>
+      <div class="r add"><span>+</span><span>Express surcharge</span><span></span><span>44.00</span></div>
+      <div class="r"><span></span><span class="faint">Storage per pallet, per week</span><span class="faint">6.80</span><span class="faint">6.80</span></div>
+    </div>
+    <div class="checks">
+      <div class="ck"><span class="s" style="color:var(--good)">✓</span><div>Prices match the finance-approved list for 2027</div></div>
+      <div class="ck"><span class="s" style="color:var(--good)">✓</span><div>Recipient is the contact on the signed contract</div></div>
+      <div class="ck"><span class="s" style="color:var(--good)">✓</span><div>No internal figures or other suppliers mentioned</div></div>
+      <div class="ck"><span class="s" style="color:var(--warn)">!</span><div>Sent before Thursday's meeting about late deliveries</div></div>
+    </div>
+    <div class="foot">
+      <div class="warnbox"><span class="dot need"></span>Sending email cannot be undone. Everything else in this run can be rolled back.</div>
+      <span class="btn">Hold until Friday</span><span class="btn">Edit</span><span class="btn primary">Approve 12, ask me about 2</span>
+    </div>
+  </div>
+</div>
+</body></html>

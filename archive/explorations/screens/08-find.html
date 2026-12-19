@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.under { width: 860px; height: 900px; margin: 26px auto 0; }
+.find { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); width: 1240px; height: 860px; border-radius: 18px; background: #16161b; border: 1px solid var(--line2); box-shadow: 0 40px 120px rgba(0,0,0,0.75); z-index: 3; display: flex; flex-direction: column; overflow: hidden; }
+.q { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); font-size: 19px; }
+.ans { padding: 16px 22px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; display: flex; gap: 14px; }
+.fac { padding: 12px 22px; display: flex; gap: 8px; border-bottom: 1px solid var(--line); }
+.body { flex: 1; display: grid; grid-template-columns: 1fr 470px; min-height: 0; }
+.res { padding: 10px; overflow: hidden; }
+.r { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px; border-radius: 12px; }
+.r.on { background: #1e1e25; box-shadow: inset 0 0 0 1px #2c2c35; }
+.r .ic { width: 40px; height: 48px; border-radius: 6px; background: #f3f2ee; position: relative; }
+.r .ic::after { content: ""; position: absolute; inset: 9px 8px; background: repeating-linear-gradient(#cfcdc6 0 2px, transparent 2px 6px); }
+.r .ic.mail { background: #2a2a33; }
+.r .ic.mail::after { background: none; border: 2px solid #55555f; inset: 14px 9px; border-radius: 2px; }
+.r .tt { font-weight: 600; font-size: 14px; }
+.r .sn { color: var(--t2); font-size: 13px; margin-top: 2px; }
+.r .why { color: #b9baff; font-size: 12px; margin-top: 6px; }
+.pv { border-left: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.mini { height: 330px; padding: 26px 30px; overflow: hidden; }
+.mini h1 { font-size: 20px; }
+.mini p { font-size: 12.5px; line-height: 1.6; }
+.vers div { display: grid; grid-template-columns: 70px 1fr; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+</style></head><body>
+<template id="stage">
+  <div class="paper under" style="padding:58px 84px"><h1>Q4 supplier review</h1></div>
+  <div class="dim"></div>
+  <div class="find">
+    <div class="q"><span class="faint">⌕</span><span>the pricing proposal Anna sent in October, with my comments</span><span style="flex:1"></span><span class="kbd">Esc</span></div>
+    <div class="ans"><span class="eyebrow" style="padding-top:3px">Answer</span><div>Anna Berg sent <b>Pricing proposal 2027, v2</b> on 14 October. You commented on it twice, on 16 October. A v3 exists from 2 November that you have not opened.</div></div>
+    <div class="fac"><span class="chip acc">Document</span><span class="chip acc">From Anna Berg</span><span class="chip">October</span><span class="chip">Any job</span><span class="chip">Made by people</span><span class="chip">Made by Halden</span></div>
+    <div class="body">
+      <div class="res">
+        <div class="r on"><span class="ic"></span><div><div class="tt">Pricing proposal 2027, v2</div><div class="sn">"…we propose a 4.5% increase for zone 2 freight and a flat express surcharge…"</div><div class="why">Matches: from Anna, 14 Oct, 2 comments by you</div></div></div>
+        <div class="r"><span class="ic"></span><div><div class="tt">Pricing proposal 2027, v3</div><div class="sn">Same document, revised after the 3 Nov call. Not opened by you.</div><div class="why">Newer version of the top result</div></div></div>
+        <div class="r"><span class="ic mail"></span><div><div class="tt">"Proposal attached, happy to discuss"</div><div class="sn">Email from Anna Berg, 14 Oct 16:02, with v2 attached</div><div class="why">Where v2 came from</div></div></div>
+        <div class="r"><span class="ic"></span><div><div class="tt">Q4 supplier review</div><div class="sn">Quotes the 4.5% figure from v2 in the summary</div><div class="why">Uses this proposal as a source</div></div></div>
+      </div>
+      <div class="pv">
+        <div class="paper mini"><div class="meta">v2 · 14 Oct · 6 pages</div><h1 style="margin:8px 0 10px">Pricing proposal 2027</h1><p>We propose a 4.5% increase for zone 2 pallet freight and a flat express surcharge of 44.00 per shipment, effective 1 January 2027. <span class="flag">Your comment: "Check this against the Nordwerk frame agreement first."</span></p><p style="margin-top:8px">Storage rates stay unchanged.</p></div>
+        <div class="vers"><div><span class="faint">v3</span><span>2 Nov · Anna Berg · after the call</span></div><div><span class="faint">v2</span><span>14 Oct · Anna Berg · your 2 comments</span></div><div><span class="faint">v1</span><span>2 Oct · Anna Berg · internal draft</span></div></div>
+        <div class="row"><span class="btn primary">Open</span><span class="btn">Open v3 beside it</span><span class="btn ghost">Add to bar</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>window.CFG = { focus: 'q4', time: '11:30' };</script>
+<script src="shell.js"></script>
+</body></html>

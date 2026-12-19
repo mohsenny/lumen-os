@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.sheet { margin: 22px 28px 0; height: 820px; overflow: hidden; border-radius: 10px; font-family: var(--sans); }
+.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; color: #2a2a30; }
+.grid th { position: sticky; top: 0; background: #f1f0ec; color: #6a6a72; font-weight: 500; text-align: left; padding: 10px 14px; border-bottom: 1px solid #dedcd5; border-right: 1px solid #e8e6e0; }
+.grid td { padding: 9px 14px; border-bottom: 1px solid #ecebe6; border-right: 1px solid #f0efea; font-variant-numeric: tabular-nums; }
+.grid .rn { color: #a9a9b0; width: 44px; text-align: right; background: #f6f5f1; }
+.grid .sel { background: rgba(108,110,245,0.09); }
+.grid th.sel { background: #e3e3fb; color: #3d3fb8; }
+.grid .ghost { color: #5b5de8; font-style: italic; background: rgba(108,110,245,0.05); }
+.grid th.ghost { color: #5b5de8; font-style: normal; background: #ecebfb; }
+.grid .mine { background: #fff7e6; color: #1d1d22; font-style: normal; position: relative; box-shadow: inset 0 0 0 2px #e0a03a; }
+.tag { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 600 10px var(--sans); background: #e0a03a; color: #fff; padding: 1px 5px; border-radius: 4px; }
+.hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 92px; display: flex; gap: 14px; align-items: center; font-size: 12.5px; color: var(--t2); background: rgba(20,20,25,0.92); border: 1px solid var(--line2); border-radius: 99px; padding: 7px 16px; z-index: 3; }
+</style></head><body>
+<template id="stage">
+  <div class="lenshead"><span class="nm">Supplier invoices 2026</span><span class="faint">Table · 48 rows · edited by you 2 min ago</span><span style="flex:1"></span><span class="chip">Version 14</span><span class="chip">Export .xlsx</span></div>
+  <div class="paper sheet">
+    <table class="grid">
+      <tr><th class="rn"></th><th>Invoice</th><th>Supplier</th><th>Month</th><th class="sel">Amount (USD)</th><th class="ghost">Amount (EUR) · suggested</th><th>Status</th></tr>
+      <tr><td class="rn">1</td><td>INV-2201</td><td>Nordwerk GmbH</td><td>Jan</td><td class="sel">48,200.00</td><td class="ghost">46,380.04</td><td>Paid</td></tr>
+      <tr><td class="rn">2</td><td>INV-2202</td><td>Baltic Freight</td><td>Jan</td><td class="sel">12,940.50</td><td class="ghost">12,451.94</td><td>Paid</td></tr>
+      <tr><td class="rn">3</td><td>INV-2214</td><td>Mareo Logistics</td><td>Feb</td><td class="sel">31,005.00</td><td class="ghost">28,627.92</td><td>Paid</td></tr>
+      <tr><td class="rn">4</td><td>INV-2219</td><td>Kessler Verpackung</td><td>Feb</td><td class="sel">7,480.00</td><td class="mine">6,900.00<span class="tag">You</span></td><td>Paid</td></tr>
+      <tr><td class="rn">5</td><td>INV-2231</td><td>Baltic Freight</td><td>Mar</td><td class="sel">18,220.75</td><td class="ghost">16,793.67</td><td>Paid</td></tr>
+      <tr><td class="rn">6</td><td>INV-2240</td><td>Nordwerk GmbH</td><td>Mar</td><td class="sel">52,900.00</td><td class="ghost">48,757.66</td><td>Disputed</td></tr>
+      <tr><td class="rn">7</td><td>INV-2252</td><td>Teuber &amp; Sohn</td><td>Apr</td><td class="sel">9,315.00</td><td class="ghost">8,623.95</td><td>Paid</td></tr>
+      <tr><td class="rn">8</td><td>INV-2266</td><td>Alvar Components</td><td>Apr</td><td class="sel">22,610.40</td><td class="ghost">20,931.37</td><td>Paid</td></tr>
+      <tr><td class="rn">9</td><td>INV-2271</td><td>Rhein Kartonagen</td><td>May</td><td class="sel">4,980.00</td><td class="ghost">4,407.08</td><td>Open</td></tr>
+      <tr><td class="rn">10</td><td>INV-2280</td><td>Nordwerk GmbH</td><td>May</td><td class="sel">49,700.00</td><td class="ghost">43,982.30</td><td>Open</td></tr>
+      <tr><td class="rn">11</td><td>INV-2293</td><td>Oster Freight</td><td>Jun</td><td class="sel">15,060.00</td><td class="ghost">13,946.66</td><td>Open</td></tr>
+      <tr><td class="rn">12</td><td>INV-2301</td><td>Lindqvist Metall</td><td>Jun</td><td class="sel">11,450.00</td><td class="ghost">10,603.44</td><td>Open</td></tr>
+      <tr><td class="rn">13</td><td>INV-2310</td><td>Mareo Logistics</td><td>Jul</td><td class="sel">28,300.00</td><td class="ghost">25,868.37</td><td>Open</td></tr>
+      <tr><td class="rn">14</td><td>INV-2318</td><td>Baltic Freight</td><td>Jul</td><td class="sel">16,775.00</td><td class="ghost">15,333.64</td><td>Open</td></tr>
+      <tr><td class="rn">15</td><td>INV-2324</td><td>Kessler Verpackung</td><td>Aug</td><td class="sel">8,120.00</td><td class="ghost">7,486.17</td><td>Open</td></tr>
+      <tr><td class="rn">16</td><td>INV-2337</td><td>Nordwerk GmbH</td><td>Aug</td><td class="sel">51,250.00</td><td class="ghost">47,249.45</td><td>Open</td></tr>
+      <tr><td class="rn">17</td><td>INV-2342</td><td>Teuber &amp; Sohn</td><td>Sep</td><td class="sel">10,040.00</td><td class="ghost">9,277.35</td><td>Open</td></tr>
+      <tr><td class="rn">18</td><td>INV-2350</td><td>Alvar Components</td><td>Sep</td><td class="sel">19,880.00</td><td class="ghost">18,369.95</td><td>Open</td></tr>
+      <tr><td class="rn">19</td><td>INV-2361</td><td>Rhein Kartonagen</td><td>Oct</td><td class="sel">5,230.00</td><td class="ghost">4,829.18</td><td>Open</td></tr>
+    </table>
+  </div>
+  <div class="hint"><span><b style="color:var(--t1)">47 suggested</b> using each month's ECB rate</span><span>·</span><span style="color:#f5cf90">1 cell is yours, left as typed</span><span>·</span><span>↵ accept &nbsp; Esc discard</span></div>
+  <div class="bar"><span class="chip acc">Column: Amount (USD) · 48 cells</span><span class="txt typed">convert to euros using each month's rate<span class="caret"></span></span><span class="go">↑</span></div>
+</template>
+<script>window.CFG = { focus: 'contract', time: '10:22', over: { contract: { t: 'Supplier invoices 2026', a: 'Table', fav: ['#2c8a5a', '▦'] } } };</script>
+<script src="shell.js"></script>
+</body></html>

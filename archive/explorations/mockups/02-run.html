@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.grid { display: grid; grid-template-columns: 560px 1fr; gap: 22px; padding: 26px 32px 0; height: 860px; }
+.goal { padding: 22px 24px; margin-bottom: 16px; }
+.goal .h1 { font-size: 22px; margin: 6px 0 14px; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; font-size: 13px; }
+.kv dt { color: var(--t3); }
+.kv dd { color: var(--t1); }
+.steps { padding: 8px 0; }
+.step { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; padding: 12px 22px; align-items: start; }
+.step .ic { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; font-size: 11px; margin-top: 1px; }
+.step.done .ic { background: rgba(79,209,139,0.15); border-color: var(--good); color: var(--good); }
+.step.now { background: var(--acc-dim); }
+.step.now .ic { border-color: var(--acc); box-shadow: 0 0 0 4px var(--acc-dim); }
+.step.now .ic::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.step .tt { font-weight: 500; }
+.step .sub { font-size: 12.5px; color: var(--t3); margin-top: 3px; }
+.step .caps { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+.step.q .tt { color: var(--t2); }
+.preview { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ptop { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.paper { margin: 22px auto 0; width: 720px; background: #f6f6f3; color: #1b1b1f; border-radius: 6px; padding: 40px 52px; height: 640px; font-family: Georgia, serif; position: relative; overflow: hidden; }
+.paper h1 { font: 600 24px/1.2 var(--sans); margin-bottom: 6px; color: #111; }
+.paper .by { font: 12px var(--sans); color: #777; margin-bottom: 22px; }
+.paper h2 { font: 600 14px var(--sans); margin: 18px 0 8px; color: #222; }
+.paper p { font-size: 14px; line-height: 1.6; color: #333; }
+.paper table { width: 100%; border-collapse: collapse; font: 12.5px var(--sans); margin-top: 6px; }
+.paper td, .paper th { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e2e2dc; }
+.paper th { color: #777; font-weight: 500; }
+.src { background: rgba(143,144,255,0.22); border-bottom: 1.5px solid #6b6cf0; padding: 0 2px; }
+.writing { position: absolute; left: 52px; right: 52px; bottom: 0; height: 120px; background: linear-gradient(transparent, #f6f6f3 70%); }
+.cursor { display: inline-block; width: 2px; height: 15px; background: #6b6cf0; vertical-align: -2px; }
+.tele { display: flex; gap: 28px; padding: 14px 20px; border-top: 1px solid var(--line); margin-top: auto; font-size: 12.5px; color: var(--t2); }
+.tele b { color: var(--t1); font-weight: 600; }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Q4 supplier review</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>3 running</span><span class="pill"><span class="dot need"></span>2 need you</span><span>Tue 15 Dec</span><span>09:14</span></div>
+
+<div class="grid">
+  <div>
+    <div class="card goal">
+      <div class="row"><span class="eyebrow">Goal</span><span class="chip acc"><span class="dot run"></span>Running · 6 min</span></div>
+      <div class="h1">Prepare the Q4 supplier review for Thursday</div>
+      <dl class="kv">
+        <dt>Done when</dt><dd>Every supplier has a delay figure, a cost figure and a recommendation, each linked to its source.</dd>
+        <dt>Constraints</dt><dd>Use only finance-approved prices. Nothing leaves the company.</dd>
+        <dt>Checks</dt><dd>Totals match the ledger. No supplier is missing. Reads well in 5 minutes.</dd>
+      </dl>
+    </div>
+    <div class="card steps">
+      <div class="step done"><span class="ic">✓</span><div><div class="tt">Collect everything about the 9 suppliers</div><div class="sub">214 emails, 3 sheets, 41 invoices found by meaning, not by folder</div></div><span class="faint mono">0:48</span></div>
+      <div class="step done"><span class="ic">✓</span><div><div class="tt">Check prices against the approved list</div><div class="sub">2 invoices off by more than 2%. Flagged in the report.</div></div><span class="faint mono">1:10</span></div>
+      <div class="step done"><span class="ic">✓</span><div><div class="tt">Reconcile totals with the ledger</div><div class="sub">Check passed: 1,284,310.40 EUR on both sides</div></div><span class="faint mono">0:31</span></div>
+      <div class="step now"><span class="ic"></span><div><div class="tt">Compare delivery delays per supplier</div><div class="caps"><span class="chip mono">memory.query</span><span class="chip mono">table.compute</span><span class="chip mono">chart.render</span></div></div><span class="mono" style="color:#c9c9ff">2:04</span></div>
+      <div class="step q"><span class="ic"></span><div><div class="tt">Write a recommendation per supplier</div></div><span></span></div>
+      <div class="step q"><span class="ic"></span><div><div class="tt">Check the report reads well in 5 minutes</div></div><span></span></div>
+      <div class="step q"><span class="ic"></span><div><div class="tt">Ask you to approve before sharing</div></div><span class="chip warn">Checkpoint</span></div>
+    </div>
+  </div>
+
+  <div class="card preview">
+    <div class="ptop"><span class="h2">Live preview</span><span class="chip">Report</span><span class="sp" style="flex:1"></span><span class="chip">Show sources</span><span class="chip">Open as slides</span><span class="chip">Open as dataset</span></div>
+    <div class="paper">
+      <h1>Q4 supplier review</h1>
+      <div class="by">Draft 2 · built from 258 sources · every figure is linked</div>
+      <h2>Summary</h2>
+      <p>Seven of nine suppliers delivered within agreed terms. <span class="src">Nordwerk</span> and <span class="src">Baltic Freight</span> account for 71% of all late days this quarter, and Nordwerk invoiced <span class="src">two shipments above the approved price</span>.</p>
+      <h2>Delivery and cost</h2>
+      <table>
+        <tr><th>Supplier</th><th>Late days</th><th>Spend (EUR)</th><th>Price check</th></tr>
+        <tr><td>Nordwerk GmbH</td><td>38</td><td>412,900</td><td>2 above list</td></tr>
+        <tr><td>Baltic Freight</td><td>27</td><td>188,450</td><td>OK</td></tr>
+        <tr><td>Kessler Verpackung</td><td>9</td><td>96,020</td><td>OK</td></tr>
+        <tr><td>Mareo Logistics</td><td>6</td><td>221,300</td><td>OK</td></tr>
+      </table>
+      <h2>Recommendation</h2>
+      <p>Writing<span class="cursor"></span></p>
+      <div class="writing"></div>
+    </div>
+    <div class="tele"><span>Sources read <b>258</b></span><span>Checks passed <b>3 of 3</b></span><span>Actions taken outside <b>0</b></span><span>Snapshot <b>09:08</b>, one click to restore</span></div>
+  </div>
+</div>
+
+<div class="intent"><span class="ph typed">Also add a line on which contracts end before June</span><span class="chip">This run</span><span class="go">↑</span></div>
+</body></html>

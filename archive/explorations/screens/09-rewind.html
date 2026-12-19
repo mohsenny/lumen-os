@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.ban { margin: 18px 28px 0; padding: 10px 16px; border-radius: 10px; background: rgba(140,141,255,0.12); border: 1px solid var(--accb); display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: #dcdcff; }
+.wrap { display: grid; grid-template-columns: 1fr 420px; gap: 24px; padding: 16px 28px 0; height: 720px; }
+.doc { padding: 44px 60px; overflow: hidden; filter: saturate(0.85); }
+.pan { padding: 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.o { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 10px 6px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.o .cb { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--line2); margin-top: 2px; display: grid; place-items: center; font-size: 10px; }
+.o .cb.on { background: var(--acc); border-color: var(--acc); color: #0b0b16; }
+.o .d { font-size: 12px; color: var(--t3); margin-top: 2px; }
+.tl { position: absolute; left: 28px; right: 28px; bottom: 22px; height: 150px; border-radius: 16px; background: #141418; border: 1px solid var(--line2); padding: 16px 22px; }
+.track { position: relative; height: 70px; margin-top: 18px; }
+.track .ln { position: absolute; left: 0; right: 0; top: 32px; height: 2px; background: var(--line2); }
+.track .sel { position: absolute; left: 39%; right: 0; top: 31px; height: 4px; background: linear-gradient(90deg, rgba(140,141,255,0.6), rgba(140,141,255,0.15)); border-radius: 2px; }
+.tk { position: absolute; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: #2a2a33; border: 2px solid #4a4a56; transform: translateX(-50%); }
+.tk.a { background: var(--acc); border-color: var(--acc); }
+.tk.x { background: var(--amber); border-color: var(--amber); }
+.tk.cur { width: 20px; height: 20px; top: 23px; background: #fff; border-color: #fff; box-shadow: 0 0 0 7px var(--accd); }
+.lb { position: absolute; top: 0; font-size: 12px; color: var(--t2); transform: translateX(-50%); white-space: nowrap; }
+.tm { position: absolute; top: 50px; font-size: 11.5px; color: var(--t3); transform: translateX(-50%); }
+</style></head><body>
+<template id="stage">
+  <div class="ban"><span>↺</span><b>Rewind preview: today 09:08</b><span class="muted">Read only. Marked parts are what would come back.</span><span style="flex:1"></span><span class="kbd" style="color:#cfd0ff">Esc to leave</span></div>
+  <div class="wrap">
+    <div class="paper doc"><div class="meta">Q4 supplier review · as it was at 09:08</div>
+      <h2 style="font-size:20px;margin-top:12px">Summary</h2>
+      <p>Seven of nine suppliers delivered within agreed terms. Nordwerk and Baltic Freight account for 71% of late days. <span class="ins">Prices on the Nordwerk invoices match the approved list.</span></p>
+      <h2>Approved prices 2027 (rows used)</h2>
+      <table><tr><th>Item</th><th>At 09:08</th><th>Now</th></tr><tr><td>Pallet freight, zone 2</td><td><span class="ins">118.00</span></td><td class="del">123.30</td></tr><tr><td>Express surcharge</td><td><span class="ins">42.00</span></td><td class="del">44.00</td></tr><tr><td>Storage per pallet</td><td>6.80</td><td>6.80</td></tr></table>
+    </div>
+    <div class="pan">
+      <div class="eyebrow" style="margin-bottom:4px">Going back to 09:08 would change</div>
+      <div class="o"><span class="cb on">✓</span><div>Approved prices 2027, 2 rows<div class="d">Changed 09:21 by Q4 supplier review. Reason: "matched the signed confirmation".</div></div></div>
+      <div class="o"><span class="cb on">✓</span><div>Q4 supplier review, summary<div class="d">Rewritten 09:24 because of the new prices.</div></div></div>
+      <div class="o"><span class="cb"></span><div>Board update, slide 4<div class="d">Another job. Left alone unless you tick it.</div></div></div>
+      <div class="o" style="border:0"><span class="cb" style="border-color:var(--amber);color:var(--amber)">!</span><div>12 sent emails<div class="d" style="color:#f5cf90">Cannot come back. Halden can draft a correction if prices in them change.</div></div></div>
+      <div style="flex:1"></div>
+      <div class="row"><span class="btn">Compare with now</span><span class="btn primary">Restore 2 selected</span></div>
+      <div class="faint" style="font-size:12px;margin-top:6px">Restoring takes a snapshot first, so this is undoable too.</div>
+    </div>
+  </div>
+  <div class="tl"><div class="row"><b>Today</b><span class="faint" style="font-size:12.5px">A snapshot before every change · kept 30 days</span><span style="flex:1"></span><span class="chip">This job</span><span class="chip">Everything</span></div>
+    <div class="track"><div class="ln"></div><div class="sel"></div>
+      <span class="tk" style="left:3%"></span><span class="tk" style="left:6%"></span><span class="tm" style="left:4.5%">02:00</span><span class="lb" style="left:4.5%">Night jobs</span>
+      <span class="tk a" style="left:24%"></span><span class="tm" style="left:24%">08:40</span><span class="lb" style="left:24%">Draft 2</span>
+      <span class="tk cur" style="left:39%"></span><span class="tm" style="left:39%;color:var(--t1)">09:08</span><span class="lb" style="left:39%;color:var(--t1)">Before price change</span>
+      <span class="tk a" style="left:48%"></span><span class="tm" style="left:48%">09:21</span>
+      <span class="tk x" style="left:57%"></span><span class="tm" style="left:57%">09:26</span><span class="lb" style="left:57%;color:#f5cf90">12 emails sent</span>
+      <span class="tk a" style="left:72%"></span><span class="tm" style="left:72%">09:44</span><span class="lb" style="left:72%">You edited table</span>
+      <span class="tk a" style="left:90%"></span><span class="tm" style="left:90%">10:02</span><span class="lb" style="left:90%">Now</span>
+    </div></div>
+</template>
+<script>window.CFG = { focus: 'q4', time: '10:05', needs: 1 };</script>
+<script src="shell.js"></script>
+</body></html>

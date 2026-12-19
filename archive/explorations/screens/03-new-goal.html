@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.under { width: 860px; height: 900px; margin: 26px auto 0; }
+.sheet { position: absolute; left: 50%; transform: translateX(-50%); bottom: 98px; width: 900px; border-radius: 18px; background: #17171c; border: 1px solid var(--line2); box-shadow: 0 30px 90px rgba(0,0,0,0.7); z-index: 3; overflow: hidden; }
+.sh-top { padding: 22px 26px 18px; border-bottom: 1px solid var(--line); }
+.goal { font-size: 19px; line-height: 1.45; margin-top: 8px; }
+.steps { padding: 10px 14px; }
+.st { display: grid; grid-template-columns: 22px 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 10px; font-size: 14px; }
+.st:hover { background: #1c1c22; }
+.st .h { color: var(--t3); font-size: 12px; }
+.st .n { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; font-size: 11.5px; color: var(--t2); }
+.sh-sec { padding: 14px 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; font-size: 13px; }
+.sh-foot { padding: 14px 26px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; background: #141418; }
+</style></head><body>
+<template id="stage">
+  <div class="paper under" style="padding:58px 84px"><div class="meta">Q4 supplier review · draft 3</div><h1 style="margin:10px 0 18px">Q4 supplier review</h1><h2>Summary</h2><p>Seven of nine suppliers delivered within agreed terms. Nordwerk and Baltic Freight account for 71% of late days this quarter.</p><h2>Delivery and cost</h2><p>Nordwerk GmbH 38 days, Baltic Freight 27 days, Kessler Verpackung 9 days.</p></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="sh-top"><div class="row"><span class="eyebrow">New job</span><span class="chip">Plan drafted in 1.4 s</span></div>
+      <div class="goal">Board update for Thursday from the <span class="chip acc" style="font-size:14px">Q4 sales sheet</span> and <span class="chip acc" style="font-size:14px">Q3 board deck</span>. Same structure. Flag anything that moved more than 10%.</div></div>
+    <div class="steps">
+      <div class="st"><span class="h">⠿</span><span class="n">1</span><span>Read the Q4 sales sheet and the Q3 deck</span><span class="chip">read</span></div>
+      <div class="st"><span class="h">⠿</span><span class="n">2</span><span>Compare every Q3 figure with Q4, list moves over 10%</span><span class="chip">read</span></div>
+      <div class="st"><span class="h">⠿</span><span class="n">3</span><span>Rebuild the 6 slides with Q4 figures, same layout</span><span class="chip">draft</span></div>
+      <div class="st"><span class="h">⠿</span><span class="n">4</span><span>Add a flag and a one-line reason to each big move</span><span class="chip">draft</span></div>
+      <div class="st"><span class="h">⠿</span><span class="n">5</span><span>Check: every figure traces to a sheet cell</span><span class="chip green">check</span></div>
+      <div class="st" style="color:var(--t3)"><span class="h">+</span><span></span><span>Add a step</span><span></span></div>
+    </div>
+    <div class="sh-sec"><span class="faint">Can read</span><div class="row" style="flex-wrap:wrap;gap:6px"><span class="chip">Q4 sales sheet</span><span class="chip">Q3 board deck</span></div>
+      <span class="faint">Can write</span><div class="row" style="gap:6px"><span class="chip">A new draft deck</span></div>
+      <span class="faint">Can send</span><div class="row" style="gap:6px"><span class="chip">Nothing</span><span class="chip">No internet</span></div></div>
+    <div class="sh-foot"><span class="faint" style="font-size:13px">About 6 minutes. Nothing changes until you review it.</span><span style="flex:1"></span><span class="btn ghost">Edit steps</span><span class="btn primary">Start &nbsp;↵</span></div>
+  </div>
+  <div class="bar" style="z-index:3"><span class="chip">New job</span><span class="txt typed">Board update for Thursday from the Q4 sales sheet and the Q3 deck…</span><span class="go">↑</span></div>
+</template>
+<script>window.CFG = { focus: 'q4', time: '09:06' };</script>
+<script src="shell.js"></script>
+</body></html>

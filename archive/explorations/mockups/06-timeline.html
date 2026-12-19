@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.wrap { padding: 24px 32px 0; }
+.tl { padding: 20px 24px 22px; margin-top: 14px; }
+.track { position: relative; height: 70px; margin-top: 16px; }
+.track .line { position: absolute; left: 0; right: 0; top: 30px; height: 2px; background: var(--line2); }
+.snap { position: absolute; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--s3); border: 2px solid #4a4a58; transform: translateX(-50%); }
+.snap.ev { background: var(--acc); border-color: var(--acc); }
+.snap.ir { background: var(--warn); border-color: var(--warn); }
+.snap.sel { box-shadow: 0 0 0 6px var(--acc-dim); background: #fff; border-color: #fff; }
+.tk { position: absolute; top: 48px; font-size: 11.5px; color: var(--t3); transform: translateX(-50%); }
+.lbl { position: absolute; top: 0; font-size: 11.5px; color: var(--t2); transform: translateX(-50%); white-space: nowrap; }
+.cols { display: grid; grid-template-columns: 1fr 460px; gap: 22px; margin-top: 18px; height: 620px; }
+.log { padding: 6px 0; overflow: hidden; }
+.lr { display: grid; grid-template-columns: 64px 22px 1fr 160px; gap: 12px; padding: 11px 22px; align-items: start; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.lr .t { font-family: var(--mono); font-size: 12px; color: var(--t3); padding-top: 1px; }
+.lr .who { font-size: 12px; color: var(--t3); text-align: right; }
+.lr.undo { background: rgba(143,144,255,0.06); }
+.lr .s { font-size: 12.5px; color: var(--t3); margin-top: 2px; }
+.rb { padding: 22px 24px; display: flex; flex-direction: column; }
+.rb ul { list-style: none; margin: 12px 0 18px; }
+.rb li { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.rb li:last-child { border-bottom: 0; }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">History</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>2 running</span><span class="pill"><span class="dot need"></span>1 needs you</span><span>Tue 15 Dec</span><span>10:05</span></div>
+
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><div><div class="eyebrow">History</div><div class="h1" style="margin-top:6px">Every change, who made it, and the way back</div></div>
+  <div class="row"><span class="chip acc">Q4 supplier review</span><span class="chip">All runs</span><span class="chip">Only actions outside</span></div></div>
+
+  <div class="card tl">
+    <div class="row" style="justify-content:space-between"><span class="h2">Today</span><span class="faint" style="font-size:12.5px">Snapshot before every step that changes something. Kept 30 days.</span></div>
+    <div class="track"><div class="line"></div>
+      <span class="lbl" style="left:6%">Night runs</span><span class="snap" style="left:3%"></span><span class="snap" style="left:6%"></span><span class="snap" style="left:9%"></span><span class="tk" style="left:6%">02:00</span>
+      <span class="snap ev" style="left:30%"></span><span class="tk" style="left:30%">08:40</span><span class="lbl" style="left:30%">Report draft 2</span>
+      <span class="snap ev sel" style="left:42%"></span><span class="tk" style="left:42%">09:08</span><span class="lbl" style="left:42%;color:var(--t1)">Before price fix</span>
+      <span class="snap ev" style="left:50%"></span><span class="tk" style="left:50%">09:21</span>
+      <span class="snap ir" style="left:58%"></span><span class="tk" style="left:58%">09:26</span><span class="lbl" style="left:58%;color:#f5cd8c">12 emails sent</span>
+      <span class="snap ev" style="left:72%"></span><span class="tk" style="left:72%">09:44</span><span class="lbl" style="left:72%">Chart made</span>
+      <span class="snap ev" style="left:86%"></span><span class="tk" style="left:86%">10:02</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card log">
+      <div class="lr"><span class="t">10:02</span><span class="dot ok" style="margin-top:6px"></span><div>Added contract end dates to the report<div class="s">memory.query, doc.edit · check passed</div></div><span class="who">Run: Q4 review</span></div>
+      <div class="lr"><span class="t">09:44</span><span class="dot ok" style="margin-top:6px"></span><div>Made the late delivery chart<div class="s">table.compute, chart.render · read only</div></div><span class="who">You asked</span></div>
+      <div class="lr"><span class="t">09:26</span><span class="dot need" style="margin-top:6px"></span><div>Sent 12 renewal offers<div class="s">mail.send · approved by you at 09:25 · cannot be undone</div></div><span class="who">Run: renewals</span></div>
+      <div class="lr undo"><span class="t">09:21</span><span class="dot run" style="margin-top:6px"></span><div>Changed 2 rows in Approved prices 2027<div class="s">sheet.write · rows 18 and 22 · reason: matched the signed confirmation</div></div><span class="who">Run: Q4 review</span></div>
+      <div class="lr undo"><span class="t">09:12</span><span class="dot run" style="margin-top:6px"></span><div>Rewrote the summary paragraph<div class="s">doc.edit · based on the new prices</div></div><span class="who">Run: Q4 review</span></div>
+      <div class="lr"><span class="t">09:08</span><span class="dot" style="margin-top:6px;background:#fff"></span><div>Snapshot<div class="s">Report, 3 sheets, 9 supplier records</div></div><span class="who">System</span></div>
+      <div class="lr"><span class="t">08:40</span><span class="dot ok" style="margin-top:6px"></span><div>Report draft 2 finished<div class="s">4 checks passed</div></div><span class="who">Run: Q4 review</span></div>
+      <div class="lr"><span class="t">02:14</span><span class="dot ok" style="margin-top:6px"></span><div>Fixed drift: price list out of sync with ERP<div class="s">erp.read, sheet.write · 3 rows</div></div><span class="who">Night watch</span></div>
+    </div>
+
+    <div class="card rb">
+      <div class="eyebrow">Go back to 09:08</div>
+      <div class="h2" style="margin-top:6px">Restore before the price fix?</div>
+      <div class="muted" style="font-size:13.5px;margin-top:6px">Jonas says row 22 was right before. Going back undoes these, and the run redoes the later steps from there.</div>
+      <ul>
+        <li><span style="color:var(--acc)">↺</span><span>Undo: 2 rows in Approved prices 2027</span></li>
+        <li><span style="color:var(--acc)">↺</span><span>Undo: summary paragraph rewrite</span></li>
+        <li><span style="color:var(--acc)">↻</span><span>Redo after: chart, contract end dates</span></li>
+        <li><span style="color:var(--warn)">!</span><span>Stays: 12 sent emails. The system drafts a correction if prices in them change.</span></li>
+      </ul>
+      <div class="row" style="margin-top:auto"><span class="btn">Compare first</span><span class="btn primary">Restore 09:08</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

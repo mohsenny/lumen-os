@@ -1,0 +1,28 @@
+// Clicks through the mock and saves screenshots. Usage: node tools/walk.mjs
+import { createRequire } from 'module';
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url);
+const { chromium } = require('playwright');
+const out = new URL('../web-os/shots/', import.meta.url).pathname;
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const p = await b.newPage({ viewport: { width: 1600, height: 960 }, deviceScaleFactor: 1.5 });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto('file://' + new URL('../web-os/index.html', import.meta.url).pathname);
+const shot = (n) => p.screenshot({ path: out + n + '.png' });
+await shot('01-login');
+await p.click('.user[data-u=mohsen]'); await p.fill('#pwin', 'x'); await shot('02-login-user');
+await p.keyboard.press('Enter'); await p.waitForTimeout(1600); await shot('03-desktop');
+await p.click('[data-try=video]'); await p.waitForTimeout(500);
+await p.click('.win .askbtn'); await p.waitForTimeout(300); await shot('04-video-ask');
+await p.click('.sugg[data-s="0"]'); await p.waitForTimeout(3300); await shot('05-video-recipe');
+await p.click('.di[data-app=notes]'); await p.waitForTimeout(400); await shot('06-notes');
+await p.click('#askdock'); await p.waitForTimeout(200); await p.fill('#lq', 'Prepare the board update for Thursday'); await shot('07-launcher');
+await p.keyboard.press('Enter'); await p.waitForTimeout(400); await shot('08-plan');
+await p.click('#start'); await p.waitForTimeout(3500); await shot('09-job-running');
+await p.waitForTimeout(6500); await shot('10-job-ready');
+await p.click('[data-j=q4]'); await p.waitForTimeout(400); await shot('11-review');
+await p.click('#apply'); await p.waitForTimeout(300);
+await p.click('#rwbtn'); await p.waitForTimeout(300); await shot('12-rewind');
+await p.click('#rwx'); await p.click('.di[data-app=settings]'); await p.waitForTimeout(300); await shot('13-settings');
+await p.click('.di[data-app=terminal]'); await p.waitForTimeout(300); await shot('14-terminal');
+await b.close();
+console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'no page errors');

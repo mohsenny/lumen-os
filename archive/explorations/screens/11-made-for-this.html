@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.wrap { position: absolute; inset: 44px 0 0 0; display: grid; grid-template-columns: 1fr 400px; }
+.view { position: relative; isolation: isolate; z-index: 0; background: radial-gradient(700px 420px at 50% 62%, #2a2a3a 0%, #121217 70%); overflow: hidden; }
+.floor { position: absolute; left: 50%; top: 66%; width: 900px; height: 240px; margin-left: -450px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,0.08), transparent 65%); }
+.stagebox { position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 1400px; }
+.box { position: absolute; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-36deg); }
+.f { position: absolute; background: linear-gradient(160deg, #d8b585, #b98d58); border: 1px solid rgba(80,50,20,0.25); }
+.f.front { width: 300px; height: 210px; transform: translate(-150px, -105px) translateZ(110px); background: linear-gradient(160deg, #dcbb8c, #c09461); }
+.f.back { width: 300px; height: 210px; transform: translate(-150px, -105px) translateZ(-110px) rotateY(180deg); }
+.f.right { width: 220px; height: 210px; transform: translate(-110px, -105px) rotateY(90deg) translateZ(150px); background: linear-gradient(160deg, #c9a271, #a47a47); }
+.f.left { width: 220px; height: 210px; transform: translate(-110px, -105px) rotateY(-90deg) translateZ(150px); }
+.f.top { width: 300px; height: 220px; transform: translate(-150px, -110px) rotateX(90deg) translateZ(105px); background: linear-gradient(120deg, #e7cda4, #cfae7e); }
+.f.top::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 34px; margin-top: -17px; background: rgba(140,100,60,0.35); }
+.logo { position: absolute; left: 34px; top: 34px; font: 700 26px var(--sans); color: #3c2a5e; letter-spacing: -0.5px; }
+.logo span { display: block; font: 500 12px var(--sans); color: #5a4a3a; letter-spacing: 0.4px; margin-top: 4px; }
+.dimx { position: absolute; font: 600 12.5px var(--mono); color: #cfd0ff; background: rgba(20,20,30,0.7); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--accb); }
+.ctl { background: #131317; border-left: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+.sl .lab { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.sl .tr { height: 4px; border-radius: 4px; background: #2a2a33; position: relative; }
+.sl .tr b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); border-radius: 4px; }
+.sl .tr i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #1b1b21; border: 1px solid var(--line); border-radius: 10px; padding: 3px; font-size: 12.5px; text-align: center; }
+.seg span { padding: 7px 0; border-radius: 8px; color: var(--t2); }
+.seg .on { background: #2a2a34; color: var(--t1); }
+.kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi div { padding: 12px 14px; border-radius: 12px; background: #1a1a20; border: 1px solid var(--line); }
+.kpi b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-top: 2px; }
+.kpi span { font-size: 12px; color: var(--t3); }
+.kpi em { font-style: normal; font-size: 12px; color: var(--green); }
+</style></head><body>
+<template id="stage">
+  <div class="lenshead"><span class="nm">Packaging sizes</span><span class="chip acc">Made for this job</span><span class="faint">Built 40 seconds ago from your request. Uses the pallet spec and supplier prices.</span><span style="flex:1"></span><span class="chip">Save as a tool</span></div>
+  <div class="wrap">
+    <div class="view"><div class="floor"></div>
+      <div class="stagebox"><div class="box"><div class="f top"></div><div class="f right"></div><div class="f front"><div class="logo">ORBIT<span>Wireless speaker · Midnight</span></div></div></div></div>
+      <span class="dimx" style="left:41%;top:76%">300 mm</span><span class="dimx" style="left:69%;top:63%">220 mm</span><span class="dimx" style="left:22%;top:47%">210 mm</span>
+      <div class="row" style="position:absolute;left:26px;top:22px;gap:8px"><span class="chip">Variant C</span><span class="chip">Compare with A</span><span class="chip">See on a pallet</span></div>
+    </div>
+    <div class="ctl">
+      <div class="eyebrow">Size</div>
+      <div class="sl"><div class="lab"><span>Width</span><span class="mono">300 mm</span></div><div class="tr"><b style="width:58%"></b><i style="left:58%"></i></div></div>
+      <div class="sl"><div class="lab"><span>Depth</span><span class="mono">220 mm</span></div><div class="tr"><b style="width:44%"></b><i style="left:44%"></i></div></div>
+      <div class="sl"><div class="lab"><span>Height</span><span class="mono">210 mm</span></div><div class="tr"><b style="width:40%"></b><i style="left:40%"></i></div></div>
+      <div class="eyebrow" style="margin-top:4px">Material</div>
+      <div class="seg"><span>E flute</span><span class="on">B flute</span><span>Recycled</span></div>
+      <div class="eyebrow" style="margin-top:4px">Result</div>
+      <div class="kpi">
+        <div><span>Per pallet</span><b>96</b><em>+12 vs today</em></div>
+        <div><span>Cost per box</span><b>0.44</b><em style="color:var(--t3)">EUR, Kessler price</em></div>
+        <div><span>Fits the product</span><b>Yes</b><em style="color:var(--t3)">8 mm padding</em></div>
+        <div><span>Shipping per unit</span><b>1.03</b><em>−0.14 EUR</em></div>
+      </div>
+      <div style="flex:1"></div>
+      <span class="btn primary" style="justify-content:center">Ask Kessler for a quote on C</span>
+    </div>
+  </div>
+  <div class="bar" style="left:calc(50% - 200px);width:760px;backdrop-filter:none;background:#18181d"><span class="chip acc">To: Packaging sizes</span><span class="txt">Try one that fits 2 more per layer</span><span class="go">↑</span></div>
+</template>
+<script>window.CFG = { focus: 'pack', time: '14:18', over: { pack: { s: 'ready', a: 'tool ready' } } };</script>
+<script src="shell.js"></script>
+</body></html>

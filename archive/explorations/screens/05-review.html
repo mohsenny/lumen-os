@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.rv { display: grid; grid-template-columns: 1fr 470px; gap: 24px; padding: 22px 28px 0; height: 900px; }
+.doc { padding: 46px 60px; overflow: hidden; position: relative; }
+.n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #6c6ef5; color: #fff; font: 600 10.5px var(--sans); vertical-align: 2px; margin: 0 3px; }
+.n.amber { background: #e0a03a; }
+.n.red { background: #d9534f; }
+.why { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.w { padding: 13px 15px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 13px; }
+.w .h { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 4px; }
+.w .src { font-size: 12px; color: var(--t3); margin-top: 6px; border: 0; }
+.w.bad { border-color: rgba(239,111,106,0.45); }
+.w.need { border-color: rgba(240,176,79,0.45); }
+.top { display: flex; align-items: center; gap: 12px; padding: 16px 28px 0; }
+</style></head><body>
+<template id="stage">
+  <div class="top"><span class="eyebrow">Review</span><b style="font-size:16px">Changes from Q4 supplier review</b><span class="chip green">10 checked</span><span class="chip amber">1 needs you</span><span class="chip red">1 failed a check</span><span style="flex:1"></span><span class="btn ghost">One by one</span><span class="btn primary">Apply 10 checked changes</span></div>
+  <div class="rv">
+    <div class="paper doc">
+      <div class="meta">Q4 supplier review · draft 3 compared with draft 2</div>
+      <h2 style="font-size:20px;margin-top:12px">Summary</h2>
+      <p>Seven of nine suppliers delivered within agreed terms. Nordwerk and Baltic Freight account for <span class="del">64%</span> <span class="ins">71%</span><span class="n">1</span> of late days this quarter. <span class="ins">Nordwerk also invoiced two shipments above the approved price.</span><span class="n amber">2</span></p>
+      <h2>Delivery and cost</h2>
+      <table><tr><th>Supplier</th><th>Late days</th><th>Spend (EUR)</th></tr>
+        <tr><td>Nordwerk GmbH</td><td><span class="del">31</span> <span class="ins">38</span><span class="n">3</span></td><td>412,900</td></tr>
+        <tr><td>Baltic Freight</td><td>27</td><td><span class="del">179,200</span> <span class="ins">188,450</span><span class="n">4</span></td></tr>
+        <tr><td>Kessler Verpackung</td><td>9</td><td>96,020</td></tr>
+        <tr><td>Mareo Logistics</td><td>6</td><td><span class="ins">221,300</span><span class="n red">5</span></td></tr></table>
+      <h2>Recommendation</h2>
+      <p><span class="ins">Hold the Nordwerk renewal until the price difference is explained.</span><span class="n">6</span> Move express freight for line 3 to Mareo for the first quarter.</p>
+      <p class="meta" style="margin-top:18px">+ 6 more changes further down</p>
+    </div>
+    <div class="why">
+      <div class="w"><div class="h"><span class="n">1</span>71% of late days<span style="flex:1"></span><span class="chip green">✓ check passed</span></div>Recounted after 7 December deliveries were added.<div class="src">Source: Shipments, ERP export 14 Dec · 412 rows</div></div>
+      <div class="w need"><div class="h"><span class="n amber">2</span>New sentence on prices<span style="flex:1"></span><span class="chip amber">Your call</span></div>Finance has not confirmed the two prices yet. Keep the sentence or remove it?<div class="row" style="margin-top:8px"><span class="btn" style="height:28px;font-size:12px">Keep</span><span class="btn ghost" style="height:28px;font-size:12px">Remove</span></div></div>
+      <div class="w"><div class="h"><span class="n">3</span>Nordwerk 31 → 38 days<span style="flex:1"></span><span class="chip green">✓ check passed</span></div><div class="src">Source: 3 late shipments on 2, 4 and 9 Dec</div></div>
+      <div class="w"><div class="h"><span class="n">4</span>Baltic spend updated<span style="flex:1"></span><span class="chip green">✓ check passed</span></div><div class="src">Source: Invoice 2231, cell F18 of Ledger Q4</div></div>
+      <div class="w bad"><div class="h"><span class="n red">5</span>Mareo spend<span style="flex:1"></span><span class="chip red">✕ check failed</span></div>Total does not match the ledger (221,300 against 219,840). Not included in Apply.<div class="row" style="margin-top:8px"><span class="btn" style="height:28px;font-size:12px">Ask it to recheck</span><span class="btn ghost" style="height:28px;font-size:12px">Show both</span></div></div>
+    </div>
+  </div>
+</template>
+<script>window.CFG = { focus: 'q4', time: '09:04' };</script>
+<script src="shell.js"></script>
+</body></html>

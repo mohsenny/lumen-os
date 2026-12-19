@@ -1,0 +1,27 @@
+// Clicks through the Halden mock (dev server on 5199) and saves screenshots.
+import { createRequire } from 'module';
+const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url);
+const { chromium } = require('playwright');
+const out = new URL('../halden/shots/', import.meta.url).pathname;
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+const p = await b.newPage({ viewport: { width: 1600, height: 960 }, deviceScaleFactor: 1.25 });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+const shot = (n) => p.screenshot({ path: out + n + '.png' });
+const say = async (t) => { await p.click('.sugg button:has-text("' + t + '")'); };
+await p.goto('http://localhost:5199/?mute');
+await p.click('.user:has-text("Mohsen")'); await p.fill('.pw input', 'x'); await p.keyboard.press('Enter');
+await p.waitForTimeout(1800); await shot('01-desktop-youtube');
+await p.click('.pbar'); await p.waitForTimeout(200);
+await say('Save this recipe'); await p.waitForTimeout(3000); await shot('02-saved-recipe');
+await p.click('.di:nth-child(3)'); await p.waitForTimeout(600); await shot('03-spotify');
+await p.click('.top button.tb:has-text("No headphones")'); await p.waitForTimeout(300);
+await say('I want to cook something'); await p.waitForTimeout(1800); await shot('04-memory-scan');
+await p.waitForTimeout(1500); await shot('05-memory-group');
+await p.waitForTimeout(1800); await shot('06-memory-ask');
+await say('The sciency spaghetti one'); await p.waitForTimeout(2500); await shot('07-stage-recipe');
+await say('I have everything except parmesan'); await p.waitForTimeout(1500);
+await say("Let's start, I'm in the kitchen"); await p.waitForTimeout(2000);
+await say("I'm sautéing the onions"); await p.waitForTimeout(3500); await shot('08-cooking');
+await p.waitForTimeout(9000); await shot('09-timer-done');
+await b.close();
+console.log(errs.length ? 'ERRORS:\n' + [...new Set(errs)].join('\n') : 'no page errors');

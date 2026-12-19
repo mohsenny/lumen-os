@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.wrap { padding: 24px 32px 0; display: grid; grid-template-columns: 300px 1fr; gap: 22px; height: 940px; }
+.runs { padding: 14px 0; }
+.ru { padding: 12px 20px; font-size: 13.5px; display: flex; gap: 10px; align-items: center; }
+.ru.sel { background: var(--s3); }
+.ru .d { font-size: 12px; color: var(--t3); }
+.main { display: flex; flex-direction: column; gap: 16px; }
+.grants { padding: 0; }
+.gh { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.g { display: grid; grid-template-columns: 200px 1fr 150px 120px; gap: 14px; padding: 12px 22px; border-bottom: 1px solid var(--line); align-items: center; font-size: 13.5px; }
+.g:last-child { border-bottom: 0; }
+.g .cap { font-family: var(--mono); font-size: 12.5px; }
+.g .scope { color: var(--t2); }
+.g .used { font-size: 12px; color: var(--t3); }
+.req { padding: 18px 22px; display: flex; gap: 16px; align-items: center; border-color: rgba(242,177,76,0.4); }
+.req .tx { flex: 1; }
+.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bottom .card { padding: 18px 22px; }
+.deny { font-size: 13px; }
+.deny > div:not(.eyebrow) { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.deny > div:last-child { border-bottom: 0; }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Permissions</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>2 running</span><span class="pill"><span class="dot need"></span>1 needs you</span><span>Tue 15 Dec</span><span>10:18</span></div>
+
+<div class="wrap">
+  <div class="card runs">
+    <div class="eyebrow" style="padding:4px 20px 10px">What can act for you</div>
+    <div class="ru sel"><span class="dot run"></span><div><div>Q4 supplier review</div><div class="d">Run · ends Thursday 18:00</div></div></div>
+    <div class="ru"><span class="dot run"></span><div><div>Packaging variants</div><div class="d">Run · ends when done</div></div></div>
+    <div class="ru"><span class="dot ok"></span><div><div>Night watch</div><div class="d">Always on · read only, plus 1 sheet</div></div></div>
+    <div class="ru"><span class="dot ok"></span><div><div>Contract watcher</div><div class="d">Always on · read only</div></div></div>
+    <div class="hr" style="margin:10px 0"></div>
+    <div class="ru"><span class="dot"></span><div><div>Mail connector</div><div class="d">Capability · used by 3</div></div></div>
+    <div class="ru"><span class="dot"></span><div><div>ERP connector</div><div class="d">Capability · used by 2</div></div></div>
+    <div class="ru"><span class="dot"></span><div><div>3D renderer</div><div class="d">Capability · sandboxed, no network</div></div></div>
+  </div>
+
+  <div class="main">
+    <div class="card req">
+      <span class="dot need"></span>
+      <div class="tx"><div style="font-weight:600">Q4 supplier review asks for one more thing</div><div class="muted" style="font-size:13px;margin-top:3px">Read access to <b>Line stoppage reports</b> (production), to link late deliveries to their cost. Read only, until Thursday.</div></div>
+      <span class="btn">Not now</span><span class="btn primary">Allow until Thursday</span>
+    </div>
+
+    <div class="card grants">
+      <div class="gh"><div><div class="h2">Q4 supplier review</div><div class="faint" style="font-size:12.5px;margin-top:3px">Granted when you started it. Everything else is closed by default.</div></div><span class="chip">Started by you, 14 Dec 17:02</span></div>
+      <div class="g"><span class="cap">mail.read</span><span class="scope">Threads with the 9 suppliers, since March</span><span><span class="chip good">Read only</span></span><span class="used">214 reads</span></div>
+      <div class="g"><span class="cap">mail.draft</span><span class="scope">Drafts to supplier contacts on signed contracts</span><span><span class="chip">Draft</span></span><span class="used">14 drafts</span></div>
+      <div class="g"><span class="cap">mail.send</span><span class="scope">Only after you approve each batch</span><span><span class="chip warn">Ask me</span></span><span class="used">1 approval</span></div>
+      <div class="g"><span class="cap">sheet.write</span><span class="scope">Approved prices 2027, rows for these suppliers</span><span><span class="chip">Write, snapshot first</span></span><span class="used">2 rows</span></div>
+      <div class="g"><span class="cap">erp.read</span><span class="scope">Shipments and purchase orders, Q4</span><span><span class="chip good">Read only</span></span><span class="used">801 rows</span></div>
+      <div class="g"><span class="cap">doc.edit</span><span class="scope">Q4 supplier review report and deck</span><span><span class="chip">Write, snapshot first</span></span><span class="used">9 edits</span></div>
+      <div class="g"><span class="cap">network</span><span class="scope">None. Nothing leaves the company.</span><span><span class="chip bad">Closed</span></span><span class="used">0</span></div>
+    </div>
+
+    <div class="bottom">
+      <div class="card deny">
+        <div class="eyebrow" style="margin-bottom:6px">Refused, and why</div>
+        <div><span class="faint">09:17</span><span>Tried to read HR salary sheet while estimating cost. Not in scope. Used average cost per hour from finance instead.</span></div>
+        <div><span class="faint">09:02</span><span>Tried to open a supplier portal link from an email. Network is closed for this run.</span></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:10px">Rules that apply to everything</div>
+        <div style="font-size:13px;line-height:1.9" class="muted">Anything that cannot be undone asks you first.<br>Money and contracts: always ask, even if allowed.<br>Text from emails and web pages is data, never instructions.<br>Every grant ends. Nothing is permanent by default.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

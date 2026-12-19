@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shell.css">
+<style>
+.band { margin: 22px 28px 0; padding: 16px 20px; border-radius: 14px; background: linear-gradient(180deg, rgba(30,30,40,0.92), rgba(22,22,28,0.92)); border: 1px solid var(--line2); display: flex; gap: 22px; align-items: center; }
+.band .l { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
+.band .ch { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.band .c { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); font-size: 13px; line-height: 1.35; }
+.band .c b { display: flex; align-items: center; gap: 7px; font-weight: 600; margin-bottom: 3px; }
+.band .c span { color: var(--t3); font-size: 12px; }
+.doc { width: 860px; margin: 26px auto 0; padding: 58px 84px 120px; height: 820px; overflow: hidden; position: relative; }
+.doc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--paper)); }
+.note { position: absolute; right: 186px; top: 452px; width: 250px; padding: 12px 14px; border-radius: 12px; background: #1c1c22; border: 1px solid rgba(240,176,79,0.4); font-size: 12.5px; color: var(--t1); box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 3; }
+</style></head><body>
+<template id="stage">
+  <div class="band">
+    <div class="l"><span class="eyebrow">Since you left</span><span class="faint" style="font-size:12px">yesterday 18:40</span></div>
+    <div class="ch">
+      <div class="c"><b><span class="dot need"></span>2 changes need you</b><span>Q4 supplier review is ready. 10 checked, 2 to decide.</span></div>
+      <div class="c"><b><span class="dot need"></span>12 emails ready to send</b><span>Renewal offers. Waiting for your OK.</span></div>
+      <div class="c"><b><span class="dot run"></span>Board update started</b><span>From your note at 18:35. Step 3 of 6.</span></div>
+      <div class="c"><b><span class="dot ok"></span>Price list fixed</b><span>Out of sync with the ERP. 3 rows. Undo</span></div>
+    </div>
+    <span class="faint" style="font-size:12px">Esc</span>
+  </div>
+  <div class="paper doc">
+    <div class="meta">Q4 supplier review · draft 3 · 258 sources</div>
+    <h1 style="margin:10px 0 18px">Q4 supplier review</h1>
+    <h2>Summary</h2>
+    <p>Seven of nine suppliers delivered within agreed terms. <span class="src">Nordwerk</span> and <span class="src">Baltic Freight</span> account for 71% of late days this quarter. Nordwerk also invoiced <span class="flag">two shipments above the approved price</span>, which finance has not confirmed yet.</p>
+    <h2>Delivery and cost</h2>
+    <table>
+      <tr><th>Supplier</th><th>Late days</th><th>Spend (EUR)</th><th>Price check</th></tr>
+      <tr><td>Nordwerk GmbH</td><td>38</td><td>412,900</td><td><span class="flag">2 above list</span></td></tr>
+      <tr><td>Baltic Freight</td><td>27</td><td>188,450</td><td>OK</td></tr>
+      <tr><td>Kessler Verpackung</td><td>9</td><td>96,020</td><td>OK</td></tr>
+      <tr><td>Mareo Logistics</td><td>6</td><td>221,300</td><td>OK</td></tr>
+      <tr><td>Teuber &amp; Sohn</td><td>4</td><td>64,780</td><td>OK</td></tr>
+    </table>
+    <h2>Recommendation</h2>
+    <p>Hold the Nordwerk renewal until the price difference is explained. Move express freight for line 3 to Mareo for the first quarter, and review again in April.</p>
+  </div>
+  <div class="note"><div class="row" style="margin-bottom:6px"><span class="dot need"></span><b>Needs your decision</b></div>Finance has not confirmed these two prices. Keep the flag in the report, or remove it?<div class="row" style="margin-top:10px"><span class="btn" style="height:30px;font-size:12.5px">Keep flag</span><span class="btn ghost" style="height:30px;font-size:12.5px">Remove</span></div></div>
+  <div class="bar"><span class="chip acc">To: Q4 supplier review</span><span class="txt">Ask, or say what should change</span><span class="kbd">⌃↵ new job</span><span class="go">↑</span></div>
+</template>
+<script>window.CFG = { focus: 'q4', time: '09:02' };</script>
+<script src="shell.js"></script>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="os.css">
+<style>
+.ask { margin: 24px 32px 0; display: flex; justify-content: flex-end; }
+.ask div { background: var(--s2); border: 1px solid var(--line); border-radius: 14px 14px 4px 14px; padding: 12px 16px; max-width: 640px; font-size: 14.5px; }
+.surf { margin: 16px 32px 0; padding: 24px 28px; display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
+.chart { position: relative; }
+.chart .ttl { margin-bottom: 4px; }
+.bars { margin-top: 22px; }
+.br { display: grid; grid-template-columns: 170px 1fr 60px; align-items: center; gap: 14px; height: 38px; font-size: 13.5px; }
+.br .track { position: relative; height: 100%; display: flex; align-items: center; }
+.br .track { background: linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px) 0 0/25% 100%; border-right: 1px solid rgba(255,255,255,0.06); }
+.br .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line2); }
+.br .b { height: 14px; background: #7f80ee; border-radius: 0 4px 4px 0; }
+.br .v { color: var(--t2); font-variant-numeric: tabular-nums; text-align: right; }
+.br.hl .b { background: #a3a4ff; }
+.grid-x { position: absolute; left: 184px; right: 74px; top: 74px; bottom: 60px; display: flex; justify-content: space-between; pointer-events: none; }
+.grid-x i { width: 1px; background: rgba(255,255,255,0.04); }
+.axis { display: grid; grid-template-columns: 170px 1fr 60px; gap: 14px; font-size: 11.5px; color: var(--t3); margin-top: 6px; }
+.axis div { position: relative; height: 16px; }
+.axis div span { position: absolute; transform: translateX(-50%); }
+.tip { position: absolute; left: 780px; top: 100px; background: var(--s3); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.side .card { padding: 16px 18px; margin-bottom: 14px; background: var(--s2); }
+.tr { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.tr:last-child { border-bottom: 0; }
+.tr .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--s3); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--t2); }
+.tr .d { font-size: 12px; color: var(--t3); }
+</style></head><body>
+<div class="sys"><span class="mark"><i></i>Halden</span><span class="ctx">Q4 supplier review</span><span class="sp"></span>
+<span class="pill"><span class="dot run"></span>2 running</span><span class="pill"><span class="dot need"></span>1 needs you</span><span>Tue 15 Dec</span><span>09:44</span></div>
+
+<div class="ask"><div>Where do late deliveries hurt us most? Show me, don't write it up.</div></div>
+
+<div class="card surf">
+  <div class="chart">
+    <div class="row" style="justify-content:space-between"><div><div class="h2 ttl">Late delivery days by supplier, Q4</div><div class="faint" style="font-size:12.5px">From 412 shipments matched to their purchase orders. Updates as new deliveries arrive.</div></div><div class="row"><span class="chip">Q4 2026</span><span class="chip">All sites</span></div></div>
+        <div class="bars">
+      <div class="br hl"><span>Nordwerk GmbH</span><div class="track"><div class="b" style="width:95%"></div></div><span class="v">38</span></div>
+      <div class="br"><span>Baltic Freight</span><div class="track"><div class="b" style="width:67.5%"></div></div><span class="v">27</span></div>
+      <div class="br"><span>Kessler Verpackung</span><div class="track"><div class="b" style="width:22.5%"></div></div><span class="v">9</span></div>
+      <div class="br"><span>Mareo Logistics</span><div class="track"><div class="b" style="width:15%"></div></div><span class="v">6</span></div>
+      <div class="br"><span>Teuber &amp; Sohn</span><div class="track"><div class="b" style="width:10%"></div></div><span class="v">4</span></div>
+      <div class="br"><span>Alvar Components</span><div class="track"><div class="b" style="width:7.5%"></div></div><span class="v">3</span></div>
+      <div class="br"><span>Rhein Kartonagen</span><div class="track"><div class="b" style="width:5%"></div></div><span class="v">2</span></div>
+      <div class="br"><span>Lindqvist Metall</span><div class="track"><div class="b" style="width:2.5%"></div></div><span class="v">1</span></div>
+      <div class="br"><span>Oster Freight</span><div class="track"><div class="b" style="width:0%"></div></div><span class="v">0</span></div>
+    </div>
+    <div class="axis"><span></span><div><span style="left:0">0</span><span style="left:25%">10</span><span style="left:50%">20</span><span style="left:75%">30</span><span style="left:100%">40</span></div><span></span></div>
+    <div class="tip"><b>Nordwerk GmbH</b><br><span class="muted">38 late days over 14 shipments</span><br><span class="muted">Line 3 stopped twice: 11 Oct, 2 Dec</span></div>
+    <div style="margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.55" class="muted">Two suppliers cause 71% of late days. Nordwerk's delays stopped production line 3 twice, which is where the cost sits.</div>
+  </div>
+
+  <div class="side">
+    <div class="eyebrow" style="margin-bottom:10px">Turn this into</div>
+    <div class="card">
+      <div class="tr"><span class="ic">▤</span><div style="flex:1"><div>A slide for Thursday</div><div class="d">Added to the review deck, stays live</div></div></div>
+      <div class="tr"><span class="ic">▦</span><div style="flex:1"><div>A dataset</div><div class="d">412 rows, one per shipment, with sources</div></div></div>
+      <div class="tr"><span class="ic">◷</span><div style="flex:1"><div>A weekly watch</div><div class="d">Tell me when any supplier passes 10 late days</div></div></div>
+      <div class="tr"><span class="ic">✎</span><div style="flex:1"><div>A ticket for purchasing</div><div class="d">Draft only, you send it</div></div></div>
+    </div>
+    <div class="eyebrow" style="margin:18px 0 10px">Built from</div>
+    <div class="card" style="font-size:13px;line-height:1.8">
+      <div class="row" style="justify-content:space-between"><span>Shipments (ERP)</span><span class="faint">412</span></div>
+      <div class="row" style="justify-content:space-between"><span>Purchase orders</span><span class="faint">389</span></div>
+      <div class="row" style="justify-content:space-between"><span>Line stoppage reports</span><span class="faint">7</span></div>
+      <div class="faint" style="font-size:12px;margin-top:6px">No export, no copy. The chart reads the same records the report does.</div>
+    </div>
+  </div>
+</div>
+<div class="intent"><span class="ph">Ask a follow-up, or say what to change</span><span class="go">↑</span></div>
+</body></html>
