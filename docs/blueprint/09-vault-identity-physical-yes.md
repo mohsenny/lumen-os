@@ -60,8 +60,8 @@ lumen-vault: is the target origin https://<the stored origin>?
                                   ▼
 lumen-vault types the value into the target directly
   web:     through the browser's automation channel (CDP Input or DOM set)
-  kind 1:  through the engine's secret-input capability
-  kind 3:  through the virtual keyboard of that engine's hidden display
+  rung 1, 2: through the engine's secret-input capability
+  rung 3, 4: through the virtual keyboard of that engine's hidden display
                                   │
                                   ▼
 model sees: "filled #password from vault:login/immigration-office"

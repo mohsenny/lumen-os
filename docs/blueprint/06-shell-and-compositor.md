@@ -67,7 +67,7 @@ Standard and widely implemented protocols we expect to use:
 - `wlr-layer-shell` for the Presence, the activity bar and the status corner (anchored, always on top layers).
 - `ext-session-lock-v1` for the lock screen.
 - `ext-image-copy-capture-v1` (or the older `wlr-screencopy`) and DMA-BUF import for previews of hidden displays.
-- Virtual pointer and virtual keyboard protocols, or libei, inside nested compositors for kind 3 engines.
+- Virtual pointer and virtual keyboard protocols, or libei, inside nested compositors for rung 4 engines.
 - `xdg-desktop-portal` with a Lumen backend, so standard apps asking for files, screenshots or screen sharing get a Lumen request instead of a generic dialog.
 
 Lumen-specific protocols, private to Lumen's own processes:

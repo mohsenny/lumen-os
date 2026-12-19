@@ -83,14 +83,14 @@ Lumen may start activities on its own when it notices something ("your registrat
 ## Implementation on Linux
 
 - **Takeover detection** lives in the compositor, because only the compositor sees all input before any client. With libinput events in hand, the compositor knows which preview is under the pointer and can emit a `takeover(activity_id)` event to the orchestrator before forwarding the input. See [chapter 06](06-shell-and-compositor.md).
-- **Pausing an activity** means the orchestrator stops issuing capability calls for it and, for engines that are mid-operation, asks the engine to finish the current atomic step. For kind 3 engines (driven by synthetic input), synthetic input to that hidden display stops immediately.
-- **Diff on hand-back** needs the engine's state before and after. For kind 1 and 2 engines, the capability bridge can expose a `describe_changes(since)` call, or the orchestrator can compare snapshots. For kind 3, a screenshot diff with a vision model is the fallback.
+- **Pausing an activity** means the orchestrator stops issuing capability calls for it and, for engines that are mid-operation, asks the engine to finish the current atomic step. For engines on rungs 3 and 4 of the capability ladder (driven through the accessibility tree or synthetic input), input to that hidden display stops immediately.
+- **Diff on hand-back** needs the engine's state before and after. For engines on rungs 1 and 2, the capability bridge can expose a `describe_changes(since)` call, or the orchestrator can compare snapshots. For rungs 3 and 4, a screenshot diff with a vision model is the fallback.
 - **Controls on demand** are generated from capability schemas. A capability with a numeric parameter, a range and a unit can be rendered as a slider by the shell without engine-specific UI code. This is one reason to insist on typed capability schemas ([chapter 05](05-engines-and-sandboxes.md)).
 - **Serious-step classification** is a policy table owned by the orchestrator and enforced again at the capability bridge. A capability declares its effect class (`read`, `reversible_write`, `outward`, `irreversible`). Policy maps effect class plus context to "no request", "request" or "request with physical yes".
 
 ## Open questions
 
-- How fast must takeover be? Proposal: the AI's next synthetic input to that preview never arrives after the person's first real input event. Is that enforceable for kind 3 engines that run in another VM?
+- How fast must takeover be? Proposal: the AI's next synthetic input to that preview never arrives after the person's first real input event. Is that enforceable for rung 4 engines that run in another VM?
 - Should a quick glance plus a word ("no") count as an override, or only hands?
 - How should initiative be tuned so that it helps without nagging? This needs testing with people.
 - How does the person learn what they can ask? Proposal: timely hints at the right moment ("you can say: do the same to the others"). Needs design.

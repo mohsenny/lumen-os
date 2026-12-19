@@ -102,8 +102,8 @@ Every state transition is an audit event.
 
 A preview is a compositor surface that shows part of an engine's output:
 
-- For kind 1 engines, the engine draws its preview directly as a Wayland surface.
-- For kind 2 and 3 engines, the engine runs on a hidden display ([chapter 05](05-engines-and-sandboxes.md)). The compositor imports the hidden display's buffers (DMA-BUF, zero copy where the GPU allows) and shows a cropped region.
+- For engines written for Lumen (rung 1 of the capability ladder), the engine draws its preview directly as a Wayland surface.
+- For other engines, the engine runs on a hidden display ([chapter 05](05-engines-and-sandboxes.md)). The compositor imports the hidden display's buffers (DMA-BUF, zero copy where the GPU allows) and shows a cropped region.
 - Thumbnails are the same buffers scaled down. To save power, thumbnails can update at a lower frame rate (for example 2 to 5 frames per second) and the focused preview at full rate.
 
 ### The activity bar

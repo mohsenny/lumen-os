@@ -61,7 +61,7 @@ The gaze point alone is not enough. Lumen needs the **object** under it:
 
 1. The compositor knows which preview is under the gaze point.
 2. The preview's engine is asked, through the capability bridge, what is at that point: `hit_test(x, y)` returns a semantic target (the sky region, layer 3, the lid of the box, the address field).
-3. For kind 3 engines without a hit test, a vision model segments the region around the point.
+3. For engines on rungs 3 and 4 without a hit test, a vision model segments the region around the point.
 4. Speech and gaze are aligned in time. "This" refers to where the person looked around the moment they said it (a window of a few hundred milliseconds before and after the word), not where they look when the sentence ends.
 
 ### Privacy
@@ -82,6 +82,6 @@ The gaze point alone is not enough. Lumen needs the **object** under it:
 ## How to contribute to this chapter
 
 - **Spike**: a small program that reads the webcam, runs face and iris landmarks, and outputs a smoothed screen point, with click-based calibration. Report accuracy in screen regions.
-- **Spike**: define the `hit_test` capability and implement it for one kind 1 engine in the prototype.
+- **Spike**: define the `hit_test` capability and implement it for one rung 1 engine in the prototype.
 - **Design**: the gaze marker and how it resolves to an object highlight.
 - **Accessibility**: how gaze-based deixis can help people with limited hand use, without becoming a click mechanism.

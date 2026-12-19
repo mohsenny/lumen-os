@@ -78,7 +78,7 @@ Model names and versions change every few months. This table names families and 
 | Addressee and quick intent | Local | Small open-weight language models (roughly 1 to 4 billion parameters) such as the Qwen, Llama, Gemma or Phi families, or a fine-tuned classifier | Constrained output; fine-tuning on Lumen intents likely helps |
 | Embeddings for Memory | Local | Small open embedding models | Check licence and language coverage |
 | Planning, documents, web pages | Cloud | Frontier models from Anthropic (Claude), OpenAI (GPT), Google (Gemini), or large open-weight models served elsewhere | Strong tool use and long context matter most |
-| Vision on screenshots (kind 3) | Cloud, later local | Frontier multimodal models; computer-use capable models | Slow; used only where structured access fails |
+| Vision on screenshots (rung 4) | Cloud, later local | Frontier multimodal models; computer-use capable models | Slow; used only where structured access fails |
 
 Local runtimes: llama.cpp (GGUF models, CPU and GPU, runs on ARM64), Ollama (a convenient wrapper around llama.cpp), ONNX Runtime for speech and vision models, vLLM for a GPU server if a household has one. Assumption: inside the step 3 VM on a Mac, local inference runs on the CPU only, because the Mac's GPU and Neural Engine are not available to the Linux guest in a useful way. This favours very small local models in step 3.
 
