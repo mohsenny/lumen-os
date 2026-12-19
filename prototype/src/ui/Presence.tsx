@@ -5,7 +5,7 @@ import { useUi } from '../store';
 import { AppMark } from './icons';
 import { DEFAULT_APPS, type Role } from '../defaults';
 
-const LABEL: Record<PState, string> = { resting: 'Resting', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', working: 'Working', driving: 'You are driving' };
+const LABEL: Record<PState, string> = { resting: 'Standby', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', working: 'Working', driving: 'You are driving' };
 const ROLE: Record<string, Role> = { mail: 'mail', calendar: 'calendar', code: 'code' };
 const BARS = Array.from({ length: 17 }, (_, i) => i);
 

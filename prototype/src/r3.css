@@ -24,8 +24,11 @@
 .cap { border: 0; background: rgba(10, 12, 20, 0.34); box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 14px 40px rgba(0, 0, 0, 0.25); }
 
 /* Wallpaper */
-.wall-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.wall-gl.nogl { background: radial-gradient(90% 70% at 50% 0%, #18203a, #05060a 70%); }
+.wp-layer { position: absolute; inset: 0; overflow: hidden; }
+.wp-in { animation: wpin 1.2s var(--ease) both; }
+@keyframes wpin { from { opacity: 0; } }
+.wp-stage { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%); background-size: 100% 100%; }
+.wp-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(3, 5, 12, 0.45)), linear-gradient(180deg, rgba(3, 5, 12, 0.18), transparent 30%, rgba(3, 5, 12, 0.3)); }
 .wall .grain { opacity: 0.045; }
 
 /* Previews float with light, not frames */
@@ -435,3 +438,13 @@
 .using .demo-app:hover .demo-tip, .using .demo-app:focus-visible .demo-tip, .using .demo-app.hint .demo-tip { opacity: 1; transform: translate(0, 0); }
 .using .demo-app.hint .demo-tile { animation: demo-hint 2.2s ease-in-out infinite; }
 @keyframes demo-hint { 0%, 100% { box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 0 0 0 rgba(109, 124, 255, 0.55); } 50% { box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 0 0 7px rgba(109, 124, 255, 0); } }
+
+/* Wallpaper picker */
+.qc-wp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 2px; }
+.qc-wp button { padding: 0; border-radius: 9px; overflow: hidden; aspect-ratio: 16 / 9; box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.2); transition: box-shadow 0.25s, transform 0.25s; }
+.qc-wp button:hover { transform: scale(1.04); }
+.qc-wp button.on { box-shadow: 0 0 0 2px var(--acc); }
+.qc-wp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.qc-credit { display: block; margin: 8px 4px 0; font-size: 10.5px; color: var(--ink3); }
+.qc-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.wall.locked .veil { background: rgba(4, 5, 9, 0.22); backdrop-filter: blur(7px); }

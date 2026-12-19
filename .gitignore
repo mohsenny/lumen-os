@@ -40,3 +40,6 @@ archive/explorations/Halden-concept-v2.pdf
 archive/explorations/**/shots/
 archive/explorations/shots/
 !prototype/public/models/
+
+# Full-size wallpaper renders (the app uses prototype/public/wallpapers)
+tools/wallpapers/*.jpg

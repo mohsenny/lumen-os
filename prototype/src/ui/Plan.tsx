@@ -256,7 +256,6 @@ export function ProposalCard({ prop }: { prop: Prop | null }) {
       <div className="pc-head">
         <LumenOrb s={12} />
         <span className="pc-h">{P.head}</span>
-        {last.v === 1 && <span className="pc-chg" key="c">Changed</span>}
       </div>
       <div className="pc-rows" style={{ height }}>
         {deferred.length > 0 && <span className="pc-later" style={{ top: order.length * ROW + 6 }}>Later</span>}

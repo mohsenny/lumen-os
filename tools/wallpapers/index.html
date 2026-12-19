@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen wallpaper candidates</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a0a0c; color: #e4e4e7; font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 2200px; margin: 0 auto; padding: 48px 40px 96px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .lede { color: #a1a1aa; margin: 0 0 40px; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #a5b4fc; margin: 64px 0 20px; }
+  h2 + p { color: #a1a1aa; margin: -12px 0 24px; }
+  .card { margin: 0 0 48px; }
+  .card header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+  .card h3 { font-size: 20px; font-weight: 600; margin: 0; }
+  .card .mood { color: #a1a1aa; }
+  .card .credit { margin-left: auto; color: #71717a; font-size: 13px; }
+  .card .credit a { color: inherit; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .pair { grid-template-columns: 1fr; } }
+  .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #111 center / cover no-repeat; container-type: inline-size; display: block; }
+  .tag { position: absolute; left: 10px; top: 10px; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.45); color: #d4d4d8; }
+
+  /* Rough Lumen layout, in percent of the screen, drawn as glass so the wallpaper shows through */
+  .ui > * { position: absolute; }
+  .glass { background: rgba(14, 14, 22, 0.42); backdrop-filter: blur(1.6cqw) saturate(1.3); -webkit-backdrop-filter: blur(1.6cqw) saturate(1.3); border: 1px solid rgba(255,255,255,0.10); color: #fff; }
+  .pill { border-radius: 99cqw; }
+  .ui .chips { left: 47.6%; top: 1.6%; width: 4.9%; height: 4.4%; }
+  .ui .hint { left: 43%; top: 6.6%; width: 14%; white-space: nowrap; height: 2.8%; border-radius: 0.5cqw; font-size: 0.72cqw; display: grid; place-items: center; }
+  .ui .s1 { left: 81.3%; top: 1.6%; width: 3.6%; height: 3.4%; }
+  .ui .s2 { left: 85.6%; top: 1.6%; width: 2.4%; height: 3.4%; }
+  .ui .s3 { left: 87.9%; top: 1.6%; width: 11.1%; height: 3.4%; font-size: 0.8cqw; display: flex; align-items: center; justify-content: flex-end; padding-right: 1cqw; }
+  .ui .left { left: 2.9%; top: 20%; width: 46.2%; height: 49.8%; border-radius: 1.4cqw; padding: 2.2cqw 2.3cqw; }
+  .ui .left small { display: block; font-size: 0.8cqw; color: rgba(255,255,255,0.6); }
+  .ui .left b { display: block; font-size: 1.9cqw; font-weight: 600; margin-top: 0.3cqw; }
+  .ui .line { position: absolute; left: 3%; right: 3%; top: 44%; height: 2px; background: rgba(255,255,255,0.25); }
+  .ui .slot { position: absolute; top: 55%; height: 27%; border-radius: 0.9cqw; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); padding: 0.9cqw; font-size: 1.5cqw; font-weight: 600; }
+  .ui .slot span { display: block; font-size: 0.85cqw; font-weight: 400; opacity: .8; margin-top: .3cqw; }
+  .ui .right { left: 50.9%; top: 20%; width: 46.2%; height: 49.8%; border-radius: 1.4cqw; background: rgba(255,255,255,0.96); padding: 1.6cqw 1.6cqw; }
+  .ui .right i { display: block; height: 0.7cqw; margin: 1.25cqw 0; border-radius: 1cqw; background: #e4e4e7; }
+  .ui .right i:nth-child(odd) { width: 86%; } .ui .right i:nth-child(3n) { width: 70%; }
+  .ui .say { left: 27.1%; top: 85.6%; width: 45.8%; height: 7.2%; border-radius: 1cqw; font-size: 1cqw; display: flex; align-items: center; padding-left: 2cqw; }
+  .ui .say::before { content: ""; width: .5cqw; height: .5cqw; border-radius: 50%; background: #a5b4fc; margin-right: .8cqw; }
+  .ui .speak { left: 42.3%; top: 94.6%; width: 15.4%; height: 3.6%; }
+  .ui .orb { left: 1%; top: 94%; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; }
+  .ui .dock { left: 98.3%; top: 91.5%; width: 2%; height: 6.5%; border-radius: 0.8cqw 0 0 0.8cqw; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lumen wallpaper candidates</h1>
+  <p class="lede">Nature as the calm, human side of the screen, with light as the thread. Left: the wallpaper alone. Right: the same wallpaper under a rough Lumen layout. Click an image to open it at 3840x2160.</p>
+  <div id="list"></div>
+</main>
+<script>
+const groups = [
+  { title: 'The lake set: one valley, three moods', note: 'Drawn for Lumen. Same ridges, trees and lake; the light changes through the day.', items: [
+    ['landscape-day.jpg', 'Lake: day', 'Teal morning, the sun just clearing the ridge, a heron at the water.'],
+    ['landscape-evening.jpg', 'Lake: evening', 'Violet sky turning to amber, the sun settling into the valley, a deer on the bank.'],
+    ['landscape-night.jpg', 'Lake: night', 'Navy sky full of stars, moonlight laid across a still lake.'],
+  ] },
+  { title: 'More scenes in the same hand', note: 'Drawn for Lumen.', items: [
+    ['scene-dunes.jpg', 'Dunes at dusk', 'A low sun over soft rose dunes, a fennec watching it go.'],
+    ['scene-headland.jpg', 'Headland in mist', 'Blue hour on the coast, one lighthouse lit against the fog.'],
+    ['scene-clearing.jpg', 'Forest clearing', 'Light falling through pines into a quiet meadow.'],
+  ] },
+  { title: 'Photographs and paintings', note: 'Public domain or CC0. Sources in SOURCES.md.', items: [
+    ['photo-brofjorden-moon.jpg', 'Moon over Brofjorden', 'Blue hour on a Swedish fjord, a half moon and its reflection.', 'W.carter, CC0', 'https://commons.wikimedia.org/wiki/File:Waxing_half_moon_over_Brofjorden_1.jpg'],
+    ['photo-great-sand-dunes.jpg', 'Great Sand Dunes', 'Last light on a sharp dune ridge, deep shadow below.', 'NPS / Debra Miller, public domain', 'https://commons.wikimedia.org/wiki/File:Dunes_at_sunset_along_the_southern_edge_of_the_dune_field_in_Great_Sand_Dunes_National_Park._NPS-Debra_Miller_(18659276586).jpg'],
+    ['painting-church-aurora.jpg', 'Aurora Borealis, 1865', 'A dark Arctic bay under a curtain of northern light.', 'Frederic Edwin Church, public domain', 'https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_Aurora_Borealis_-_Google_Art_Project.jpg'],
+    ['photo-fuji-dusk.jpg', 'Fuji at dusk', 'A still lake and a soft sky, the mountain small on the horizon.', 'Romain Guy, CC0', 'https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg'],
+  ] },
+];
+const ui = `<div class="ui">
+  <div class="glass pill chips"></div><div class="glass hint">2 emails need you, 14 can wait</div>
+  <div class="glass pill s1"></div><div class="glass pill s2"></div><div class="glass pill s3">08:05</div>
+  <div class="glass left"><small>Tuesday, 15 December</small><b>3 meetings</b><div class="line"></div>
+    <div class="slot" style="left:9%;width:23%">09:30<span>Standup</span></div>
+    <div class="slot" style="left:44%;width:23%">13:00<span>CSV export review</span></div>
+    <div class="slot" style="left:69%;width:23%">16:00<span>1:1 with Marta</span></div></div>
+  <div class="right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="glass say">Three meetings</div><div class="glass pill speak"></div>
+  <div class="glass orb"></div><div class="glass dock"></div></div>`;
+const list = document.getElementById('list');
+for (const g of groups) {
+  list.insertAdjacentHTML('beforeend', `<h2>${g.title}</h2><p>${g.note}</p>`);
+  for (const [file, name, mood, credit, url] of g.items) {
+    list.insertAdjacentHTML('beforeend', `<section class="card">
+      <header><h3>${name}</h3><span class="mood">${mood}</span>${credit ? `<span class="credit"><a href="${url}">${credit}</a></span>` : ''}</header>
+      <div class="pair">
+        <a class="frame" href="${file}" style="background-image:url('${file}')"><span class="tag">Wallpaper</span></a>
+        <a class="frame" href="${file}" style="background-image:url('${file}')">${ui}</a>
+      </div></section>`);
+  }
+}
+</script>
+</body>
+</html>
