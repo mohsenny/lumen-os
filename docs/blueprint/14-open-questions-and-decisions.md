@@ -14,7 +14,7 @@ A good decision record says what was decided, why, what was rejected, and what w
 
 ## Decisions made
 
-From the proposal, December 2026. Each can be challenged through an RFC.
+D1 to D15 come from the proposal, December 2026. D16 was added on 19 December 2026. Each can be challenged through an RFC.
 
 | # | Decision | Why | Revisit if |
 |---|---|---|---|
@@ -33,6 +33,7 @@ From the proposal, December 2026. Each can be challenged through an RFC.
 | D13 | First target: a single person's computer, in an ARM Linux VM on a Mac | The hardware the project started on; fastest start | Contributors bring other hardware |
 | D14 | Licence: Apache 2.0 for code, CC BY 4.0 for documentation and the blueprint. The name Lumen is not licensed. Contributions use the Developer Certificate of Origin. | Easy to contribute and reuse | |
 | D15 | One calm voice for the Presence | Consistency | People want a choice |
+| D16 | When a vendor refuses automation: Lumen never disguises the agent as a person, drops to rung 5 (the person drives the full app) on an explicit refusal, and logs which rung each action used. See [05](05-engines-and-sandboxes.md#when-the-vendor-says-no). | Respect vendors' terms, keep the person in control, and make every action auditable | The law or vendor terms change |
 
 ## Proposed, not yet decided
 
@@ -67,7 +68,7 @@ Collected from all chapters. The ones near the top block the most work.
 10. **Windows on ARM** in a nested VM: possible and legal? ([05](05-engines-and-sandboxes.md))
 11. **Initiative**: how to help without nagging? ([01](01-principles-and-interaction-model.md))
 12. **Children**: how does a child profile work in practice? ([12](12-security-and-threat-model.md))
-13. **Vendor cooperation**: the experience needs rung 1 or 2 interfaces. Which apps have them, and what does Lumen do when terms forbid automation? ([05](05-engines-and-sandboxes.md))
+13. **Vendor cooperation**: the experience needs rung 1 or 2 interfaces. Which apps have them, and how do we get more vendors to ship them? (What Lumen does on an explicit refusal is decided in D16.) ([05](05-engines-and-sandboxes.md))
 
 ## How to contribute to this chapter
 
