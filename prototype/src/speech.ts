@@ -1,5 +1,7 @@
 import LINES from './lines.json';
-import { muted } from './store';
+import { pub } from './base';
+import { muted, recording } from './store';
+import { mark } from './record';
 
 // Rendered files in public/voice come first (scripts/render-voice.sh). The browser voice is the fallback.
 const FILE_OF = new Map(Object.entries(LINES).map(([id, text]) => [text as string, id]));
@@ -7,6 +9,7 @@ const PREFERRED = ['Samantha', 'Ava', 'Allison', 'Serena', 'Karen', 'Moira', 'Te
 let voice: SpeechSynthesisVoice | null = null;
 const has = typeof window !== 'undefined' && 'speechSynthesis' in window;
 let audio: HTMLAudioElement | null = null;
+let audioId = '';
 
 function pickVoice() {
   if (!has) return null;
@@ -24,6 +27,8 @@ if (has) speechSynthesis.addEventListener('voiceschanged', () => { voice = pickV
 const words = (t: string) => t.split(' ').length;
 
 function synth(text: string, onStart: (pace: number) => void, onEnd: () => void) {
+  mark('synth', text.slice(0, 24).replace(/\s/g, '_'));
+  if (recording) { onStart(330); setTimeout(onEnd, words(text) * 330); return; }
   if (!has) { onStart(0); onEnd(); return; }
   const u = new SpeechSynthesisUtterance(text);
   voice = voice ?? pickVoice();
@@ -45,8 +50,9 @@ export function speak(text: string, onStart: (pace: number) => void, onEnd: () =
   const end = () => { if (!finished) { finished = true; onEnd(); } };
   const id = FILE_OF.get(text);
   if (!id) { synth(text, onStart, end); return; }
-  const a = new Audio(`voice/${id}.m4a`);
+  const a = new Audio(pub(`voice/${id}.m4a`));
   audio = a;
+  audioId = id;
   let fell = false;
   const fallback = () => {
     if (fell || audio !== a) return;
@@ -55,21 +61,25 @@ export function speak(text: string, onStart: (pace: number) => void, onEnd: () =
     synth(text, onStart, end);
   };
   a.volume = 0.92;
+  a.muted = recording;
   a.onerror = fallback;
   a.onended = end;
   a.play().then(() => {
+    mark('voice', id);
     const ms = Number.isFinite(a.duration) ? a.duration * 1000 : words(text) * 330;
     onStart((ms * 0.9) / words(text));
   }).catch(fallback);
 }
 
 export function hush() {
-  if (audio) { audio.onended = null; audio.onerror = null; audio.pause(); audio = null; }
+  if (audio) { if (!audio.ended) mark('stop', audioId); audio.onended = null; audio.onerror = null; audio.pause(); audio = null; }
   if (has) speechSynthesis.cancel();
 }
 
 let ctx: AudioContext | null = null;
 export function chime() {
+  mark('chime');
+  if (recording) return;
   if (muted) return;
   try {
     ctx = ctx ?? new AudioContext();

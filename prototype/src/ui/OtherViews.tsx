@@ -1,4 +1,5 @@
 import { Check, Crest } from './icons';
+import { pub } from '../base';
 
 export function RenderView() {
   return (
@@ -17,7 +18,7 @@ export function PhotosView() {
   return (
     <div className="ph">
       <div className="ph-grid">
-        {[1, 2, 3, 4, 5, 6].map((i) => <img key={i} className="ph-img" src={`assets/beach-${i}.jpg`} alt="" />)}
+        {[1, 2, 3, 4, 5, 6].map((i) => <img key={i} className="ph-img" src={pub(`assets/beach-${i}.jpg`)} alt="" />)}
       </div>
       <div className="ph-foot"><span className="ok"><Check s={12} /></span>Sent to Sara, 6 photos</div>
     </div>

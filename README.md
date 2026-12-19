@@ -6,10 +6,9 @@
 [![Docs licence: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 [![Status: concept and prototype](https://img.shields.io/badge/status-concept%20and%20prototype-orange.svg)](#what-exists-today)
 
-![The Lumen prototype: a morning summary of meetings and mail, spoken by the assistant](docs/images/hero.jpg)
+![The Lumen prototype: asked by voice to change the morning plan, Lumen reorders it and the Plan drawer shows the day](docs/media/teaser.gif)
 
-<!-- DEMO: replace the line below with a demo video or GIF of the prototype. -->
-> Demo video: coming soon. Until then, [try the prototype](#try-the-prototype).
+[Watch the full demo](https://github.com/mohsenny/lumen-os/releases/latest) · [Try it in your browser](https://mohsenny.github.io/lumen-os/)
 
 ## What is Lumen
 

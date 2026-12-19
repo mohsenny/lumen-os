@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { pub } from '../base';
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -15,7 +16,7 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 const cache = new Map<string, Promise<GLTF>>();
 const load = (n: string) => {
   let p = cache.get(n);
-  if (!p) { p = loader.loadAsync(`models/${n}.glb`); cache.set(n, p); }
+  if (!p) { p = loader.loadAsync(pub(`models/${n}.glb`)); cache.set(n, p); }
   return p;
 };
 ['wanderer', 'smith', 'scout', 'armor', 'shield'].forEach(load);
@@ -484,7 +485,7 @@ export function Viewport({ shown, final = false }: { shown: boolean; final?: boo
         <circle cx="52" cy="40" r="6" fill="#e0505f" /><circle cx="14" cy="42" r="6" fill="#86b43a" /><circle cx="32" cy="10" r="6" fill="#4f8fe8" />
         <text x="52" y="42.5" fontSize="7" textAnchor="middle" fill="#1b1b1b" fontWeight="700">X</text><text x="14" y="44.5" fontSize="7" textAnchor="middle" fill="#1b1b1b" fontWeight="700">Y</text><text x="32" y="12.5" fontSize="7" textAnchor="middle" fill="#1b1b1b" fontWeight="700">Z</text>
       </svg>
-      <div className="gm-refs">{REFS.map((x) => <img key={x} src={`assets/${x}.jpg`} alt="" />)}</div>
+      <div className="gm-refs">{REFS.map((x) => <img key={x} src={pub(`assets/${x}.jpg`)} alt="" />)}</div>
     </div>
   );
 }

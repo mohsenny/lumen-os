@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { CHAPTERS, sceneAt, stepAt } from './scenario';
 import { ui, useUi } from './store';
 import { chime, hush, speak } from './speech';
+import { mark } from './record';
 import { chapter, go, next } from './nav';
 import { Wallpaper } from './ui/Wallpaper';
 import { Lock } from './ui/Lock';
@@ -21,6 +22,7 @@ function useRunner() {
   useEffect(() => {
     const st = stepAt(step);
     spoken.current = !st.say;
+    if (st.dur < 0) mark('end', st.id);
     let live = true;
     if (st.chime) chime();
     if (st.say) {

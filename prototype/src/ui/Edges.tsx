@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { pub } from '../base';
 import { ArrowDownToLine, CalendarClock, CirclePlay, UtensilsCrossed, X } from 'lucide-react';
 
 import { recording, ui, useUi } from '../store';
@@ -9,7 +10,7 @@ import { Doc } from './Doc';
 /* ---------- Shelf: things Lumen handed over, and a place to drop things ---------- */
 const ITEMS: Record<string, { name: string; sub: string; view: ReactNode }> = {
   csv: { name: 'invoices-december.csv', sub: 'From Ledgerly', view: <Doc kind="csv" w={46} /> },
-  render: { name: 'wanderer-nomad.png', sub: 'From Blender', view: <img src="assets/render-wanderer.jpg" alt="" /> },
+  render: { name: 'wanderer-nomad.png', sub: 'From Blender', view: <img src={pub('assets/render-wanderer.jpg')} alt="" /> },
 };
 
 export function Shelf({ items }: { items: string[] }) {
@@ -47,7 +48,7 @@ export function QuickLook() {
               <tbody>{ROWS.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j} className={j === 3 ? 'r' : ''}>{c}</td>)}</tr>)}</tbody>
             </table>
           </div>
-        ) : <img className="ql-img" src="assets/render-wanderer.jpg" alt="" />}
+        ) : <img className="ql-img" src={pub('assets/render-wanderer.jpg')} alt="" />}
       </div>
     </div>
   );

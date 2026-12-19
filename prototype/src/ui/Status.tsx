@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { pub } from '../base';
 import { Activity, BatteryMedium, Bluetooth, Headphones, Keyboard, LayoutGrid, LockKeyhole, Mic, Pause, Play, SkipBack, SkipForward, Speaker, Sun, Video, Volume2, Wifi } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { ui, useUi, type Panel } from '../store';
@@ -8,7 +9,7 @@ const I = { size: 15, strokeWidth: 1.8 } as const;
 const open = (p: Panel) => ui.set({ panel: ui.get().panel === p ? null : p });
 
 /* ---------- Music: the pill near the status corner and the card it opens ---------- */
-const TRACK = { title: 'Slow Tide', artist: 'Mareld', cover: 'assets/album-weave.jpg', len: 247 };
+const TRACK = { title: 'Slow Tide', artist: 'Mareld', cover: pub('assets/album-weave.jpg'), len: 247 };
 
 export function musicState(scene: Scene, off: boolean) {
   if (scene.music === 'off') return 'none' as const;

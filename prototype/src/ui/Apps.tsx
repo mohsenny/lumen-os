@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { pub } from '../base';
 import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { ui, useUi } from '../store';
@@ -49,7 +50,7 @@ function VideoSite() {
     <div className="vs">
       <div className="vs-main">
         <div className="vs-frame">
-          <img src="assets/video-cooking.jpg" alt="" />
+          <img src={pub('assets/video-cooking.jpg')} alt="" />
           <div className="vs-bar"><Play size={16} fill="#fff" /><span className="vs-track"><i /></span><span>6:12 / 18:40</span></div>
         </div>
         <h2>Green bean soup for a crowd, start to finish</h2>
@@ -58,7 +59,7 @@ function VideoSite() {
       <div className="vs-side">
         {THUMBS.map((v) => (
           <div key={v.img} className="vs-th">
-            <span className="vs-img"><img src={`assets/${v.img}.jpg`} alt="" /><em>{v.d}</em></span>
+            <span className="vs-img"><img src={pub(`assets/${v.img}.jpg`)} alt="" /><em>{v.d}</em></span>
             <span className="vs-meta"><b>{v.t}</b><span>{v.c}</span></span>
           </div>
         ))}
@@ -70,7 +71,7 @@ function VideoSite() {
 function GameBuild() {
   return (
     <div className="gb">
-      <img src="assets/ref-ripples.jpg" alt="" />
+      <img src={pub('assets/ref-ripples.jpg')} alt="" />
       <div className="gb-title"><b>SANDLINE</b><span>Playtest build 0.4</span></div>
       <div className="gb-press">Press any key</div>
     </div>
@@ -81,9 +82,9 @@ function Player() {
   const off = useUi((s) => s.musicOff);
   return (
     <div className="sp">
-      <img className="sp-bg" src="assets/album-weave.jpg" alt="" />
+      <img className="sp-bg" src={pub('assets/album-weave.jpg')} alt="" />
       <div className="sp-in">
-        <img className="sp-cover" src="assets/album-weave.jpg" alt="" />
+        <img className="sp-cover" src={pub('assets/album-weave.jpg')} alt="" />
         <div className="sp-t"><span>Playlist</span><h2>Deep Focus Tides</h2><em>Mareld, Ilse Varn, Tomo Arai and more</em></div>
         <div className="sp-list">
           {[['Slow Tide', 'Mareld', '4:07'], ['Glass Harbour', 'Ilse Varn', '3:41'], ['Low Sun', 'Tomo Arai', '5:12'], ['Salt Air', 'Mareld', '3:55'], ['Night Ferry', 'Kai Lund', '4:28']].map(([t, a, d], i) => (

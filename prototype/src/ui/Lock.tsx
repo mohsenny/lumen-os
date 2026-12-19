@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { pub } from '../base';
 import { Fingerprint, ScanFace } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { stepIndex } from '../scenario';
@@ -31,7 +32,7 @@ export function Lock({ scene }: { scene: Scene }) {
                   return <line key={i} x1={100 + Math.sin(a) * 88} y1={100 - Math.cos(a) * 88} x2={100 + Math.sin(a) * 96} y2={100 - Math.cos(a) * 96} style={{ animationDelay: `${0.4 + (i % 36) * 0.055 + (i >= 36 ? 0.02 : 0)}s` }} />;
                 })}
               </svg>
-              <img className="av big" src="assets/avatars/alex.svg" alt="" />
+              <img className="av big" src={pub('assets/avatars/alex.svg')} alt="" />
               <span className="sweep" />
               <svg className="face-ok" viewBox="0 0 48 48" fill="none"><path d="M15 24.5l6.2 6.2L33.5 18" pathLength={1} /></svg>
             </div>
