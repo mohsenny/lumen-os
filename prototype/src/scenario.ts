@@ -199,7 +199,7 @@ const GAME: Step[] = [
     id: 'g-on', dur: 4200, ...talk('g-on'),
     mark: 'Game: added to the Plan', patch: { presence: 'working', attention: 'desert nomads', hear: null, ...talk('g-on'), focus: null, game: 'morph', plan: TP.nomad, acts: [mailLive, chars, restyle('Blender: restyling the wanderer as a desert nomad')] },
   },
-  { id: 'g-open', dur: 11000, patch: { presence: 'working', attention: 'the wanderer', say: null, focus: 'blender' } },
+  { id: 'g-open', dur: 12600, patch: { presence: 'working', attention: 'the wanderer', say: null, focus: 'blender' } },
   {
     id: 'g-done', dur: 5600, ...talk('g-done'),
     patch: { presence: 'speaking', attention: 'the wanderer', ...talk('g-done'), shelf: ['csv', 'render'], plan: TP.nomadDone, acts: [mailLive, chars, restyle('Blender: wanderer done, restyling the smith and the scout')] },

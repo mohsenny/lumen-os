@@ -293,18 +293,27 @@
 .ph-grid img.ph-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Game: turntables and the viewport */
-.gm-turn { position: absolute; inset: 0; background: #17181d; }
+.gm-turn { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 38%, #34322f 0%, #222125 55%, #161619 100%); }
 .gm-turn canvas, .gm-vp canvas { position: absolute; inset: 0; width: 1120px; height: 680px; display: block; }
-.gm-names { position: absolute; left: 0; right: 0; bottom: 70px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 60px; text-align: center; font-size: 16px; font-weight: 500; color: var(--ink2); letter-spacing: 0.01em; }
-.gm-vp { position: absolute; inset: 0; background: #303030; }
-.gm-vp canvas.gm-noise { mix-blend-mode: normal; pointer-events: none; }
-.gm-gizmo { position: absolute; right: 22px; top: 22px; width: 70px; height: 70px; opacity: 0.9; transition: opacity 0.6s; }
-.gm-refs { position: absolute; left: 22px; top: 22px; display: flex; gap: 8px; transition: opacity 0.8s; }
-.gm-refs img { width: 104px; height: 70px; object-fit: cover; border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
-.gm-sample { position: absolute; left: 50%; bottom: 26px; width: 200px; margin-left: -100px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; transition: opacity 0.8s; }
-.gm-sample i { display: block; height: 100%; background: var(--acc); box-shadow: 0 0 8px var(--acc); }
-.gm-vp.ph-done .gm-sample { opacity: 0; }
-.gm-vp.ph-render .gm-refs, .gm-vp.ph-done .gm-refs, .gm-vp.ph-render .gm-gizmo, .gm-vp.ph-done .gm-gizmo { opacity: 0.25; }
+.gm-names { position: absolute; left: 0; right: 0; bottom: 64px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 60px; text-align: center; font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.72); letter-spacing: 0.02em; }
+.gm-vp { position: absolute; inset: 0; background: #3d3d3d; font-family: 'Inter', system-ui, sans-serif; }
+.bl-head { position: absolute; left: 0; right: 0; top: 0; height: 38px; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: #303030; border-bottom: 1px solid #262626; color: #e6e6e6; font-size: 14px; }
+.bl-head > span { padding: 5px 9px; border-radius: 5px; white-space: nowrap; }
+.bl-head svg { width: 17px; height: 17px; display: block; }
+.bl-ed { color: #cfcfcf; }
+.bl-dd { background: #545454; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); margin-right: 6px; }
+.bl-dd::after { content: ''; display: inline-block; margin-left: 8px; border: 4px solid transparent; border-top-color: #bdbdbd; transform: translateY(2px); }
+.bl-gap { flex: 1; padding: 0 !important; }
+.bl-shade { display: flex; gap: 1px; padding: 0; border-radius: 6px; overflow: hidden; background: #262626; }
+.bl-shade span { width: 34px; height: 26px; display: grid; place-items: center; background: #545454; color: #e0e0e0; transition: background 0.25s, color 0.25s; }
+.bl-shade span.on { background: #4772b3; color: #fff; }
+.bl-info { position: absolute; left: 18px; top: 50px; display: flex; flex-direction: column; gap: 3px; color: #e8e8e8; font-size: 14px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.bl-info b { font-weight: 500; }
+.bl-info .bl-mode { color: #9fb7e0; }
+.gm-gizmo { position: absolute; right: 22px; top: 52px; width: 76px; height: 76px; opacity: 0.92; transition: opacity 0.6s; }
+.gm-refs { position: absolute; left: 18px; bottom: 18px; display: flex; gap: 8px; transition: opacity 0.8s; }
+.gm-refs img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+.gm-vp.m-rendered .gm-refs { opacity: 0.35; }
 
 /* Video site, game build, player and team chat in full */
 .vs { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 300px; gap: 22px; padding: 22px; background: #0f0f12; color: #f1f1f1; }

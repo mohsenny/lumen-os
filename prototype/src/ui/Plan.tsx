@@ -4,7 +4,7 @@ import { changes, progress, PROPOSALS, type NState, type PItem, type Prop, type 
 import { CITIZEN_HUES, sceneAt, stepAt, steps } from '../scenario';
 import { go } from '../nav';
 import { ui, useUi } from '../store';
-import type { Brand } from '../brands';
+import { BRANDS, type Brand } from '../brands';
 import { AppIcon, AppMark, Check, LumenOrb, WebMark } from './icons';
 
 const CITY_HUES: [string, string, string] = ['#ff9f6b', '#ff6fa0', '#6ec7ff'];
@@ -30,11 +30,11 @@ function openItem(it: PItem) {
   const here = sceneAt(st.step);
   if (it.s === 'done' && h.file && here.shelf.includes(h.file)) { ui.set({ look: h.file, planOpen: false }); return; }
   if (!here.acts.some((a) => a.id === h.act)) {
-    if (st.mode !== 'guided') return;
     const n = steps().length;
     let at = -1;
-    for (let d = 1; d < n && at < 0; d++) for (const i of [st.step + d, st.step - d]) if (at < 0 && i >= 0 && i < n && sceneAt(i).acts.some((a) => a.id === h.act)) at = i;
-    if (at < 0) return;
+    if (st.mode === 'guided') for (let d = 1; d < n && at < 0; d++) for (const i of [st.step + d, st.step - d]) if (at < 0 && i >= 0 && i < n && sceneAt(i).acts.some((a) => a.id === h.act)) at = i;
+    // The work is not part of this chapter: open the app it lives in instead.
+    if (at < 0) { const app = it.touch.find((t) => t in BRANDS); if (app) ui.set({ app, planOpen: false }); return; }
     go(at);
   }
   ui.set({ focus: h.act, planOpen: false, ...(st.mode === 'guided' ? { paused: true } : {}) });

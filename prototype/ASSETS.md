@@ -1,6 +1,6 @@
 # Assets
 
-Photos in `public/assets/`, resized to at most 600 px (the video frame 1280 px). All are CC0 or public domain (PDM), found through Openverse. No photo shows an identifiable person as the user. Documents, the CSV and the character renders are drawn in code and invented.
+Photos in `public/assets/`, resized to at most 600 px (the video frame 1280 px). All are CC0 or public domain (PDM), found through Openverse. No photo shows an identifiable person as the user. Documents and the CSV are drawn in code and invented. `render-wanderer.jpg` is a frame of the Game chapter's own viewport.
 
 | File | Title at source | Author | Licence | Source |
 |---|---|---|---|---|
@@ -38,4 +38,16 @@ Photos in `public/assets/`, resized to at most 600 px (the video frame 1280 px).
 
 ## Code libraries added in round 3
 
-- three.js, MIT, for the Game chapter.
+- three.js, MIT, for the Game chapter, including its GLTFLoader, meshopt decoder, RoomEnvironment and SkeletonUtils add-ons.
+
+## Characters (Game chapter)
+
+GLB files in `public/models/`, all by [Quaternius](https://quaternius.com), CC0 1.0, downloaded from Poly Pizza. Each was shrunk with `tools/models/prep.mjs` (only the Idle clip kept, meshopt compression). Total 1.7 MB. The nomad cloak and scarf are built in code (`src/ui/Game.tsx`).
+
+| File | Title at source | Used as | Licence | Source |
+|---|---|---|---|---|
+| wanderer.glb | Adventurer | Wanderer (backpack hidden) | CC0 1.0 | https://poly.pizza/m/5EGWBMpuXq |
+| smith.glb | King | Smith (crown hidden, tunic recoloured) | CC0 1.0 | https://poly.pizza/m/I1gTjmuK2m |
+| scout.glb | Hooded Adventurer | Scout | CC0 1.0 | https://poly.pizza/m/y9KWOVG21R |
+| armor.glb | Armor Metal | Wanderer's knight armour | CC0 1.0 | https://poly.pizza/m/TMUoxILh9w |
+| shield.glb | Shield | Wanderer's knight shield | CC0 1.0 | https://poly.pizza/m/srN1KGAO7f |
