@@ -10,7 +10,7 @@ const shot = (n) => p.screenshot({ path: out + 'r2-' + n + '.png' });
 const w = (ms) => p.waitForTimeout(ms);
 const to = async (n) => { for (let i = 0; i < n; i++) { await p.keyboard.press('ArrowRight'); await w(60); } };
 const open = async (chapter) => {
-  await p.goto(`http://127.0.0.1:5300/?mute&chapter=${chapter}`);
+  await p.goto(`http://127.0.0.1:5300/?mute&record&chapter=${chapter}`);
   await p.click('.seg button:has-text("Free")');
   await p.keyboard.press('h');
   await p.mouse.move(5, 500);

@@ -1,21 +1,9 @@
 import { useEffect, useRef } from 'react';
 
-// Slow light through mist and glass, drawn in a fragment shader. Three moods follow the clock.
-export type Mood = 'morning' | 'day' | 'night';
-export function moodOf(time: string): Mood {
-  const [h, m] = time.split(':').map(Number);
-  const t = h + m / 60;
-  if (t >= 18 || t < 6) return 'night';
-  return t < 10 ? 'morning' : 'day';
-}
-
+// Slow light through mist and glass, drawn in a fragment shader. One constant palette: the light drifts, the mood never changes.
 type Pal = { top: number[]; low: number[]; light: number[]; mist: number[]; src: [number, number]; power: number };
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
-const MOODS: Record<Mood, Pal> = {
-  morning: { top: hex('#1c1524'), low: hex('#07070c'), light: hex('#ffc49a'), mist: hex('#c77f93'), src: [0.16, 1.08], power: 1.0 },
-  day: { top: hex('#101a2c'), low: hex('#05070c'), light: hex('#d6e4ff'), mist: hex('#6b85c8'), src: [0.52, 1.12], power: 0.95 },
-  night: { top: hex('#0a0b1c'), low: hex('#020309'), light: hex('#9aa0ff'), mist: hex('#3b3f92'), src: [0.84, 1.06], power: 0.7 },
-};
+const PAL: Pal = { top: hex('#101a2c'), low: hex('#05070c'), light: hex('#d6e4ff'), mist: hex('#6b85c8'), src: [0.52, 1.12], power: 0.9 };
 
 const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
 const FRAG = `
@@ -79,19 +67,15 @@ function setup(cv: HTMLCanvasElement) {
   return { gl, u };
 }
 
-const mix = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] - v) * k);
-
-export function Wallpaper({ locked, time }: { locked: boolean; time: string }) {
+export function Wallpaper({ locked }: { locked: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const target = useRef<Pal>(MOODS[moodOf(time)]);
-  target.current = MOODS[moodOf(time)];
 
   useEffect(() => {
     const cv = ref.current!;
     const g = setup(cv);
     if (!g) { cv.classList.add('nogl'); return; }
     const { gl, u } = g;
-    let cur: Pal = { ...target.current };
+    const cur = PAL;
     let raf = 0;
     const t0 = performance.now() - 40000;
     const size = () => {
@@ -102,14 +86,7 @@ export function Wallpaper({ locked, time }: { locked: boolean; time: string }) {
     };
     size();
     window.addEventListener('resize', size);
-    let last = performance.now();
     const frame = (now: number) => {
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
-      const k = 1 - Math.exp(-dt / 1.6); // moods cross-fade over a few seconds
-      const tg = target.current;
-      cur = { top: mix(cur.top, tg.top, k), low: mix(cur.low, tg.low, k), light: mix(cur.light, tg.light, k), mist: mix(cur.mist, tg.mist, k),
-        src: mix(cur.src, tg.src, k) as [number, number], power: cur.power + (tg.power - cur.power) * k };
       gl.uniform2f(u('res'), cv.width, cv.height);
       gl.uniform1f(u('t'), (now - t0) / 1000);
       gl.uniform3fv(u('top'), cur.top);

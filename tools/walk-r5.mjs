@@ -7,7 +7,7 @@ const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.a
 const p = await b.newPage({ viewport: { width: 1600, height: 960 }, deviceScaleFactor: 1.25 });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 const w = (ms) => p.waitForTimeout(ms);
-await p.goto('http://127.0.0.1:5300/?mute'); await w(2200);
+await p.goto('http://127.0.0.1:5300/?mute&record'); await w(2200);
 await p.screenshot({ path: root + 'shots/r5-1-signin.png' });
 for (let i = 0; i < 40; i++) {
   const on = await p.evaluate(() => !document.querySelector('.lock').classList.contains('gone'));

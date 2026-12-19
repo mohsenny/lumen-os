@@ -1,4 +1,5 @@
 // Round 4 walk (dev server on 5300): sign-in once in Play all, Demo panel open, jump, close on play.
+// It drives the Demo panel, so it runs without ?record and takes no screenshots: the panel never appears in one.
 import { createRequire } from 'module';
 const require = createRequire(process.env.PLAYWRIGHT_FROM || import.meta.url);
 const { chromium } = require('playwright');
@@ -10,7 +11,6 @@ const w = (ms) => p.waitForTimeout(ms);
 await p.goto('http://127.0.0.1:5300/?mute'); await w(600);
 await p.click('.demo-app'); await w(600);
 console.log('panel open', await p.locator('.dpanel').count());
-await p.screenshot({ path: root + 'shots/r4-1-panel.png' });
 await p.click('.dchaps button:has-text("Play all")'); await w(300);
 console.log('closed after chapter pick', await p.locator('.dpanel').count());
 let locks = 0, prev = false, desk = 0;
@@ -25,11 +25,9 @@ await p.click('.demo-app'); await w(500);
 const marks = await p.locator('.dscrub button').count();
 await p.locator('.dscrub button').nth(Math.floor(marks / 2)).click(); await w(700);
 console.log('checkpoints', marks, 'now at', await p.locator('.dscrub button.now').count());
-await p.screenshot({ path: root + 'shots/r4-2-jumped.png' });
 if (await p.locator('.dbtn.big[aria-label=Pause]').count()) { await p.click('.dbtn.big'); await w(200); }
 await p.click('.dbtn.big'); await w(500);
 console.log('panel after play', await p.locator('.dpanel').count());
-await p.screenshot({ path: root + 'shots/r4-3-playing.png' });
 // single chapter after sign-in skips sign-in
 await p.keyboard.press('2'); await w(400);
 console.log('lock visible on chapter 2:', await p.evaluate(() => !document.querySelector('.lock').classList.contains('gone')));

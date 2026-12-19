@@ -156,7 +156,7 @@ function Status({ st, d }: { st: RowState; d: number }) {
 function Dashboard({ stage }: { stage: Stage }) {
   const rows: RowState[] =
     stage === 'upload' ? ['up', 'up', 'up', 'up', 'up', 'none', 'none']
-      : stage === 'ask' ? ['ok', 'ok', 'ok', 'ok', 'ok', 'mail', 'old']
+      : stage === 'ask' ? ['ok', 'ok', 'ok', 'ok', 'ok', 'mail', 'req']
         : ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'req'];
   const submitted = stage === 'submitted';
   return (
@@ -180,7 +180,7 @@ function Dashboard({ stage }: { stage: Stage }) {
         ))}
       </div>
       <div className="pt-foot">
-        <span>{stage === 'upload' ? '5 of 7 documents' : stage === 'ask' ? '6 of 7 documents' : '6 of 7 documents, 1 on its way'}</span>
+        <span>{stage === 'upload' ? '5 of 7 documents' : stage === 'ask' ? '6 of 7 documents, 1 on its way' : '6 of 7 documents, 1 on its way'}</span>
         <button className={`pt-btn wide ${stage === 'request' ? 'ready' : ''} ${submitted ? 'done' : ''}`}>{submitted ? 'Submitted' : 'Submit documents'}</button>
       </div>
     </div>

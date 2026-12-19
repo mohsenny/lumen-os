@@ -17,7 +17,10 @@ export function createStore<T extends object>(initial: T) {
   };
 }
 
-export const muted = new URLSearchParams(location.search).has('mute');
+const q = new URLSearchParams(location.search);
+export const muted = q.has('mute');
+// Recording: the Demo icon and panel are gone from the page. Keys, ?chapter= and autoplay still work.
+export const recording = q.has('record');
 
 export type Mode = 'guided' | 'free';
 export type ChapterId = 'morning' | 'work' | 'game' | 'citizen' | 'all';
@@ -39,12 +42,14 @@ type Ui = {
   musicOff: boolean; // the person paused the music themselves
   stopped: string[]; // activities stopped from the System view
   held: string[]; // activities paused from the System view
+  priv: boolean; // Private: Lumen does not remember, does not listen, and hides private content
+  planOpen: boolean; // the Plan drawer is pinned open
 };
 
 // With sound on, the browser only allows speech after a gesture, so playback waits for the first key or click.
 const asked = new URLSearchParams(location.search).get('chapter');
 const firstChapter: ChapterId = asked === 'morning' || asked === 'work' || asked === 'game' || asked === 'citizen' ? asked : 'all';
-export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted, hidden: false, focus: undefined, seen: [], hold: false, controls: false, signedIn: false, panel: null, app: null, musicOff: false, stopped: [], held: [] });
+export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted && !recording, hidden: false, focus: undefined, seen: [], hold: false, controls: false, signedIn: false, panel: null, app: null, musicOff: false, stopped: [], held: [], priv: false, planOpen: false });
 
 export function useUi<U>(pick: (s: Ui) => U): U {
   return useSyncExternalStore(ui.subscribe, () => pick(ui.get()));

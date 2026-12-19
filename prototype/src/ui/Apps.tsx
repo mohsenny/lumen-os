@@ -8,12 +8,13 @@ import { BrandTile } from './icons';
 import { DayView, MailView } from './Morning';
 import { CiView, LedgerlyView } from './Work';
 import { PhotosView } from './OtherViews';
+import { PlanApp, PlanTile } from './Plan';
 
 const Viewport = lazy(() => import('./Game').then((m) => ({ default: m.Viewport })));
 
 // The installed engines. Lumen works through them; any of them can be opened in full.
-export const APPS: { id: Brand; name: string }[] = [
-  { id: D.browser, name: 'Browser' }, { id: D.mail, name: 'Mail' }, { id: D.calendar, name: 'Calendar' }, { id: D.chat, name: 'Team chat' },
+export const APPS: { id: Brand | 'plan'; name: string }[] = [
+  { id: 'plan', name: 'Plan' }, { id: D.browser, name: 'Browser' }, { id: D.mail, name: 'Mail' }, { id: D.calendar, name: 'Calendar' }, { id: D.chat, name: 'Team chat' },
   { id: D.code, name: 'Code' }, { id: 'terminal', name: 'Terminal' }, { id: 'gitlab', name: 'GitLab' }, { id: 'blender', name: 'Blender' },
   { id: 'godot', name: 'Godot' }, { id: D.music, name: 'Spotify' }, { id: 'jitsi', name: 'Calls' }, { id: 'firefox', name: 'Firefox' },
 ];
@@ -26,7 +27,7 @@ export function AppsSheet() {
         <div className="ap-grid">
           {APPS.map((a) => (
             <button key={a.id} className="ap" onClick={() => ui.set({ app: a.id, panel: null })}>
-              <BrandTile brand={a.id} size={56} /><span>{a.name}</span>
+              {a.id === 'plan' ? <PlanTile size={56} /> : <BrandTile brand={a.id} size={56} />}<span>{a.name}</span>
             </button>
           ))}
         </div>
@@ -146,6 +147,7 @@ function body(id: string, scene: Scene): ReactNode {
     case 'godot': return <GameBuild />;
     case 'spotify': return <Player />;
     case 'terminal': return <TerminalApp />;
+    case 'plan': return <PlanApp plan={scene.plan} date={scene.date} />;
     case 'teams': return <ChatApp />;
     default: return <PhotosView />;
   }
@@ -164,7 +166,7 @@ export function FullApp({ id, scene }: { id: string; scene: Scene }) {
   return (
     <div className="full" onClick={(e) => e.stopPropagation()} style={{ width: 1120 * s, height: 680 * s + 44 }}>
       <div className="full-bar">
-        <BrandTile brand={id as Brand} size={20} /><span>{b?.title}</span>
+        {id === 'plan' ? <PlanTile size={20} /> : <BrandTile brand={id as Brand} size={20} />}<span>{id === 'plan' ? 'Plan' : b?.title}</span>
         <button onClick={() => ui.set({ app: null })} aria-label="Close"><X size={15} /></button>
       </div>
       <div className="full-in" style={{ transform: `scale(${s})` }}>{body(id, scene)}</div>

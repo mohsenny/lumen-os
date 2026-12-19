@@ -9,7 +9,7 @@ const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console',
 const shot = (n) => p.screenshot({ path: out + n + '.png' });
 const w = (ms) => p.waitForTimeout(ms);
 const right = async (n = 1) => { for (let i = 0; i < n; i++) { await p.keyboard.press('ArrowRight'); await w(120); } };
-await p.goto('http://127.0.0.1:5300/?mute');
+await p.goto('http://127.0.0.1:5300/?mute&record');
 await p.click('.seg button:has-text("Free")');
 await w(1200);
 await p.click('.lk-user:has-text("Alex")');

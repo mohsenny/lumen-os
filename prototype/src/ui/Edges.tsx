@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowDownToLine, CalendarClock, CirclePlay, UtensilsCrossed } from 'lucide-react';
 
-import { ui, useUi } from '../store';
+import { recording, ui, useUi } from '../store';
 import type { Brand } from '../brands';
 import { BrandTile } from './icons';
 import { Doc } from './Doc';
@@ -55,14 +55,15 @@ export function TimelyCard({ id }: { id: string | null }) {
 export function OpenStrip({ using }: { using: string[] }) {
   const open = useUi((s) => s.controls);
   const hidden = useUi((s) => s.hidden);
+  if (recording && !using.length) return null;
   return (
     <div className="lq using" onClick={(e) => e.stopPropagation()}>
       {using.map((id) => (
         <button key={id} onClick={() => ui.set({ app: id })} aria-label={id}><BrandTile brand={id as Brand} size={26} /></button>
       ))}
-      <button className={`demo-app ${open ? 'on' : ''} ${hidden ? 'gone' : ''}`} onClick={() => ui.set({ controls: !open })} aria-label="Demo" aria-expanded={open}>
+      {!recording && <button className={`demo-app ${open ? 'on' : ''} ${hidden ? 'gone' : ''}`} onClick={() => ui.set({ controls: !open })} aria-label="Demo" aria-expanded={open}>
         <span className="demo-tile"><CirclePlay size={17} strokeWidth={1.8} /></span>
-      </button>
+      </button>}
     </div>
   );
 }

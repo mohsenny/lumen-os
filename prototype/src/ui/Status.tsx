@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { Activity, BatteryMedium, Bluetooth, Briefcase, Focus, Headphones, House, Keyboard, LayoutGrid, Mic, Pause, Play, ShieldCheck, SkipBack, SkipForward, Speaker, Sun, Video, Volume2, Wifi } from 'lucide-react';
+import { Activity, BatteryMedium, Bluetooth, Headphones, Keyboard, LayoutGrid, LockKeyhole, Mic, Pause, Play, SkipBack, SkipForward, Speaker, Sun, Video, Volume2, Wifi } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { ui, useUi, type Panel } from '../store';
 import { BrandPath } from './icons';
@@ -86,31 +86,30 @@ function CallPill() {
 }
 
 /* ---------- Quick controls ---------- */
-const MODES = [
-  { id: 'focus', label: 'Focus', icon: <Focus {...I} /> }, { id: 'work', label: 'Work', icon: <Briefcase {...I} /> },
-  { id: 'home', label: 'Home', icon: <House {...I} /> }, { id: 'private', label: 'Private', icon: <ShieldCheck {...I} /> },
-];
 
 function Slider({ icon, init }: { icon: ReactNode; init: number }) {
   const [v, setV] = useState(init);
   return <label className="qc-slider">{icon}<input type="range" min={0} max={100} value={v} onChange={(e) => setV(+e.target.value)} style={{ '--v': `${v}%` } as CSSProperties} /></label>;
 }
 
-function Quick({ defaultMode }: { defaultMode: string }) {
-  const [mode, setMode] = useState(defaultMode);
+// Lumen infers context by itself. The one explicit switch is Private.
+function Quick() {
+  const priv = useUi((s) => s.priv);
   const [wifi, setWifi] = useState('Weber Home');
   const [bt, setBt] = useState(['buds']);
   const tog = (id: string) => setBt((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
   return (
     <div className="lq panel quick" onClick={(e) => e.stopPropagation()}>
-      <div className="qc-modes">
-        {MODES.map((m) => <button key={m.id} className={mode === m.id ? 'on' : ''} onClick={() => setMode(m.id)}>{m.icon}<span>{m.label}</span></button>)}
-      </div>
+      <button className={`qc-priv ${priv ? 'on' : ''}`} onClick={() => ui.set({ priv: !priv })} aria-pressed={priv}>
+        <span className="qc-pi"><LockKeyhole {...I} /></span>
+        <span><b>Private</b><em>{priv ? 'Not remembering, not listening, details hidden' : 'Lumen remembers and listens'}</em></span>
+        <i className="qc-sw" />
+      </button>
       <Slider icon={<Volume2 {...I} />} init={62} />
       <Slider icon={<Sun {...I} />} init={74} />
       <div className="qc-h"><Bluetooth size={13} />Bluetooth</div>
       <div className="qc-list">
-        {[{ id: 'buds', n: 'Aurel Buds', s: 'Lumen listens through these', i: <Headphones {...I} /> }, { id: 'kb', n: 'Keyboard', s: '', i: <Keyboard {...I} /> }, { id: 'spk', n: 'Living room speaker', s: '', i: <Speaker {...I} /> }].map((d) => (
+        {[{ id: 'buds', n: 'Aurel Buds', s: priv ? 'Not listening while Private is on' : 'Lumen listens through these', i: <Headphones {...I} /> }, { id: 'kb', n: 'Keyboard', s: '', i: <Keyboard {...I} /> }, { id: 'spk', n: 'Living room speaker', s: '', i: <Speaker {...I} /> }].map((d) => (
           <button key={d.id} className={bt.includes(d.id) ? 'on' : ''} onClick={() => tog(d.id)}>{d.i}<span><b>{d.n}</b>{bt.includes(d.id) && d.s && <em>{d.s}</em>}</span><i className="qc-dot" /></button>
         ))}
       </div>
@@ -135,8 +134,8 @@ export function StatusCorner({ scene }: { scene: Scene }) {
   const panel = useUi((s) => s.panel);
   const off = useUi((s) => s.musicOff);
   const m = musicState(scene, off);
-  const listening = scene.presence === 'listening';
-  const mode = scene.time < '09:00' || scene.time >= '18:00' ? 'home' : 'work';
+  const priv = useUi((s) => s.priv);
+  const listening = scene.presence === 'listening' && !priv;
   return (
     <>
       <div className="corner" onClick={(e) => e.stopPropagation()}>
@@ -153,7 +152,7 @@ export function StatusCorner({ scene }: { scene: Scene }) {
           <span className="st-time">{scene.time}</span>
         </button>
       </div>
-      {panel === 'quick' && <Quick defaultMode={mode} />}
+      {panel === 'quick' && <Quick />}
       {panel === 'media' && m !== 'none' && <MediaCard state={m} />}
     </>
   );

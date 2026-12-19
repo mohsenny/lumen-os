@@ -10,7 +10,7 @@ const shot = (n) => p.screenshot({ path: root + 'shots/r3-' + n + '.png' });
 const w = (ms) => p.waitForTimeout(ms);
 const to = async (n) => { for (let i = 0; i < n; i++) { await p.keyboard.press('ArrowRight'); await w(60); } };
 const open = async (chapter) => {
-  await p.goto(`http://127.0.0.1:5300/?mute&chapter=${chapter}`);
+  await p.goto(`http://127.0.0.1:5300/?mute&record&chapter=${chapter}`);
   await w(500);
   await p.click('.dknob'); await p.click('.seg button:has-text("Free")'); await p.click('.dknob');
   await p.mouse.move(800, 940); await w(300);
@@ -19,7 +19,7 @@ const only = process.argv[2];
 const want = (n) => !only || only.split(',').includes(String(n));
 
 if (want('audio')) {
-  await p.goto('http://127.0.0.1:5300/?mute');
+  await p.goto('http://127.0.0.1:5300/?mute&record');
   const r = await p.evaluate(async () => {
     const lines = await (await fetch('/src/lines.json')).json();
     const ctx = new AudioContext(); const out = [];

@@ -1,5 +1,6 @@
 import L from './lines.json';
 import { ui, type ChapterId } from './store';
+import { TUE as TP, WED as WP, type PItem, type Prop } from './plan';
 
 export type PState = 'resting' | 'listening' | 'thinking' | 'speaking' | 'working' | 'driving';
 // live: a quiet background watcher. warn: something went wrong and Lumen is on it.
@@ -47,8 +48,10 @@ export type Scene = {
   shelf: string[]; // things Lumen handed over
   using: string[]; // apps the person is using themselves
   music: Music;
+  prop: Prop | null; // an ordered plan Lumen proposes
+  plan: PItem[]; // the Plan: intent and progress across the day
 };
-export type Step = { id: string; dur: number; auto?: boolean; finger?: boolean; say?: string; chime?: boolean; patch: Partial<Scene> };
+export type Step = { id: string; mark?: string; dur: number; auto?: boolean; finger?: boolean; say?: string; chime?: boolean; patch: Partial<Scene> };
 
 export const USER = 'Alex';
 const words = (t: string) => t.split(' ').length;
@@ -69,15 +72,16 @@ const lock = (time: string, date = TUE): Step[] => [
   { id: 'welcome', dur: 1700, auto: true, patch: { lock: 'ok' } },
 ];
 
-const fresh: Partial<Scene> = { card: null, screen: 'desktop', presence: 'resting', attention: '', phrase: '', hear: null, say: null, focus: null, pair: null, request: 'none' };
+const fresh: Partial<Scene> = { prop: null, card: null, screen: 'desktop', presence: 'resting', attention: '', phrase: '', hear: null, say: null, focus: null, pair: null, request: 'none' };
 
 /* ---------- Morning ---------- */
 const Q_DAY = 'Do I have any emails or appointments today?';
+const Q_M_CHANGE = 'Jonas first, then Ines.';
 const mail = (state: Act['state'], line: string): Act => ({ id: 'mail', kind: 'app', icon: 'mail', state, line });
 const cal = (state: Act['state'], line: string): Act => ({ id: 'calendar', kind: 'app', icon: 'calendar', state, line });
 
 const MORNING: Step[] = [
-  { id: 'm-rest', dur: 3000, patch: { ...fresh, time: '08:05', date: TUE, acts: [], shelf: [], using: ['chrome'], music: 'play' } },
+  { id: 'm-rest', dur: 3000, patch: { ...fresh, time: '08:05', date: TUE, acts: [], shelf: [], using: ['chrome'], music: 'play', plan: [] } },
   { id: 'm-hear', dur: hearFor(Q_DAY), patch: { presence: 'listening', attention: USER, hear: Q_DAY } },
   {
     id: 'm-look', dur: 2600,
@@ -88,14 +92,21 @@ const MORNING: Step[] = [
     patch: { presence: 'speaking', attention: 'your day', ...talk('m-day'), focus: 'calendar', pair: ['calendar', 'mail'], mail: 'day', acts: [mail('working', '2 emails need you, 14 can wait'), cal('done', '3 meetings today')] },
   },
   {
-    id: 'm-quiet', dur: 3600, ...talk('m-quiet'),
-    patch: { ...talk('m-quiet'), mail: 'quiet', acts: [mailLive, cal('done', '3 meetings today')] },
+    id: 'm-plan', mark: 'Morning: plan', dur: 7000, ...talk('m-plan'),
+    patch: { presence: 'speaking', attention: 'your morning', ...talk('m-plan'), focus: null, pair: null, prop: { id: 'morning', v: 0 } },
+  },
+  { id: 'm-hear2', dur: hearFor(Q_M_CHANGE), patch: { presence: 'listening', attention: USER, say: null, hear: Q_M_CHANGE } },
+  { id: 'm-changed', mark: 'Morning: reordered', dur: 3600, ...talk('m-changed'), patch: { presence: 'speaking', attention: 'the plan', hear: null, ...talk('m-changed'), prop: { id: 'morning', v: 1 } } },
+  {
+    id: 'm-quiet', mark: 'Morning: on the Plan', dur: 4200, ...talk('m-quiet'),
+    patch: { presence: 'speaking', attention: 'your mail', ...talk('m-quiet'), prop: null, plan: TP.morning, mail: 'quiet', acts: [mailLive, cal('done', '3 meetings today')] },
   },
 ];
 
 /* ---------- Work session ---------- */
 const Q_WORK = "Let's get some work done.";
-const Q_FIX = 'Fix the review comments, then start the CSV export.';
+const Q_W_CHANGE = 'Do the export before replying to Jonas, and leave the review prep for later.';
+const Q_GO = 'Yes, go.';
 const Q_CODE = 'Show me the code.';
 const Q_CARRY = 'Carry on.';
 const Q_UNDO = 'Undo that last change.';
@@ -110,25 +121,31 @@ const PUSH: Ask = {
 const APP = ['csv', 'list', 'route'];
 
 const WORK: Step[] = [
-  { id: 'w-rest', dur: 3000, patch: { ...fresh, time: '09:10', date: TUE, acts: [mailLive], shelf: [], using: ['chrome', 'teams'], music: 'play', wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run' } },
+  { id: 'w-rest', dur: 3000, patch: { ...fresh, time: '09:10', date: TUE, acts: [mailLive], shelf: [], using: ['chrome', 'teams'], music: 'play', plan: TP.work, wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run' } },
   { id: 'w-hear', dur: hearFor(Q_WORK), patch: { presence: 'listening', attention: USER, hear: Q_WORK } },
   { id: 'w-think', dur: 1700, patch: { presence: 'thinking', attention: 'yesterday and today', hear: null } },
   {
     id: 'w-recap', dur: 8000, ...talk('w-recap'),
     patch: { presence: 'speaking', attention: 'Ledgerly', ...talk('w-recap'), focus: 'ledgerly', acts: [mailLive, led('Ledgerly: your day so far')] },
   },
-  { id: 'w-hear2', dur: hearFor(Q_FIX), patch: { presence: 'listening', attention: USER, say: null, hear: Q_FIX } },
   {
-    id: 'w-fix', dur: 5600, ...talk('w-fix'),
+    id: 'w-plan', mark: 'Work: plan', dur: 7600, ...talk('w-plan'),
+    patch: { presence: 'speaking', attention: 'a plan for the session', ...talk('w-plan'), focus: null, prop: { id: 'work', v: 0 } },
+  },
+  { id: 'w-hear2', dur: hearFor(Q_W_CHANGE), patch: { presence: 'listening', attention: USER, say: null, hear: Q_W_CHANGE } },
+  { id: 'w-changed', mark: 'Work: reordered', dur: 4200, ...talk('w-changed'), patch: { presence: 'speaking', attention: 'the plan', hear: null, ...talk('w-changed'), prop: { id: 'work', v: 1 } } },
+  { id: 'w-go', dur: hearFor(Q_GO), patch: { presence: 'listening', attention: USER, say: null, hear: Q_GO, prop: { id: 'work', v: 1, go: true } } },
+  {
+    id: 'w-fix', mark: 'Work: plan starts', dur: 5600, ...talk('w-fix'),
     patch: {
-      presence: 'working', attention: '2 review comments on !47', hear: null, ...talk('w-fix'), wview: 'fix', wfix: 2, wcards: ['rl1', 'rl2'],
+      presence: 'working', attention: '2 review comments on !47', hear: null, ...talk('w-fix'), prop: null, plan: TP.go, focus: 'ledgerly', wview: 'fix', wfix: 2, wcards: ['rl1', 'rl2'],
       acts: [mailLive, led('Ledgerly: fixing 2 review comments'), tests('working', 'Running 48 tests')],
     },
   },
   {
     id: 'w-build', dur: 6400, ...talk('w-build'),
     patch: {
-      presence: 'working', attention: 'LED-142, CSV export', ...talk('w-build'), wview: 'app', wbtn: true, wcards: APP,
+      presence: 'working', attention: 'LED-142, CSV export', ...talk('w-build'), wview: 'app', wbtn: true, wcards: APP, plan: TP.fixed,
       acts: [mailLive, led('Ledgerly: building the CSV export'), tests('working', 'Running 48 tests')],
     },
   },
@@ -140,14 +157,14 @@ const WORK: Step[] = [
   {
     id: 'w-fail', dur: 5200, ...talk('w-fail'),
     patch: {
-      presence: 'working', attention: 'formats dates as ISO 8601', ...talk('w-fail'), wcode: 'closed', tests: 'fail',
+      presence: 'working', attention: 'formats dates as ISO 8601', ...talk('w-fail'), wcode: 'closed', tests: 'fail', plan: TP.testing,
       acts: [mailLive, led('Ledgerly: fixing a failing test'), tests('warn', '1 of 48 tests fails')],
     },
   },
   {
     id: 'w-pass', dur: 6200, ...talk('w-pass'),
     patch: {
-      presence: 'speaking', attention: '48 tests', ...talk('w-pass'), tests: 'pass', wcards: [...APP, 'date', 'range'], wrange: 'on',
+      presence: 'speaking', attention: '48 tests', ...talk('w-pass'), tests: 'pass', wcards: [...APP, 'date', 'range'], wrange: 'on', plan: TP.passed,
       acts: [mailLive, led('Ledgerly: CSV export ready'), tests('done', '48 of 48 tests pass')],
     },
   },
@@ -156,13 +173,14 @@ const WORK: Step[] = [
   { id: 'w-rewound', dur: 3400, ...talk('w-rewound'), patch: { presence: 'speaking', attention: 'ExportRange.tsx', ...talk('w-rewound'), wrange: 'none', wcards: [...APP, 'date'] } },
   {
     id: 'w-ask', dur: 0, finger: true, chime: true, ...talk('w-ask'),
-    patch: { presence: 'working', attention: '', phrase: 'Waiting for your yes', ...talk('w-ask'), request: 'ask', ask: PUSH, acts: [mailLive, led('Needs you: push and open a merge request', 'needs'), tests('done', '48 of 48 tests pass')] },
+    patch: { presence: 'working', attention: '', phrase: 'Waiting for your yes', ...talk('w-ask'), request: 'ask', ask: PUSH, plan: TP.push, acts: [mailLive, led('Needs you: push and open a merge request', 'needs'), tests('done', '48 of 48 tests pass')] },
   },
-  { id: 'w-pushed', dur: 1500, patch: { request: 'confirmed', say: null, phrase: 'Pushing led-142-csv-export', acts: [mailLive, led('Ledgerly: pushing the branch'), tests('done', '48 of 48 tests pass')] } },
+  { id: 'w-pushed', dur: 1500, patch: { request: 'confirmed', say: null, phrase: 'Pushing led-142-csv-export', plan: TP.pushing, acts: [mailLive, led('Ledgerly: pushing the branch'), tests('done', '48 of 48 tests pass')] } },
   {
     id: 'w-ci', dur: 4400, ...talk('w-ci'),
-    patch: { presence: 'speaking', phrase: '', attention: 'merge request !48', ...talk('w-ci'), request: 'none', time: '09:25', card: 'standup', shelf: ['csv'], acts: [mailLive, led('Ledgerly: merge request !48 is open', 'done'), tests('done', '48 of 48 tests pass'), ci] },
+    patch: { presence: 'speaking', phrase: '', attention: 'merge request !48', ...talk('w-ci'), request: 'none', time: '09:25', card: 'standup', shelf: ['csv'], plan: TP.pushed, acts: [mailLive, led('Ledgerly: merge request !48 is open', 'done'), tests('done', '48 of 48 tests pass'), ci] },
   },
+  { id: 'w-next', mark: 'Work: next on the Plan', dur: 4600, ...talk('w-next'), patch: { presence: 'speaking', attention: 'reply to Jonas', ...talk('w-next'), plan: TP.next } },
   { id: 'w-call', dur: 4200, patch: { presence: 'resting', attention: '', say: null, time: '09:30', card: null, music: 'call', focus: null } },
 ];
 
@@ -173,18 +191,18 @@ const chars: Act = { id: 'chars', kind: 'app', icon: 'cube', state: 'done', line
 const restyle = (line: string, state: ActState = 'working'): Act => ({ id: 'blender', kind: 'app', icon: 'cube', state, line });
 
 const GAME: Step[] = [
-  { id: 'g-rest', dur: 3200, patch: { ...fresh, time: '21:40', date: TUE, acts: [mailLive, chars], game: 'knight', shelf: ['csv'], using: ['godot', 'chrome'], music: 'play' } },
+  { id: 'g-rest', dur: 3200, patch: { ...fresh, time: '21:40', date: TUE, acts: [mailLive, chars], game: 'knight', shelf: ['csv'], using: ['godot', 'chrome'], music: 'play', plan: TP.evening } },
   { id: 'g-hear', dur: hearFor(Q_CHARS), patch: { presence: 'listening', attention: USER, hear: Q_CHARS } },
   { id: 'g-show', dur: 7000, ...talk('g-show'), patch: { presence: 'speaking', attention: '3 characters', hear: null, ...talk('g-show'), focus: 'chars' } },
   { id: 'g-hear2', dur: hearFor(Q_NOMAD), patch: { presence: 'listening', attention: USER, say: null, hear: Q_NOMAD } },
   {
     id: 'g-on', dur: 4200, ...talk('g-on'),
-    patch: { presence: 'working', attention: 'desert nomads', hear: null, ...talk('g-on'), focus: null, game: 'morph', acts: [mailLive, chars, restyle('Blender: restyling the wanderer as a desert nomad')] },
+    mark: 'Game: added to the Plan', patch: { presence: 'working', attention: 'desert nomads', hear: null, ...talk('g-on'), focus: null, game: 'morph', plan: TP.nomad, acts: [mailLive, chars, restyle('Blender: restyling the wanderer as a desert nomad')] },
   },
   { id: 'g-open', dur: 11000, patch: { presence: 'working', attention: 'the wanderer', say: null, focus: 'blender' } },
   {
     id: 'g-done', dur: 5600, ...talk('g-done'),
-    patch: { presence: 'speaking', attention: 'the wanderer', ...talk('g-done'), shelf: ['csv', 'render'], acts: [mailLive, chars, restyle('Blender: wanderer done, restyling the smith and the scout')] },
+    patch: { presence: 'speaking', attention: 'the wanderer', ...talk('g-done'), shelf: ['csv', 'render'], plan: TP.nomadDone, acts: [mailLive, chars, restyle('Blender: wanderer done, restyling the smith and the scout')] },
   },
 ];
 
@@ -201,26 +219,36 @@ const SUBMIT: Ask = {
   touch: 'Touch to submit', done: 'Alex Weber',
 };
 const bg = [mailLive, blender, photos];
+const Q_C_CHANGE = 'Ask the city first, so the three days start now.';
 
 const CITIZEN: Step[] = [
-  { id: 'rest', dur: 4200, patch: { ...fresh, time: '11:15', date: WED, acts: bg, shelf: ['csv', 'render'], using: ['chrome'], music: 'play' } },
+  { id: 'rest', dur: 4200, patch: { ...fresh, time: '11:15', date: WED, acts: bg, shelf: ['csv', 'render'], using: ['chrome'], music: 'play', plan: WP.rest } },
   { id: 'hear', dur: hearFor(REQUEST), patch: { presence: 'listening', attention: USER, hear: REQUEST } },
   { id: 'think', dur: 1900, patch: { presence: 'thinking', attention: "yesterday's scans" } },
   { id: 'check', dur: 7200, ...talk('check'), patch: { presence: 'working', attention: '7 documents', hear: null, ...talk('check'), acts: [...bg, citizen("Checking yesterday's scans against the checklist")], focus: 'citizen', stage: 'check' } },
   { id: 'result', dur: 4200, ...talk('result'), patch: { presence: 'speaking', attention: 'the checklist', ...talk('result'), stage: 'result' } },
-  { id: 'login', dur: 5200, ...talk('login'), patch: { presence: 'working', attention: 'Neuberg Immigration Office', ...talk('login'), stage: 'login', acts: [...bg, citizen('Signing in to the Neuberg Immigration Office')] } },
-  { id: 'upload', dur: 5000, ...talk('upload'), patch: { presence: 'working', attention: '5 uploads', ...talk('upload'), stage: 'upload', acts: [...bg, citizen('Uploading 5 documents')] } },
-  { id: 'ask', dur: words(L.ask) * 300 + 1200, ...talk('ask'), patch: { presence: 'speaking', attention: 'registration certificate', ...talk('ask'), stage: 'ask' } },
-  { id: 'yes', dur: 1800, patch: { presence: 'listening', attention: USER, say: null, hear: 'Yes.' } },
-  { id: 'city', dur: 3600, ...talk('city'), patch: { presence: 'speaking', attention: 'City of Neuberg', hear: null, ...talk('city'), stage: 'request', acts: [...bg, citizen('Ready to submit 6 documents'), city] } },
+  {
+    id: 'c-plan', mark: 'Citizenship: plan', dur: 9000, ...talk('c-plan'),
+    patch: { presence: 'speaking', attention: 'the order of steps', ...talk('c-plan'), focus: null, prop: { id: 'citizen', v: 0 } },
+  },
+  { id: 'c-hear', dur: hearFor(Q_C_CHANGE), patch: { presence: 'listening', attention: USER, say: null, hear: Q_C_CHANGE } },
+  { id: 'c-changed', mark: 'Citizenship: reordered', dur: 3600, ...talk('c-changed'), patch: { presence: 'speaking', attention: 'the plan', hear: null, ...talk('c-changed'), prop: { id: 'citizen', v: 1 } } },
+  { id: 'c-go', dur: hearFor(Q_GO), patch: { presence: 'listening', attention: USER, say: null, hear: Q_GO, prop: { id: 'citizen', v: 1, go: true } } },
+  {
+    id: 'city', mark: 'Citizenship: city first', dur: 4200, ...talk('city'),
+    patch: { presence: 'speaking', attention: 'City of Neuberg', hear: null, ...talk('city'), prop: null, plan: WP.go, focus: 'city', acts: [...bg, citizen('Checklist: 5 of 7 ready', 'done'), city] },
+  },
+  { id: 'login', dur: 5200, ...talk('login'), patch: { presence: 'working', attention: 'Neuberg Immigration Office', ...talk('login'), stage: 'login', focus: 'citizen', plan: WP.requested, acts: [...bg, citizen('Signing in to the Neuberg Immigration Office'), city] } },
+  { id: 'upload', dur: 5000, ...talk('upload'), patch: { presence: 'working', attention: '5 uploads', ...talk('upload'), stage: 'upload', acts: [...bg, citizen('Uploading 5 documents'), city] } },
+  { id: 'lang', dur: 4200, ...talk('lang'), patch: { presence: 'working', attention: 'language certificate', ...talk('lang'), stage: 'ask', plan: WP.language, acts: [...bg, citizen('Adding the language certificate from your mail'), city] } },
   {
     id: 'request', dur: 0, finger: true, chime: true, ...talk('request'),
-    patch: { presence: 'working', phrase: 'Waiting for your yes', ...talk('request'), request: 'ask', ask: SUBMIT, acts: [...bg, citizen('Needs you: submit 6 documents', 'needs'), city] },
+    patch: { presence: 'working', attention: '', phrase: 'Waiting for your yes', ...talk('request'), stage: 'request', request: 'ask', ask: SUBMIT, plan: WP.submit, acts: [...bg, citizen('Needs you: submit 6 documents', 'needs'), city] },
   },
-  { id: 'confirmed', dur: 1500, patch: { request: 'confirmed', say: null, presence: 'working', phrase: 'Submitting 6 documents', acts: [...bg, citizen('Submitting 6 documents'), city] } },
+  { id: 'confirmed', dur: 1500, patch: { request: 'confirmed', say: null, presence: 'working', phrase: 'Submitting 6 documents', plan: WP.submitting, acts: [...bg, citizen('Submitting 6 documents'), city] } },
   {
-    id: 'done', dur: 4200, ...talk('done'),
-    patch: { presence: 'speaking', phrase: '', attention: 'Neuberg Immigration Office', ...talk('done'), request: 'none', stage: 'submitted', card: 'lunch', acts: [...bg, citizen('Submitted 6 documents to the immigration office', 'done'), city] },
+    id: 'done', mark: 'Citizenship: waiting on the city', dur: 5200, ...talk('done'),
+    patch: { presence: 'speaking', phrase: '', attention: 'Neuberg Immigration Office', ...talk('done'), request: 'none', stage: 'submitted', card: 'lunch', plan: WP.submitted, acts: [...bg, citizen('Submitted 6 documents to the immigration office', 'done'), city] },
   },
 ];
 
@@ -247,7 +275,7 @@ const SEQ: Record<ChapterId, Step[]> = {
 const BASE: Scene = {
   screen: 'lock', lock: 'pick', time: '11:15', presence: 'resting', attention: '', phrase: '', hear: null, say: null, acts: [], focus: null, pair: null,
   stage: 'check', request: 'none', ask: SUBMIT, mail: 'look',
-  wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run',
+  wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run', prop: null, plan: [],
   date: TUE, game: 'knight', card: null, shelf: [], using: [], music: 'off',
 };
 const SCENES = Object.fromEntries(

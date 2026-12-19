@@ -1,7 +1,11 @@
 {
   "m-day": "Three meetings today, the first at half past nine. Two emails matter: Jonas wants a review, and Ines answered your ticket.",
-  "m-quiet": "The rest can wait. I'll keep an eye on your mail.",
+  "m-plan": "I'd answer Ines first, it takes two minutes. Then Jonas's review, and the CSV export in your focus time.",
+  "m-changed": "Done. Jonas first, then Ines.",
+  "m-quiet": "It's on your plan. The rest can wait, I'll keep an eye on your mail.",
   "w-recap": "Jonas left two comments on your rate limiting change. Today is the CSV export. Noor wrote to you, and Mira verified the date bug.",
+  "w-plan": "Here's my plan for the session. Jonas's comments and your reply, then Ines, the export, and the review prep.",
+  "w-changed": "Export before the reply, review prep later. Shall I start?",
   "w-fix": "Fixing the two comments first.",
   "w-build": "Both comments are fixed. The export button is in your invoice list now.",
   "w-noticed": "You renamed the helper. I kept your name and updated the call to match.",
@@ -10,15 +14,18 @@
   "w-rewound": "Undone. The export takes the whole list again.",
   "w-ask": "Ready to push. I need your yes.",
   "w-ci": "Pushed. The merge request is open and the pipeline is running.",
+  "w-next": "Next on the plan is your reply to Jonas. I drafted it, it waits for you after the stand-up.",
   "g-show": "Yes, all three are finished. The wanderer, the smith and the scout. Here they are.",
   "g-on": "On it. I'll start with the wanderer.",
   "g-done": "The wanderer is done. The smith and the scout follow in a few minutes.",
   "check": "Checking yesterday's scans against the application.",
   "result": "Five of seven are ready. The language certificate and a current registration certificate are missing.",
+  "c-plan": "Here's the order I'd take. Upload the five, add the language certificate from your mail, then ask the city for a new registration certificate. That one takes about three days.",
+  "c-changed": "Good idea. City first, then the uploads. Shall I go?",
   "login": "Signing you in with your account from the Vault.",
   "upload": "Uploading the five.",
-  "ask": "The language certificate is in your mail from March, I'll add it. The registration certificate must be from the last three months, yours is from June. Want me to request a new one from the city?",
+  "lang": "Adding the language certificate from your mail.",
   "city": "Requested. The city sends it in about three days.",
   "request": "Ready to submit. I need your yes.",
-  "done": "Done. Submitted to the immigration office."
+  "done": "Done. Submitted to the immigration office. The city certificate follows when it arrives."
 }

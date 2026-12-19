@@ -1,6 +1,6 @@
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { CHAPTERS, steps } from '../scenario';
-import { ui, useUi } from '../store';
+import { recording, ui, useUi } from '../store';
 import { chapter, go } from '../nav';
 
 // The Demo app panel. It opens from the Open strip; playing closes it at once.
@@ -14,7 +14,7 @@ export function Director() {
   const list = steps();
   const play = () => ui.set({ paused: false, mode: 'guided', controls: false });
   const playing = mode === 'guided' && !paused;
-  if (!open || hidden) return null;
+  if (!open || hidden || recording) return null;
   return (
     <div className="lq dpanel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Demo">
       <div className="dhead">Demo</div>
@@ -38,7 +38,12 @@ export function Director() {
       </div>
       <div className="dscrub" role="group" aria-label="Checkpoints">
         {list.map((s, i) => (
-          <button key={s.id + i} className={i < step ? 'past' : i === step ? 'now' : ''} onClick={() => go(i)} aria-label={`Step ${i + 1}`}><i /></button>
+          <button key={s.id + i} className={`${i < step ? 'past' : i === step ? 'now' : ''} ${s.mark ? 'mk' : ''}`} title={s.mark} onClick={() => go(i)} aria-label={`Step ${i + 1}`}><i /></button>
+        ))}
+      </div>
+      <div className="dmarks" role="group" aria-label="Beats">
+        {list.map((s, i) => s.mark && (
+          <button key={s.id + i} className={i === step ? 'on' : ''} onClick={() => go(i)}>{chap === 'all' ? s.mark : s.mark.replace(/^[^:]+: /, '')}</button>
         ))}
       </div>
     </div>

@@ -55,10 +55,11 @@ function useKeys() {
       const s = ui.get();
       if (e.key === 'h' || e.key === 'H') ui.set({ hidden: !s.hidden });
       else if (e.key === ' ') { e.preventDefault(); ui.set({ paused: !s.paused, controls: s.paused ? false : s.controls }); }
+      else if (e.key === 'p' || e.key === 'P') ui.set({ planOpen: !s.planOpen });
       else if (e.key === 'm' || e.key === 'M') ui.set({ panel: s.panel === 'media' ? null : 'media' });
       else if (e.key === 'ArrowRight') go(s.step + 1);
       else if (e.key === 'ArrowLeft') go(s.step - 1);
-      else if (e.key === 'Escape') { if (s.app || s.panel || s.controls) ui.set({ app: null, panel: null, controls: false }); else ui.set({ focus: null }); }
+      else if (e.key === 'Escape') { if (s.app || s.panel || s.controls || s.planOpen) ui.set({ app: null, panel: null, controls: false, planOpen: false }); else ui.set({ focus: null }); }
       else {
         const c = CHAPTERS.find((x) => x.key === e.key);
         if (c) chapter(c.id);
@@ -93,7 +94,7 @@ export function App() {
   useIdleCursor();
   return (
     <>
-      <Wallpaper locked={scene.screen === 'lock'} time={scene.time} />
+      <Wallpaper locked={scene.screen === 'lock'} />
       <Lock scene={scene} />
       {scene.screen === 'desktop' && <Desktop scene={scene} />}
       <OpenStrip using={scene.screen === 'desktop' ? scene.using : []} />
