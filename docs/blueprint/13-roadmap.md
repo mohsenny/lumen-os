@@ -27,7 +27,7 @@ Still to do in step 2 (see the issues for the live list):
 
 ## Step 3: the real system, AI scripted
 
-All milestones target an ARM Linux VM on a Mac, because that is the founder's machine. Contributions that make the same image run on x86 Linux are welcome from the start. Each milestone has a clear "done".
+All milestones target an ARM Linux VM on a Mac, because that is the hardware the project started on. Contributions that make the same image run on x86 Linux are welcome from the start. Each milestone has a clear "done".
 
 | # | Milestone | Done when | Blueprint |
 |---|---|---|---|

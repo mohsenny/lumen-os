@@ -30,7 +30,7 @@ From the proposal, December 2026. Each can be challenged through an RFC.
 | D10 | Full-screen video and games: Lumen is silent unless spoken to | Respect attention | |
 | D11 | Demo apps are open-source and scriptable (Blender, Krita or GIMP, darktable, LibreOffice, Chromium) | They run on Linux and can be driven | |
 | D12 | The AI is scripted until the experience is right | Test the system without model cost and randomness | Step 3 milestones 1 to 5 are done |
-| D13 | First target: a single person's computer, in an ARM Linux VM on a Mac | The founder's hardware; fastest start | Contributors bring other hardware |
+| D13 | First target: a single person's computer, in an ARM Linux VM on a Mac | The hardware the project started on; fastest start | Contributors bring other hardware |
 | D14 | Licence: Apache 2.0 for code, CC BY 4.0 for documentation and the blueprint. The name Lumen is not licensed. Contributions use the Developer Certificate of Origin. | Easy to contribute and reuse | |
 | D15 | One calm voice for the Presence | Consistency | People want a choice |
 

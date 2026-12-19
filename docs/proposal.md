@@ -16,8 +16,8 @@ Step 1 of 3: the proposal. Step 2 is a prototype that looks like the finished pr
 9. [Trust, privacy and safety](#9-trust-privacy-and-safety)
 10. [What it is built on](#10-what-it-is-built-on)
 11. [What is hard](#11-what-is-hard)
-12. [Decisions I made](#12-decisions-i-made)
-13. [Your answers](#13-your-answers)
+12. [Decisions](#12-decisions)
+13. [Scope](#13-scope)
 14. [Plan for steps 2 and 3](#14-plan-for-steps-2-and-3)
 
 ---
@@ -30,12 +30,12 @@ You talk to your computer and it does the work. The AI is not an app you open. I
 
 As of December 2026 (checked on 19 December 2026; sources in the blueprint chapters):
 
-- **Structured app interfaces, above all MCP.** The Model Context Protocol is supported by ChatGPT, Claude, Gemini, Microsoft Copilot and most developer tools, and is governed by the Linux Foundation's Agentic AI Foundation since December 2025. Apps ship their own MCP servers: Blender's developers publish an official one that works through Blender's Python API, so an assistant can build a scene without a single click. Canva and Adobe offer cloud connectors.
-- **Computer use, for apps without such an interface.** ChatGPT desktop (Mac and Windows) operates your apps. On Windows it takes over the mouse and keyboard while it works; on Mac it can run in the background. It asks permission per app, and OpenAI's guide says to prefer an app's plug-in or MCP server where one exists. Claude does the same in Cowork and Claude Code, trying connectors first, then the browser, then the screen.
-- **Skydive**, the project you mentioned, is real: OpenAI launched it on 14 December 2026 in the ChatGPT desktop app for Mac, and added Windows on 18 December. You speak or type and it operates your apps in real time, streaming the desktop to the model as live video. It pauses before sending a message or deleting files, and moving the mouse takes control.
-- **The operating systems themselves.** Windows 11 has an on-device registry of MCP servers and an agent workspace where agents work under their own account on a separate desktop (preview). Android has AppFunctions (structured, modelled on MCP) and a UI automation framework with a live view and takeover. Apple's App Intents let Siri act inside apps and understand what is on screen.
-- **Assistants with eyes** (Gemini Live, which grew out of Google's Project Astra, and similar): they see through the camera or the screen and answer.
-- **Agentic browsers** (ChatGPT Atlas, auto browse in Chrome, Perplexity's Comet, Claude in Chrome): they browse and fill in forms for you in a visible tab.
+- **Structured app interfaces, above all MCP.** The Model Context Protocol is supported by ChatGPT, Claude, Gemini, Microsoft Copilot and most developer tools, and is governed by the Linux Foundation's [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) since December 2025. Apps ship their own MCP servers: Blender's developers publish an [official one](https://www.blender.org/lab/mcp-server/) that works through Blender's Python API, so an assistant can build a scene without a single click. [Canva](https://www.canva.com/ai-connector/) and [Adobe](https://blog.adobe.com/en/publish/2026/12/10/adobe-expands-ai-assistant-connectors) offer cloud connectors.
+- **Computer use, for apps without such an interface.** ChatGPT desktop (Mac and Windows) operates your apps. On Windows it takes over the mouse and keyboard while it works; on Mac it can run in the background. It asks permission per app, and [OpenAI's guide](https://learn.chatgpt.com/docs/computer-use) says to prefer an app's plug-in or MCP server where one exists. [Claude](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) does the same in Cowork and Claude Code, trying connectors first, then the browser, then the screen.
+- **[Skydive](https://openai.com/index/meet-skydive/)**: OpenAI launched it on 14 December 2026 in the ChatGPT desktop app for Mac, and added Windows on 18 December. You speak or type and it operates your apps in real time, streaming the desktop to the model as live video. It pauses before sending a message or deleting files, and moving the mouse takes control.
+- **The operating systems themselves.** Windows 11 has an [on-device registry of MCP servers](https://learn.microsoft.com/en-us/windows/ai/mcp/overview) and an [agent workspace](https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features) where agents work under their own account on a separate desktop (preview). [Android](https://android-developers.googleblog.com/2026/02/the-intelligent-os-making-ai-agents.html) has AppFunctions (structured, modelled on MCP) and a UI automation framework with a live view and takeover. Apple's [App Intents](https://developer.apple.com/videos/play/wwdc2026/240/) let Siri act inside apps and understand what is on screen.
+- **Assistants with eyes** (Gemini Live, which took features first explored in Google's [Project Astra](https://deepmind.google/models/project-astra/), and similar): they see through the camera or the screen and answer.
+- **Agentic browsers and browser agents** ([auto browse in Chrome](https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/), [Perplexity's Comet](https://www.perplexity.ai/comet), [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)): they browse and fill in forms for you. OpenAI [retired its Atlas browser](https://help.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work) in August 2026 and moved its browser agent into ChatGPT.
 
 So AI that operates apps is not new, and it does not have to click. What is still missing is the operating system built around it. Today every one of these is added to a system whose main interface is windows, menus and a pointer: a structured interface is optional per app and missing from most desktop apps, so agents fall back to the screen, which is slow and fragile; each product has its own permissions, its own preview or none, and no shared undo.
 
@@ -57,7 +57,7 @@ So AI that operates apps is not new, and it does not have to click. What is stil
 ### The Presence (the AI)
 - A thin, calm element at the bottom edge of the screen. It is never a window and never goes away.
 - It shows its state: resting, listening, thinking, speaking, working. It also shows in plain words what it is paying attention to ("Looking at: the sky in the beach photo").
-- It shows who it is listening to ("Mohsen"). If someone else speaks, it knows it is not you.
+- It shows who it is listening to ("Sam"). If someone else speaks, it knows it is not you.
 - Its conversation is one running thread for the day. You can pull it up as a side column. Most of the time you do not need to: replies are short, spoken (if your headphones are on) and shown briefly as a caption above the Presence.
 
 ### The Canvas (the screen)
@@ -162,9 +162,9 @@ This is the most important technical idea and the hardest one. Lumen reaches eac
 
 **Showing only the effect** means extracting the part of the app that shows the work: Blender's viewport, the photo canvas, the document page. On rungs 1 and 2 the app produces that image directly or says where it is. On rungs 3 and 4 Lumen crops it from the hidden screen.
 
-**An honest problem with the apps you named.** Photoshop, Lightroom and other Adobe apps do not run on Linux. Canva is a website. On a Linux-based Lumen:
+**An honest problem with popular commercial apps.** Photoshop, Lightroom and other Adobe apps do not run on Linux. Canva is a website. On a Linux-based Lumen:
 - Canva has its own MCP connector, working on designs in Canva's cloud, and also works through the browser engine (rung 2).
-- Adobe offers cloud connectors for ChatGPT and Claude, but they do not drive the desktop apps on this computer. Adobe has reportedly previewed a local MCP server for its desktop apps, in private beta from early 2027 (unconfirmed). Desktop Photoshop and Lightroom would need a Windows sandbox running alongside, driven through community scripting bridges or on rungs 3 and 4. That is heavy, slow and has licensing questions.
+- Adobe offers cloud connectors for ChatGPT and Claude, but they do not drive the desktop apps on this computer. Adobe has [announced local MCP integrations](https://news.adobe.com/news/2026/11/adobe-transforms-creative-cloud-tools) for Photoshop, Illustrator, Premiere and After Effects, in private beta from early 2027. Desktop Photoshop and Lightroom would need a Windows sandbox running alongside, driven through community scripting bridges or on rungs 3 and 4. That is heavy, slow and has licensing questions.
 - The demo should use open tools that run on Linux and can be scripted: Blender, Krita or GIMP, darktable, LibreOffice, Chromium. That is question 2 below.
 
 **Apps from other systems.** Any app can run in a sandbox of the system it was made for, on the same machine, and Lumen drives it from outside:
@@ -234,14 +234,14 @@ This is the most important technical idea and the hardest one. Lumen reaches eac
 2. **Reliability.** An agent that gets 9 of 10 edits right is still frustrating to watch. Previews and Rewind make mistakes cheap. They do not make them rare.
 3. **Talking to a person or to Lumen.** With an open microphone, every mistake is either ignoring you or acting on a sentence meant for someone else. This needs real testing with real people.
 4. **Apps without scripting interfaces** (rungs 3 and 4) will always be slower and more fragile.
-5. **Commercial apps.** Adobe and others do not run on Linux, and vendors may not want their apps driven this way. Some forbid it in their terms, and the law is unsettled (Amazon is suing Perplexity over its shopping agent). The best experience depends on vendors shipping MCP servers.
+5. **Commercial apps.** Adobe and others do not run on Linux, and vendors may not want their apps driven this way. Some forbid it in their terms, and the law is unsettled (Amazon is suing Perplexity over its shopping agent; see [chapter 05](blueprint/05-engines-and-sandboxes.md#when-the-vendor-says-no)). The best experience depends on vendors shipping MCP servers.
 6. **Cost.** A large model that follows everything you do all day is expensive. The local model must do most of the listening and routing.
 7. **Social comfort.** Talking to a computer in an open office or on a train is not always acceptable. Typing must be just as good.
 8. **Learning.** People must learn what they can ask. Early on, Lumen should show, at the right moment, what it could do ("You can say: do the same to the others").
 
-## 12. Decisions I made
+## 12. Decisions
 
-Short list. Say if any of these is wrong.
+Short list. The full decision log is in [blueprint chapter 14](blueprint/14-open-questions-and-decisions.md), and each decision can be challenged through an RFC.
 - Linux kernel, our own compositor and shell. No new kernel.
 - Licence: Apache 2.0 for code, CC BY 4.0 for documentation and the blueprint. The name Lumen is not licensed (section 13).
 - Concepts and names: Presence, Canvas, activity, preview, engine, controls on demand, request, Memory, Rewind, takeover.
@@ -254,22 +254,20 @@ Short list. Say if any of these is wrong.
 - Full-screen video and games: Lumen stays silent unless you speak to it.
 - Demo apps: open-source and scriptable (Blender, Krita or GIMP, darktable, LibreOffice, Chromium). See question 2.
 
-## 13. Your answers
+## 13. Scope
 
-1. **For one person's whole computer.** Run in a VM on your work Mac.
+1. **For one person's whole computer.** It runs in a VM on a Mac.
 2. **Adobe is not needed.** Any app proves the idea (Paint, Krita, Blender).
 3. **It takes initiative.** It works out what is needed, finds documents, logs in and carries on processes, and may start activities it notices on its own. Serious steps (booking, paying, submitting, signing, deleting) need a physical yes: fingerprint, face or eye scan, or a click.
 4. **At rest: the desktop picture and the Presence.** Running activities show in the activity bar as living icons, with as little text as possible.
 5. **AI**: scripted inside the OS for now. Real AI is a later phase. All data during development is invented.
-6. **Hardware**: a VM on the Mac.
+6. **Hardware**: a VM on a Mac.
 7. **Public on GitHub**, open to contributors:
    - Code is under the **Apache License 2.0** (`LICENSE`). Anyone may use, change, share and sell it, with the copyright and licence notices kept.
    - Documentation and the blueprint are under **Creative Commons Attribution 4.0** (`LICENSE-docs`). Anyone may reuse them with credit.
-   - The name Lumen and its logo are not licensed under either (`NOTICE`). Register the name once chosen.
+   - The name Lumen and its logo are not licensed under either (`NOTICE`).
    - Contributions use the Developer Certificate of Origin (`git commit -s`). No contributor agreement.
 8. **Voice**: one calm female voice.
-
-Still open: whether your employer agrees to publishing it, since it is built on a work laptop. That is an employment question, not a technical one.
 
 ## 14. Plan for steps 2 and 3
 
@@ -305,4 +303,4 @@ The OS is real, the AI inside it is scripted. Real AI comes in a later phase, on
 
 Then the next phase: a real AI behind the Presence.
 
-All milestones run in a VM on the Mac (an ARM Linux VM). The Windows sandbox in milestone 8 would run inside that VM, which may not work on every Mac; we test it when we get there.
+All milestones run in an ARM Linux VM on a Mac. The Windows sandbox in milestone 8 would run inside that VM, which may not work on every Mac; we test it when we get there.
