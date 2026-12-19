@@ -36,7 +36,7 @@ The prototype in `prototype/` shows a first version of most of these. Where the 
 | Option | Language | What it is | Trade-off for Lumen |
 |---|---|---|---|
 | **wlroots** | C | A modular library for building Wayland compositors; used by Sway and many others | Mature, widely used, many protocols implemented. C means manual memory safety. |
-| **Smithay** | Rust | A library of building blocks for Wayland compositors; used by COSMIC's compositor and niri | Memory safety, active community. More assembly required than wlroots. |
+| **Smithay** | Rust | A library of building blocks for Wayland compositors; [used by COSMIC and niri](https://github.com/Smithay/smithay) | Memory safety, active community. More assembly required than wlroots. |
 | **Mir** | C++ | Canonical's compositor library; also used for kiosk products | Stable, kiosk-friendly. Smaller community for custom shells (assumption). |
 | **Weston** | C | The reference compositor, with a kiosk shell | Good for experiments, less suited as a long-term base for a custom shell (assumption). |
 | **KWin or Mutter** | C++ / C | The compositors of KDE Plasma and GNOME | Full-featured, but tightly bound to their desktops. Bending them to a preview model is likely harder than starting fresh. |
@@ -54,7 +54,7 @@ Proposal:
 | **Web UI** (React, like the prototype) in WPE WebKit, Chromium or CEF | Reuses the prototype directly. Designers can contribute. Costs memory and adds a large codebase to the shell. |
 | **Qt Quick (QML)** | GPU-accelerated, mature, used by KDE Plasma. Layer shell support exists. |
 | **GTK4** | Mature. Layer shell through a helper library. |
-| **Slint**, **iced**, **Flutter** | Newer options. iced is used by COSMIC; Flutter has a Linux embedder. |
+| **Slint**, **iced**, **Flutter** | Newer options. iced is the base of [COSMIC's toolkit](https://github.com/pop-os/libcosmic); Flutter has a Linux embedder. |
 | **Drawn by the compositor** | Best integration and lowest latency, most work. |
 
 Proposal: the shell starts as a web UI (reuse the prototype), running as a privileged client of the compositor. **Trusted surfaces are never drawn by the web shell.** Request cards, the physical yes, the microphone and camera indicators and the lock screen are drawn by the compositor itself from structured data. This keeps the web engine out of the trusted path, so a bug in the shell cannot fake a confirmation. Native shell UI can replace the web UI piece by piece later.

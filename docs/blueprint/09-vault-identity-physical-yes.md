@@ -31,8 +31,8 @@ Saying "yes" is never enough on its own for these.
 
 ## How it differs from today's operating systems
 
-- **Password managers** fill logins. An agent that reads the screen or the page can usually read what was filled. That is starting to change for browsers: 1Password fills logins for agents on Browserbase and in Claude without the model seeing the password, after the person approves each fill. Assumption: outside the browser, nothing comparable is widely available.
-- **Confirmation dialogs** today are drawn by apps or websites. An agent that can click can also click "Confirm". Agents typically ask in their own chat or pause before sending or deleting, which the agent's own product controls. Apple's App Intents can ask for confirmation through Siri, but only for actions an app exposes as intents.
+- **Password managers** fill logins. An agent that reads the screen or the page can usually read what was filled. That is starting to change for browsers: 1Password fills logins for agents [on Browserbase](https://1password.com/blog/closing-the-credential-risk-gap-for-browser-use-ai-agents) and [in Claude](https://1password.com/press/2026/july/1password-for-claude) without the model seeing the password, after the person approves each fill. Assumption: outside the browser, nothing comparable is widely available.
+- **Confirmation dialogs** today are drawn by apps or websites. An agent that can click can also click "Confirm". Agents typically ask in their own chat or pause before sending or deleting, which the agent's own product controls. Apple's App Intents can [ask for confirmation through Siri](https://developer.apple.com/videos/play/wwdc2026/343/), but only for actions an app exposes as intents.
 - **Biometric prompts** on phones and some desktops come from a trusted system component, but are used mostly for unlocking and payments, not for every serious action an agent might take.
 - **Lumen** separates three things the agent must never have: the secret itself, the ability to draw the confirmation, and the ability to give the confirmation.
 

@@ -63,7 +63,7 @@ An app you use yourself can become an activity at any time ("finish this for me"
 
 - **Windows** are owned by apps. The operating system does not know what goal a window serves, so it cannot group a browser tab, a spreadsheet and a mail draft as one job.
 - **Task lists and notifications** are separate from the work. A notification says something happened; it does not show the work.
-- **Agent products** show progress as a chat transcript or log, and some show the app being driven: ChatGPT's computer use on Mac shows a picture-in-picture of the app, Android's UI automation has a live view, Windows' agent workspace is a separate desktop you can look at. Each product does it its own way, and only for its own agent.
+- **Agent products** show progress as a chat transcript or log, and some show the app being driven: [Android's UI automation](https://android-developers.googleblog.com/2026/02/the-intelligent-os-making-ai-agents.html) has a live view, and [Windows' agent workspace](https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features) is a separate desktop you can look at. Each product does it its own way, and only for its own agent.
 - **Lumen**: the operating system's unit is the goal. Each goal shows its live effect, its state is visible without reading, and its history is a first-class object.
 
 ## Implementation on Linux

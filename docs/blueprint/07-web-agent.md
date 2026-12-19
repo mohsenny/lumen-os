@@ -18,7 +18,7 @@ The citizenship application in the prototype is the reference scenario: check sc
 ## How it differs from today's operating systems
 
 - **Browsers** today wait for the person. Autofill fills known fields; password managers fill logins.
-- **Agentic browsers and browser agents** drive pages for you: ChatGPT Atlas, auto browse in Chrome, Perplexity's Comet, Claude in Chrome. Most drive a tab in your own browser with your logged-in sessions. Secrets and confirmations are handled per product: some hand logins back to you, and password managers have started to fill logins for agents without the model seeing the password (1Password does this for Browserbase and for Claude).
+- **Agentic browsers and browser agents** drive pages for you: [auto browse in Chrome](https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/), [Perplexity's Comet](https://www.perplexity.ai/comet), [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome). OpenAI [retired its Atlas browser](https://help.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work) in August 2026 and moved its browser agent into ChatGPT. Secrets and confirmations are handled per product: auto browse pauses for confirmation before purchases and can use Google Password Manager with your permission, and password managers have started to fill logins for agents without the model seeing the password (1Password does this [for Browserbase](https://1password.com/blog/closing-the-credential-risk-gap-for-browser-use-ai-agents) and [for Claude](https://1password.com/press/2026/july/1password-for-claude)).
 - **Lumen**: the web agent is one engine among others, under the same rules as every activity. Secrets go from the Vault to the page without passing through the model. Confirmations are drawn by the compositor, not by the page or the agent. Everything the agent typed is highlighted and logged.
 
 ## Implementation on Linux
@@ -28,7 +28,7 @@ The citizenship application in the prototype is the reference scenario: check sc
 | Option | Control interface | Notes |
 |---|---|---|
 | **Chromium** | Chrome DevTools Protocol (CDP), usually through Playwright or Puppeteer; WebDriver BiDi | Most mature automation. Most sites are tested against it. |
-| **Firefox** | WebDriver BiDi; Playwright support (through its own patched Firefox build) | Good alternative for engine diversity. Firefox removed its CDP support in version 141 (2025); WebDriver BiDi is the way in. |
+| **Firefox** | WebDriver BiDi; Playwright support (through its own patched Firefox build) | Good alternative for engine diversity. Firefox [removed its CDP support](https://fxdx.dev/cdp-retirement-in-firefox/) in version 141 (2025); WebDriver BiDi is the way in. |
 | **WebKit (WPE or WebKitGTK)** | WebDriver; Playwright ships a WebKit build | Lightweight, embeddable. |
 
 Proposal: Chromium driven through CDP for the first version, because tooling and site compatibility are best. Keep the agent's actions in an engine-neutral format so Firefox can follow.
