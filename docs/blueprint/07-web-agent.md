@@ -18,7 +18,7 @@ The citizenship application in the prototype is the reference scenario: check sc
 ## How it differs from today's operating systems
 
 - **Browsers** today wait for the person. Autofill fills known fields; password managers fill logins.
-- **Agentic browsers and computer-use agents** drive pages for you. They generally run the browser with the agent's own view of the page, and they handle secrets and confirmations in their own ways.
+- **Agentic browsers and browser agents** drive pages for you: ChatGPT Atlas, auto browse in Chrome, Perplexity's Comet, Claude in Chrome. Most drive a tab in your own browser with your logged-in sessions. Secrets and confirmations are handled per product: some hand logins back to you, and password managers have started to fill logins for agents without the model seeing the password (1Password does this for Browserbase and for Claude).
 - **Lumen**: the web agent is one engine among others, under the same rules as every activity. Secrets go from the Vault to the page without passing through the model. Confirmations are drawn by the compositor, not by the page or the agent. Everything the agent typed is highlighted and logged.
 
 ## Implementation on Linux
@@ -28,7 +28,7 @@ The citizenship application in the prototype is the reference scenario: check sc
 | Option | Control interface | Notes |
 |---|---|---|
 | **Chromium** | Chrome DevTools Protocol (CDP), usually through Playwright or Puppeteer; WebDriver BiDi | Most mature automation. Most sites are tested against it. |
-| **Firefox** | WebDriver BiDi; Playwright support | Good alternative for engine diversity. Assumption: CDP-level control is more limited. |
+| **Firefox** | WebDriver BiDi; Playwright support (through its own patched Firefox build) | Good alternative for engine diversity. Firefox removed its CDP support in version 141 (2025); WebDriver BiDi is the way in. |
 | **WebKit (WPE or WebKitGTK)** | WebDriver; Playwright ships a WebKit build | Lightweight, embeddable. |
 
 Proposal: Chromium driven through CDP for the first version, because tooling and site compatibility are best. Keep the agent's actions in an engine-neutral format so Firefox can follow.

@@ -48,7 +48,7 @@ When it is unsure, it shows the line it heard with a quiet "for me?" and does no
 ## How it differs from today's operating systems
 
 - Voice assistants on phones and smart speakers use a wake word, answer, and forget the screen. They rarely know what you are looking at.
-- Desktop AI assistants live in a window or a side panel. They are an app, often with their own memory, and they hear you only when you click or use a hotkey.
+- Desktop AI assistants live in a window or a side panel. They are an app, often with their own memory, and they hear you when you click, use a hotkey or say a wake word (Copilot on Windows 11 listens for "Hey Copilot" if you turn it on).
 - Lumen's Presence is a system component that knows the focused activity, the gaze target and the recent actions, and that uses a listening policy based on context (headphones) instead of a wake word.
 
 ## Implementation on Linux
@@ -89,7 +89,7 @@ Components and trade-offs:
 - **Wake word** (for the "say its name" option): openWakeWord is open source and trainable on custom words. Porcupine (Picovoice) is accurate but proprietary.
 - **Speaker recognition**: speaker embeddings such as ECAPA-TDNN (available through SpeechBrain) or the models in WeSpeaker. Enrol each person with a short sample, compare embeddings per utterance with a threshold. pyannote handles diarization (who spoke when) when several people talk. Speaker recognition identifies; it never authorises ([chapter 09](09-vault-identity-physical-yes.md)).
 - **Speech-to-text, local**: whisper.cpp (C/C++ port of OpenAI's Whisper, runs on CPU and many GPUs), faster-whisper (CTranslate2 backend), or newer small streaming models such as NVIDIA's Parakeet family or Moonshine. Whisper models are not natively streaming; streaming is approximated by re-decoding a sliding window. Trade-off: accuracy and language coverage (Whisper) against latency and true streaming (smaller streaming models). Assumption to measure on the target VM: a small Whisper model decodes a short command in well under a second on a modern ARM CPU.
-- **Text-to-speech, local**: Piper (fast, many voices, runs on a Raspberry Pi class CPU) or Kokoro (small, high quality, Apache 2.0 weights). Check each voice model's licence before shipping it; some popular voices and models (for example Coqui XTTS weights) are not licensed for commercial use.
+- **Text-to-speech, local**: Piper (fast, many voices, runs on a Raspberry Pi class CPU; the maintained version moved to the Open Home Foundation in 2025 and is GPL-3.0, the old MIT version is archived) or Kokoro (small, high quality, Apache 2.0 weights). Check each voice model's licence before shipping it; some popular voices and models (for example Coqui XTTS weights) are not licensed for commercial use.
 - **Barge-in**: when VAD fires while TTS is playing, stop playback within one audio buffer. With speakers, this needs echo cancellation so Lumen does not interrupt itself.
 
 ### Addressee detection

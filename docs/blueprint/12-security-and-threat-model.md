@@ -17,7 +17,7 @@ Promises to the person:
 
 ## How it differs from today's operating systems
 
-- Today's permission models are per app: an app gets the camera, the files, the network. An agent on top of the desktop usually has the person's full power, because it uses the person's mouse and keyboard.
+- Today's permission models are per app: an app gets the camera, the files, the network. A computer-use agent on the person's desktop acts with the person's full power, because it uses the person's session, mouse and keyboard. Newer designs narrow this: Windows' agent workspace gives agents their own account and desktop (preview), Claude Cowork runs code in a local virtual machine, coding agents run commands in a sandbox. None of them scopes files, network and secrets to one task across every app, which is what Lumen's activities do (assumption, based on public documentation).
 - Prompt injection (hostile text in a page or a mail that tries to steer the AI) is an open problem for every agent product. Assumption: no current product claims to have solved it fully.
 - **Lumen** puts the AI under the same permission system as apps, scoped per activity, and moves the most dangerous capabilities (secrets, confirmations, outward actions) out of the model's reach entirely.
 

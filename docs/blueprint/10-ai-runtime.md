@@ -16,8 +16,8 @@ Until the experience is right, the AI is **scripted**: the orchestrator runs fix
 
 ## How it differs from today's operating systems
 
-- Today an AI assistant is usually one model behind one app, with its own context window that the person fills by copying and pasting or by sharing the screen.
-- Some systems add on-device models for small tasks and a cloud model for larger ones. Assumption: on today's desktop systems, the operating system shares only limited context with these models (the active app, a selection, a screenshot).
+- Today an AI assistant is usually one product with its own context, filled by the person (pasting, sharing the screen) and by connectors to apps and services, most often through MCP.
+- Some systems add on-device models for small tasks and a cloud model for larger ones, and the operating system is starting to share structured context: Apple's onscreen awareness tells Siri which app entities are on screen, Windows offers MCP connectors for files and settings. Assumption: on desktops this context is still limited to what each app chooses to expose.
 - **Lumen** builds the model's context from structured operating system state (activities, engine capabilities, gaze target, Memory, history), exposes actions as typed capabilities rather than clicks, and treats AI usage as a resource that the system accounts for and limits.
 
 ## Implementation on Linux
@@ -80,7 +80,7 @@ Model names and versions change every few months. This table names families and 
 | Planning, documents, web pages | Cloud | Frontier models from Anthropic (Claude), OpenAI (GPT), Google (Gemini), or large open-weight models served elsewhere | Strong tool use and long context matter most |
 | Vision on screenshots (rung 4) | Cloud, later local | Frontier multimodal models; computer-use capable models | Slow; used only where structured access fails |
 
-Local runtimes: llama.cpp (GGUF models, CPU and GPU, runs on ARM64), Ollama (a convenient wrapper around llama.cpp), ONNX Runtime for speech and vision models, vLLM for a GPU server if a household has one. Assumption: inside the step 3 VM on a Mac, local inference runs on the CPU only, because the Mac's GPU and Neural Engine are not available to the Linux guest in a useful way. This favours very small local models in step 3.
+Local runtimes: llama.cpp (GGUF models, CPU and GPU, runs on ARM64), Ollama (a convenient runtime that started as a wrapper around llama.cpp), ONNX Runtime for speech and vision models, vLLM for a GPU server if a household has one. Assumption: inside the step 3 VM on a Mac, local inference runs on the CPU only, because the Mac's GPU and Neural Engine are not available to the Linux guest in a useful way. This favours very small local models in step 3.
 
 ### Provider-agnostic routing
 

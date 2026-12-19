@@ -77,7 +77,7 @@ Lumen may start activities on its own when it notices something ("your registrat
 ## How it differs from today's operating systems
 
 - **Windows, macOS and Linux desktops** are pointer-first. Voice control exists as an accessibility feature (Voice Control on macOS, Voice Access on Windows) that maps speech to pointer actions. It does not change what the screen shows.
-- **AI assistants and computer-use agents** add a conversation next to the old interface. The interface stays the same; the agent drives it. Undo, permissions and confirmation are each app's business.
+- **AI assistants** add a conversation next to the old interface. They reach apps through structured interfaces such as MCP where those exist, and through computer use where they do not. The interface stays the same. Undo, permissions and confirmation are each app's or each product's business: some products pause before sending or deleting, some let the person take over by moving the mouse, but no system-wide undo or confirmation model exists.
 - **Lumen** makes the effect the interface, gives one consistent model for requests and confirmations, one system-wide undo, and a defined takeover protocol between person and AI.
 
 ## Implementation on Linux

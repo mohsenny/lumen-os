@@ -22,8 +22,8 @@ Things that left the computer cannot be rewound: a sent message, a payment, a su
 ## How it differs from today's operating systems
 
 - **Files and folders** are the source of truth today. The person is the index. Search tools index file names and contents, but do not know what a file *is* or where it came from.
-- **Undo** is per app and usually lost when the app closes. System backups (Time Machine, File History, Linux snapshot tools such as Snapper or Timeshift) work at file or volume level on a schedule, not per action.
-- **Assistant memories** today are usually short text notes about the person, kept by one assistant.
+- **Undo** is per app and usually lost when the app closes. Some agent tools keep their own checkpoints (coding agents such as Claude Code can rewind the files they changed), but only for their own actions. System backups (Time Machine, File History, Linux snapshot tools such as Snapper or Timeshift) work at file or volume level on a schedule, not per action.
+- **Assistant memories** today are notes about the person and references to past chats, kept by one assistant for its own use.
 - **Lumen**: things with types and provenance are the source of truth, files are one representation. Every change by any activity is preceded by a snapshot and recorded in history, so undo is system-wide and selective.
 
 ## Implementation on Linux
@@ -79,7 +79,7 @@ Components and trade-offs:
 - **Reflink copies** (`cp --reflink`) clone single files without copying data, for snapshots finer than a subvolume.
 - Snapper (from openSUSE) automates snapshot creation and cleanup and is a useful reference.
 - Retention: keep every snapshot for the current day, then thin out (hourly, daily). Disk use is bounded by a quota and shown in the System view.
-- Alternatives: ZFS has excellent snapshots but is not in the mainline kernel because of licence incompatibility; it is a viable choice only as an out-of-tree module. bcachefs has snapshot support; its status in the mainline kernel has changed recently (assumption: check before relying on it). LVM thin snapshots work on any file system but are block-level and coarser.
+- Alternatives: ZFS has excellent snapshots but is not in the mainline kernel because of licence incompatibility; it is a viable choice only as an out-of-tree module. bcachefs has snapshot support but was removed from the mainline kernel in Linux 6.18 and now ships as an out-of-tree DKMS module, so it is not a base to build on. LVM thin snapshots work on any file system but are block-level and coarser.
 - Consistency: SQLite databases inside a snapshot need a checkpoint first (or the SQLite backup API) so the snapshot is not taken mid-write.
 
 ### Rewind requests
