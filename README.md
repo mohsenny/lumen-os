@@ -6,9 +6,9 @@
 [![Docs licence: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 [![Status: concept and prototype](https://img.shields.io/badge/status-concept%20and%20prototype-orange.svg)](#what-exists-today)
 
-![The Lumen prototype: asked by voice to change the morning plan, Lumen reorders it and the Plan drawer shows the day](docs/media/teaser.gif)
+[![Watch the Lumen demo: a day with an AI-first operating system (4 min 41 s)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/poster.jpg)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/lumen-demo.mp4)
 
-[Watch the full demo](https://github.com/mohsenny/lumen-os/releases/latest) · [Try it in your browser](https://mohsenny.github.io/lumen-os/)
+[Watch the demo video (4 min 41 s)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/lumen-demo.mp4) · [Try it in your browser](https://mohsenny.github.io/lumen-os/)
 
 ## What is Lumen
 

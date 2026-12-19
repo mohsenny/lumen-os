@@ -41,11 +41,6 @@ export function Director() {
           <button key={s.id + i} className={`${i < step ? 'past' : i === step ? 'now' : ''} ${s.mark ? 'mk' : ''}`} title={s.mark} onClick={() => go(i)} aria-label={`Step ${i + 1}`}><i /></button>
         ))}
       </div>
-      <div className="dmarks" role="group" aria-label="Beats">
-        {list.map((s, i) => s.mark && (
-          <button key={s.id + i} className={i === step ? 'on' : ''} onClick={() => go(i)}>{chap === 'all' ? s.mark : s.mark.replace(/^[^:]+: /, '')}</button>
-        ))}
-      </div>
     </div>
   );
 }
