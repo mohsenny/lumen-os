@@ -53,6 +53,7 @@ Significant design changes need an accepted RFC before the blueprint pull reques
 ## Issues
 
 - Search first; comment on an existing issue rather than opening a duplicate.
+- The [roadmap](ROADMAP.md) lists the phases. Issues labelled `good first issue` are a good place to start.
 - Use the templates: **Idea**, **RFC proposal**, or **Bug in the prototype**.
 - One issue per problem. Give steps to reproduce for bugs.
 - Open-ended questions and early ideas fit better in GitHub Discussions.

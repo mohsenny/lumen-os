@@ -64,6 +64,8 @@ The Lumen experience needs rung 1 or 2. That makes vendor cooperation a real ris
 
 There is no OS yet. The prototype is a web app that shows what Lumen should feel like. The blueprint describes how to build it on Linux.
 
+See the [roadmap](ROADMAP.md) for the phases and what comes next.
+
 ## Try the prototype
 
 You need Node.js (a current LTS version) and npm.
