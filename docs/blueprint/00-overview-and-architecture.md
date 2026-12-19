@@ -12,14 +12,15 @@ Apps still do the real work. Blender still renders. A browser engine still loads
 
 ## How it differs from today's operating systems
 
-Today's desktop operating systems (Windows, macOS, the Linux desktops) are built around windows, menus and a pointer. AI assistants on top of them, including computer-use agents, read the screen as pixels or as an accessibility tree and then click and type like a fast person. That works and will keep improving. It also inherits every cost of the old model:
+Today's desktop operating systems (Windows, macOS, the Linux desktops) are built around windows, menus and a pointer. AI assistants already reach apps in two ways. The first is structured: the app, or someone else, exposes its functions as tools, most often through the Model Context Protocol (MCP), which ChatGPT, Claude, Gemini and Copilot all support. Blender's official MCP server, for example, lets an assistant work through Blender's Python API without clicking. The second is computer use: when no structured interface exists, the agent reads the screen as pixels or an accessibility tree and clicks and types. ChatGPT and Claude both offer this on Mac and Windows, and both prefer a structured interface where one exists.
 
-- Each app draws its full interface only for a machine to read it back.
-- Actions are slow and fragile because they go through the interface, not the engine.
-- The agent and the person fight over one mouse and one keyboard focus.
-- Undo, permissions and history are per app, so the agent cannot offer one consistent safety net.
+The operating system vendors have started to build the structured path in: Windows has an on-device MCP registry and an agent workspace (in preview), Android has AppFunctions, Apple has App Intents. What remains is that all of this is added to a system whose main interface is still windows and a pointer:
 
-Lumen moves the AI below the interface. The operating system knows about goals (activities), not only windows. It gives the AI a direct, typed interface to each app where one exists, a system-wide undo, a vault it cannot read from, and a compositor that can show the part of an app that matters and hide the rest.
+- A structured interface is optional for each app, and most desktop apps have none, so agents fall back to the screen. That path is slow and fragile, and on the person's own desktop it competes with the person for the pointer or the session.
+- Undo, permissions and history differ per app and per path, so the agent cannot offer one consistent safety net.
+- No system service shows the effect of an agent's work in a consistent way; each product shows a chat, a log, or a picture-in-picture of the app.
+
+Lumen makes this layer the operating system's job. The operating system knows about goals (activities), not only windows. It reaches each app through the best interface it offers (the capability ladder in [chapter 05](05-engines-and-sandboxes.md)), puts every engine in a sandbox with per-activity permissions, takes a snapshot before every change, keeps a vault the model cannot read, and has a compositor that shows the part of an app that matters and hides the rest.
 
 ## Architecture
 
@@ -44,10 +45,10 @@ Lumen moves the AI below the interface. The operating system knows about goals (
 |  model router                   |  Audit log                        |
 |                                 |  Presence audio pipeline          |
 +---------------------------------+----------------------------------+
-|  Capability bridge: one typed interface per engine (MCP-style)      |
+|  Capability bridge: one typed interface per engine (MCP)            |
 +--------------------------------------------------------------------+
 |  Engines, each in its own sandbox                                   |
-|  kind 1: built for Lumen   kind 2: scriptable   kind 3: pixels      |
+|  ladder: 1 native  2 scripting API  3 accessibility  4 pixels       |
 |  foreign OS sandboxes: Windows, Android                             |
 +--------------------------------------------------------------------+
 |  Linux: kernel, cgroups v2, namespaces, btrfs, PipeWire, KVM,       |
@@ -123,7 +124,7 @@ These hold across every chapter. A design that breaks one needs an RFC.
 An ARM64 Linux VM on a Mac (UTM, which wraps QEMU and Apple's Virtualization framework). This keeps the hardware question out of the way. Trade-offs to know:
 
 - 3D acceleration inside the VM is limited. QEMU with virtio-gpu and VirGL gives some OpenGL. The Apple Virtualization backend gives less. Assumption: Blender's viewport will run, slowly, with software rendering (llvmpipe) as the fallback.
-- Nested virtualization (needed for a Windows sandbox inside the Linux VM) depends on the Mac's chip and macOS version. Assumption: recent Apple silicon with a recent macOS supports it; we test when we get there.
+- Nested virtualization (needed for a Windows sandbox inside the Linux VM) works with Apple's Virtualization framework on Macs with an M3 chip or later and macOS 15 or later, for Linux guests only. UTM turns it on by default with that backend. That backend gives less 3D acceleration than QEMU, so milestone 3 (Blender) and milestone 8 (Windows) may want different backends. Whether Windows on ARM runs well under KVM inside that guest is still to be tested.
 - An x86 machine later removes both limits.
 
 Base image options: Debian or Fedora for familiarity, NixOS for a reproducible image, or a minimal image built with `mkosi`. Proposal: start with Fedora or Debian for speed of iteration, move to an image-based build once the service layout settles.
@@ -138,7 +139,7 @@ Base image options: Debian or Fedora for familiarity, NixOS for a reproducible i
 | **Preview** | The live view of an activity's effect: the canvas of a photo editor, a Blender viewport, a web page being filled. |
 | **Activity bar** | A row of small living marks, one per activity, whose motion shows state without text. |
 | **Engine** | An app running without its interface, driven by the AI. |
-| **Kind 1, 2, 3** | Built for Lumen; scriptable; operated through pixels on a hidden screen. |
+| **Capability ladder** | The order in which Lumen reaches an app: 1 its own MCP or Lumen interface; 2 a wrapped scripting API; 3 the accessibility tree; 4 pixels on a hidden screen; 5 the person drives the full app. See [chapter 05](05-engines-and-sandboxes.md). |
 | **Capability** | One typed action an engine offers, such as `photo.adjust_warmth`. |
 | **Capability bridge** | The layer that exposes engines' capabilities to the orchestrator, likely using MCP. |
 | **Controls on demand** | Controls generated from an engine's capabilities that appear when asked for and fade when unused. |
