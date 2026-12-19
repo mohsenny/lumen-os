@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowDownToLine, CalendarClock, CirclePlay, UtensilsCrossed } from 'lucide-react';
+import { ArrowDownToLine, CalendarClock, CirclePlay, UtensilsCrossed, X } from 'lucide-react';
 
 import { recording, ui, useUi } from '../store';
 import type { Brand } from '../brands';
@@ -16,12 +16,39 @@ export function Shelf({ items }: { items: string[] }) {
   return (
     <div className="lq shelf" onClick={(e) => e.stopPropagation()}>
       {items.map((id) => (
-        <div key={id} className={`sh-item sh-${id}`} tabIndex={0}>
+        <div key={id} className={`sh-item sh-${id}`} tabIndex={0} role="button" onClick={() => ui.set({ look: id })} onKeyDown={(e) => { if (e.key === 'Enter') ui.set({ look: id }); }}>
           {ITEMS[id].view}
           <span className="sh-tip"><b>{ITEMS[id].name}</b><span>{ITEMS[id].sub}</span></span>
         </div>
       ))}
       <div className="sh-drop"><ArrowDownToLine size={15} strokeWidth={1.8} /></div>
+    </div>
+  );
+}
+
+const ROWS = [['INV-2291', 'Halvorsen', '2026-12-01', '4,200.00', 'Paid'], ['INV-2292', 'Orbital Ltd', '2026-12-02', '980.00', 'Open'], ['INV-2293', 'Mira Studio', '2026-12-04', '2,150.00', 'Paid'],
+  ['INV-2294', 'Kestrel AG', '2026-12-07', '7,600.00', 'Open'], ['INV-2295', 'Northwind', '2026-12-09', '1,320.00', 'Late'], ['INV-2296', 'Tallis & Co', '2026-12-10', '560.00', 'Paid'],
+  ['INV-2297', 'Halvorsen', '2026-12-12', '3,050.00', 'Open'], ['INV-2298', 'Brightline', '2026-12-14', '890.00', 'Paid']];
+
+/* ---------- Quick look: a shelf file, floating above the desktop ---------- */
+export function QuickLook() {
+  const id = useUi((s) => s.look);
+  if (!id || !ITEMS[id]) return null;
+  const it = ITEMS[id];
+  const close = () => ui.set({ look: null });
+  return (
+    <div className="sheet-wrap" onClick={(e) => { e.stopPropagation(); close(); }}>
+      <div className={`lq ql ql-${id}`} onClick={(e) => e.stopPropagation()}>
+        <div className="ql-head"><b>{it.name}</b><span>{it.sub}</span><button className="sheet-x" onClick={close} aria-label="Close"><X size={16} /></button></div>
+        {id === 'csv' ? (
+          <div className="ql-body">
+            <table className="ql-table">
+              <thead><tr><th>Number</th><th>Client</th><th>Issued</th><th className="r">Amount</th><th>Status</th></tr></thead>
+              <tbody>{ROWS.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j} className={j === 3 ? 'r' : ''}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        ) : <img className="ql-img" src="assets/render-wanderer.jpg" alt="" />}
+      </div>
     </div>
   );
 }

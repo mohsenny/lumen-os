@@ -3,13 +3,12 @@ import { Fingerprint, ScanFace } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { stepIndex } from '../scenario';
 import { go, next } from '../nav';
-import { ui, useUi } from '../store';
+import { ui } from '../store';
 import { FingerPad } from './Fingerprint';
 
 const TICKS = Array.from({ length: 72 }, (_, i) => i);
 
 export function Lock({ scene }: { scene: Scene }) {
-  const mode = useUi((s) => s.mode);
   const [alt, setAlt] = useState(false);
   const gone = scene.screen !== 'lock';
   useEffect(() => { if (scene.lock === 'pick') setAlt(false); }, [scene.lock]);
@@ -23,19 +22,8 @@ export function Lock({ scene }: { scene: Scene }) {
       </div>
 
       <div className="lk-users">
-        {scene.lock === 'pick' && (
-          <div className="lk-pick">
-            <button className="lk-user" onClick={() => next()}>
-              <img className="av" src="assets/avatars/alex.svg" alt="" /><span className="lk-name">Alex Weber</span>
-            </button>
-            <button className="lk-user dim" onClick={() => mode === 'free' && next()}>
-              <img className="av" src="assets/avatars/sam.svg" alt="" /><span className="lk-name">Sam Lind</span>
-            </button>
-          </div>
-        )}
-
-        {scene.lock !== 'pick' && !alt && (
-          <div className={`lk-face ${scene.lock === 'ok' ? 'ok' : ''}`}>
+        {!alt && (
+          <div className={`lk-face ${scene.lock === 'ok' ? 'ok' : ''}`} onClick={() => { if (scene.lock === 'pick') next(); }}>
             <div className="face">
               <svg className="ticks" viewBox="0 0 200 200">
                 {TICKS.map((i) => {
@@ -48,11 +36,11 @@ export function Lock({ scene }: { scene: Scene }) {
               <svg className="face-ok" viewBox="0 0 48 48" fill="none"><path d="M15 24.5l6.2 6.2L33.5 18" pathLength={1} /></svg>
             </div>
             <div className="lk-msg">{scene.lock === 'ok' ? 'Welcome back, Alex' : 'Alex Weber'}</div>
-            {scene.lock === 'scan' && <button className="lk-alt" onClick={() => { setAlt(true); ui.set({ hold: true }); }} aria-label="Use fingerprint" title="Use fingerprint"><Fingerprint size={20} strokeWidth={1.6} /></button>}
+            {scene.lock !== 'ok' && <button className="lk-alt" onClick={(e) => { e.stopPropagation(); setAlt(true); ui.set({ hold: true }); }} aria-label="Use fingerprint" title="Use fingerprint"><Fingerprint size={20} strokeWidth={1.6} /></button>}
           </div>
         )}
 
-        {scene.lock === 'scan' && alt && (
+        {scene.lock !== 'ok' && alt && (
           <div className="lk-face">
             <FingerPad size={132} onDone={toWelcome} />
             <div className="lk-msg">Alex Weber</div>

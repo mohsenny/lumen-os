@@ -43,13 +43,14 @@ type Ui = {
   stopped: string[]; // activities stopped from the System view
   held: string[]; // activities paused from the System view
   priv: boolean; // Private: Lumen does not remember, does not listen, and hides private content
+  look: string | null; // a shelf file open in quick look
   planOpen: boolean; // the Plan drawer is pinned open
 };
 
 // With sound on, the browser only allows speech after a gesture, so playback waits for the first key or click.
 const asked = new URLSearchParams(location.search).get('chapter');
 const firstChapter: ChapterId = asked === 'morning' || asked === 'work' || asked === 'game' || asked === 'citizen' ? asked : 'all';
-export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted && !recording, hidden: false, focus: undefined, seen: [], hold: false, controls: false, signedIn: false, panel: null, app: null, musicOff: false, stopped: [], held: [], priv: false, planOpen: false });
+export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted && !recording, hidden: false, focus: undefined, seen: [], hold: false, controls: false, signedIn: false, panel: null, app: null, musicOff: false, stopped: [], held: [], priv: false, planOpen: false, look: null });
 
 export function useUi<U>(pick: (s: Ui) => U): U {
   return useSyncExternalStore(ui.subscribe, () => pick(ui.get()));

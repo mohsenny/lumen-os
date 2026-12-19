@@ -54,15 +54,9 @@ body.idle, body.idle * { cursor: none !important; }
 .lk-clock { font-size: 128px; font-weight: 200; letter-spacing: -0.04em; line-height: 1; color: rgba(255, 255, 255, 0.94); font-variant-numeric: tabular-nums; }
 .lk-date { margin-top: 14px; font-size: 19px; font-weight: 400; color: var(--ink2); letter-spacing: 0.01em; }
 .lk-users { position: absolute; top: 55vh; left: 0; right: 0; display: flex; justify-content: center; }
-.lk-pick { display: flex; gap: 56px; animation: fadeup 1.2s 0.3s var(--ease) both; }
-.lk-user { display: flex; flex-direction: column; align-items: center; gap: 14px; transition: transform 0.4s var(--ease), opacity 0.4s; }
-.lk-user:hover { transform: translateY(-2px); }
-.lk-user.dim { opacity: 0.55; }
-.lk-name { font-size: 15px; font-weight: 500; color: var(--ink); }
 .av { display: block; object-fit: cover; background: #2a2d3c; border-radius: 50%; width: 88px; height: 88px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.4); }
 .av.big { width: 150px; height: 150px; }
 .av.sm { width: 26px; height: 26px; font-size: 10px; box-shadow: none; }
-.lk-user .av { outline: 1px solid rgba(255, 255, 255, 0.16); outline-offset: 5px; }
 .lk-face { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fadeup 0.8s var(--ease) both; }
 .face { position: relative; width: 200px; height: 200px; display: grid; place-items: center; }
 .face .av.big { position: relative; overflow: hidden; }

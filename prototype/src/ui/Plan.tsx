@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Hourglass, ListTree, Mic, UserRound } from 'lucide-react';
 import { changes, progress, PROPOSALS, type NState, type PItem, type Prop, type Proposal, type Touch } from '../plan';
-import { CITIZEN_HUES, stepAt } from '../scenario';
+import { CITIZEN_HUES, sceneAt, stepAt, steps } from '../scenario';
+import { go } from '../nav';
 import { ui, useUi } from '../store';
 import type { Brand } from '../brands';
 import { AppIcon, AppMark, Check, LumenOrb, WebMark } from './icons';
@@ -13,6 +14,30 @@ export function TouchIcon({ t, size = 18 }: { t: Touch; size?: number }) {
   if (t === 'city') return <WebMark hues={CITY_HUES} size={size} />;
   if (t === 'tests' || t === 'cube' || t === 'photos') return <AppIcon icon={t} size={size} />;
   return <AppMark brand={t as Brand} size={size} />;
+}
+
+// Where each plan item lives: the activity that shows the work, and the shelf file once it is done.
+const HOME: Record<string, { act: string; file?: string }> = {
+  j45: { act: 'ledgerly' }, jfix: { act: 'ledgerly' }, csv: { act: 'ledgerly', file: 'csv' }, ines: { act: 'mail' }, jreply: { act: 'mail' },
+  prep: { act: 'calendar' }, nomad: { act: 'blender', file: 'render' }, photos: { act: 'photos' }, render: { act: 'render', file: 'render' },
+  cz: { act: 'citizen' }, city: { act: 'city' },
+};
+
+function openItem(it: PItem) {
+  const h = HOME[it.id];
+  if (!h) return;
+  const st = ui.get();
+  const here = sceneAt(st.step);
+  if (it.s === 'done' && h.file && here.shelf.includes(h.file)) { ui.set({ look: h.file, planOpen: false }); return; }
+  if (!here.acts.some((a) => a.id === h.act)) {
+    if (st.mode !== 'guided') return;
+    const n = steps().length;
+    let at = -1;
+    for (let d = 1; d < n && at < 0; d++) for (const i of [st.step + d, st.step - d]) if (at < 0 && i >= 0 && i < n && sceneAt(i).acts.some((a) => a.id === h.act)) at = i;
+    if (at < 0) return;
+    go(at);
+  }
+  ui.set({ focus: h.act, planOpen: false, ...(st.mode === 'guided' ? { paused: true } : {}) });
 }
 
 /* ---------- The tree: each item a node on a spine, sub-steps as branches ---------- */
@@ -59,7 +84,7 @@ export function PlanTree({ items, hl = [], big = false }: { items: PItem[]; hl?:
         const done = it.subs.filter((x) => x.s === 'done').length;
         return (
           <div key={it.id} className={`pt-item i-${it.s} ${hl.includes(it.id) ? 'hl' : ''} ${fold ? 'fold' : ''}`} style={{ transform: `translateY(${pos[it.id]}px)` }}>
-            <div className="pt-row">
+            <div className="pt-row go" onClick={() => openItem(it)}>
               <Node s={it.s} />
               <span className="pt-t">{it.t}</span>
               {fold && <span className="pt-dots">{it.subs.map((x) => <i key={x.id} className={x.s === 'done' ? 'd' : ''} />)}</span>}
@@ -74,9 +99,10 @@ export function PlanTree({ items, hl = [], big = false }: { items: PItem[]; hl?:
               })}
             </svg>
             {it.subs.map((x, i) => (
-              <div key={x.id} className={`pt-sub s-${x.s} ${hl.includes(x.id) ? 'hl' : ''}`} style={{ top: IH + i * SH }}>
+              <div key={x.id} className={`pt-sub go s-${x.s} ${hl.includes(x.id) ? 'hl' : ''}`} style={{ top: IH + i * SH }} onClick={() => openItem(it)}>
                 <Node s={x.s} sub />
                 <span>{x.t}</span>
+                <span className="pt-go"><TouchIcon t={it.touch[0]} size={big ? 16 : 14} /></span>
                 {x.s === 'you' && <span className="pt-you"><UserRound size={10} strokeWidth={2.4} /></span>}
                 {x.s === 'wait' && <span className="pt-wait"><Hourglass size={10} strokeWidth={2.2} /></span>}
               </div>

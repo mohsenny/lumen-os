@@ -56,7 +56,7 @@ function MediaCard({ state }: { state: string }) {
       </div>
       <div className="md-vol"><Volume2 size={14} /><input type="range" min={0} max={100} value={vol} onChange={(e) => setVol(+e.target.value)} style={{ '--v': `${vol}%` } as CSSProperties} /></div>
       <div className="md-out">
-        <button className={out === 'phones' ? 'on' : ''} onClick={() => setOut('phones')}><Headphones size={14} />Aurel Buds</button>
+        <button className={out === 'phones' ? 'on' : ''} onClick={() => setOut('phones')}><Headphones size={14} />Air Buds</button>
         <button className={out === 'speaker' ? 'on' : ''} onClick={() => setOut('speaker')}><Speaker size={14} />Living room</button>
       </div>
       <button className="md-open" onClick={() => ui.set({ app: 'spotify', panel: null })}>Open Spotify</button>
@@ -109,7 +109,7 @@ function Quick() {
       <Slider icon={<Sun {...I} />} init={74} />
       <div className="qc-h"><Bluetooth size={13} />Bluetooth</div>
       <div className="qc-list">
-        {[{ id: 'buds', n: 'Aurel Buds', s: priv ? 'Not listening while Private is on' : 'Lumen listens through these', i: <Headphones {...I} /> }, { id: 'kb', n: 'Keyboard', s: '', i: <Keyboard {...I} /> }, { id: 'spk', n: 'Living room speaker', s: '', i: <Speaker {...I} /> }].map((d) => (
+        {[{ id: 'buds', n: 'Air Buds', s: priv ? 'Not listening while Private is on' : 'Lumen listens through these', i: <Headphones {...I} /> }, { id: 'kb', n: 'Keyboard', s: '', i: <Keyboard {...I} /> }, { id: 'spk', n: 'Living room speaker', s: '', i: <Speaker {...I} /> }].map((d) => (
           <button key={d.id} className={bt.includes(d.id) ? 'on' : ''} onClick={() => tog(d.id)}>{d.i}<span><b>{d.n}</b>{bt.includes(d.id) && d.s && <em>{d.s}</em>}</span><i className="qc-dot" /></button>
         ))}
       </div>

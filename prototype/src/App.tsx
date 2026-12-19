@@ -59,7 +59,7 @@ function useKeys() {
       else if (e.key === 'm' || e.key === 'M') ui.set({ panel: s.panel === 'media' ? null : 'media' });
       else if (e.key === 'ArrowRight') go(s.step + 1);
       else if (e.key === 'ArrowLeft') go(s.step - 1);
-      else if (e.key === 'Escape') { if (s.app || s.panel || s.controls || s.planOpen) ui.set({ app: null, panel: null, controls: false, planOpen: false }); else ui.set({ focus: null }); }
+      else if (e.key === 'Escape') { if (s.look) ui.set({ look: null }); else if (s.app || s.panel || s.controls || s.planOpen) ui.set({ app: null, panel: null, controls: false, planOpen: false }); else ui.set({ focus: null }); }
       else {
         const c = CHAPTERS.find((x) => x.key === e.key);
         if (c) chapter(c.id);

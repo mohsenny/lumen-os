@@ -9,7 +9,7 @@ import { Previews } from './Previews';
 import { StatusCorner } from './Status';
 import { SystemView } from './SystemView';
 import { AppsSheet, FullApp } from './Apps';
-import { Shelf, TimelyCard } from './Edges';
+import { QuickLook, Shelf, TimelyCard } from './Edges';
 import { PlanEdge, ProposalCard } from './Plan';
 
 export function Desktop({ scene }: { scene: Scene }) {
@@ -39,6 +39,7 @@ export function Desktop({ scene }: { scene: Scene }) {
       <Presence state={scene.presence} attention={scene.attention} phrase={scene.phrase} acts={scene.acts} />
       {panel === 'system' && <SystemView scene={live} />}
       {panel === 'apps' && <AppsSheet />}
+      <QuickLook />
       {app && <div className="full-wrap" onClick={(e) => { e.stopPropagation(); ui.set({ app: null }); }}><FullApp id={app} scene={scene} /></div>}
     </div>
   );

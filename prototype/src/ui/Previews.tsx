@@ -34,7 +34,7 @@ function arrange(vw: number, vh: number, acts: Act[], focus: string | null, pair
   const paired = pair && focus && pair.includes(focus) ? pair : null;
   const thumbs = focus ? acts.filter((a) => a.id !== focus && !paired?.includes(a.id) && a.state !== 'done' && a.state !== 'live') : [];
   const tw = 196;
-  const side = thumbs.length ? tw + 56 : 0;
+  const side = thumbs.length ? tw + 44 : 0;
   const availW = vw - 112 - side;
   const availH = bottom - top;
   const s = Math.min(availW / W, availH / H, 1.12);
@@ -50,8 +50,7 @@ function arrange(vw: number, vh: number, acts: Act[], focus: string | null, pair
   const ts = tw / W;
   const th = H * ts;
   const gap = 18;
-  const total = thumbs.length * th + (thumbs.length - 1) * gap;
-  thumbs.forEach((a, i) => { slots[a.id] = { x: vw - 40 - tw, y: top + (availH - total) / 2 + i * (th + gap), s: ts, kind: 'thumb' }; });
+  thumbs.forEach((a, i) => { slots[a.id] = { x: vw - 28 - tw, y: 72 + i * (th + gap), s: ts, kind: 'thumb' }; });
   return slots;
 }
 
@@ -103,7 +102,7 @@ export function Previews({ scene, focus }: { scene: Scene; focus: string | null 
       ))}
       {showRequest && (
         <RequestCard
-          x={f.x + W * f.s - 28} y={f.y + H * f.s + 34}
+          x={Math.min(f.x + W * f.s - 28, vp.w - 400)} y={f.y + H * f.s + 34}
           ask={scene.ask}
           state={scene.request}
           auto={mode === 'guided' && !paused}
