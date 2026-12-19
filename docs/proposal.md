@@ -28,16 +28,18 @@ You talk to your computer and it does the work. The AI is not an app you open. I
 
 ## 2. What exists today and where this differs
 
-As of December 2026:
+As of December 2026 (checked on 19 December 2026; sources in the blueprint chapters):
 
-- **ChatGPT desktop with Computer Use and Voice** (Codex, Mac and Windows). You can direct agents by voice and they operate your apps. On Windows it takes over the mouse and keyboard while it works. On Mac it can run in the background. It asks permission per app.
-- **Voice-first Mac projects** like the one you mentioned (Skydive). I could not verify that name, so I treat it as one of several "talk to your Mac" layers.
-- **Assistants with eyes** (Google's Project Astra and similar): they see through the camera or the screen and answer.
-- **Agentic browsers**: they browse and fill in forms for you in a visible tab.
+- **Structured app interfaces, above all MCP.** The Model Context Protocol is supported by ChatGPT, Claude, Gemini, Microsoft Copilot and most developer tools, and is governed by the Linux Foundation's Agentic AI Foundation since December 2025. Apps ship their own MCP servers: Blender's developers publish an official one that works through Blender's Python API, so an assistant can build a scene without a single click. Canva and Adobe offer cloud connectors.
+- **Computer use, for apps without such an interface.** ChatGPT desktop (Mac and Windows) operates your apps. On Windows it takes over the mouse and keyboard while it works; on Mac it can run in the background. It asks permission per app, and OpenAI's guide says to prefer an app's plug-in or MCP server where one exists. Claude does the same in Cowork and Claude Code, trying connectors first, then the browser, then the screen.
+- **Skydive**, the project you mentioned, is real: OpenAI launched it on 14 December 2026 in the ChatGPT desktop app for Mac, and added Windows on 18 December. You speak or type and it operates your apps in real time, streaming the desktop to the model as live video. It pauses before sending a message or deleting files, and moving the mouse takes control.
+- **The operating systems themselves.** Windows 11 has an on-device registry of MCP servers and an agent workspace where agents work under their own account on a separate desktop (preview). Android has AppFunctions (structured, modelled on MCP) and a UI automation framework with a live view and takeover. Apple's App Intents let Siri act inside apps and understand what is on screen.
+- **Assistants with eyes** (Gemini Live, which grew out of Google's Project Astra, and similar): they see through the camera or the screen and answer.
+- **Agentic browsers** (ChatGPT Atlas, auto browse in Chrome, Perplexity's Comet, Claude in Chrome): they browse and fill in forms for you in a visible tab.
 
-All of these are **drivers on top of an OS built for hands and eyes**. They read the screen as pixels or as an accessibility tree, then click and type like a fast person. That works, and it will keep getting better. But it inherits every cost of the old model: each app draws its full interface only for a machine to read it back, actions are slow and fragile, and the agent fights the person for one mouse.
+So AI that operates apps is not new, and it does not have to click. What is still missing is the operating system built around it. Today every one of these is added to a system whose main interface is windows, menus and a pointer: a structured interface is optional per app and missing from most desktop apps, so agents fall back to the screen, which is slow and fragile; each product has its own permissions, its own preview or none, and no shared undo.
 
-**Lumen's bet is the opposite direction.** The OS is built so that the AI operates apps directly, and the person watches the effect. The interface stops being the way the work gets done. It becomes the way you check it and steer it.
+**Lumen's bet is to make that layer the operating system's job.** App capability interfaces become a system service, wrapped in sandboxing, per-activity permissions, snapshots and Rewind across every app, previews extracted by the system, and one assistant that is always present. The interface stops being the way the work gets done. It becomes the way you check it and steer it.
 
 ## 3. Principles
 
@@ -78,7 +80,7 @@ All of these are **drivers on top of an OS built for hands and eyes**. They read
 
 ### Engines (the apps)
 - The apps you know, running without their interface. Blender, a photo editor, a browser engine, an office suite, a video editor.
-- Each engine runs in its own sandbox. The AI drives it through its scripting or automation interface where one exists.
+- Each engine runs in its own sandbox. The AI drives it through the best interface it offers: its own MCP server, a scripting API, its accessibility tree, or pixels on a hidden screen.
 - See [section 6](#6-how-apps-work-when-nobody-looks-at-them) for how this works and what to do with apps that have no such interface.
 
 ### Controls on demand
@@ -148,19 +150,21 @@ When it is not sure, it shows the line it heard with a quiet "for me?" and does 
 
 ## 6. How apps work when nobody looks at them
 
-This is the most important technical idea and the hardest one. There are three kinds of apps.
+This is the most important technical idea and the hardest one. Lumen reaches each app through the highest rung of a **capability ladder** that the app supports. The full version, with reliability, speed and what happens when a vendor says no, is in [blueprint chapter 05](blueprint/05-engines-and-sandboxes.md).
 
-| Kind | Example | How Lumen drives it | What you see |
+| Rung | Example | How Lumen drives it | What you see |
 |---|---|---|---|
-| **1. Built for Lumen** | Tools we write: notes, a simple photo editor, the booking engine | A direct interface listing every action the app can take | Its preview, plus controls on demand |
-| **2. Scriptable apps** | Blender (Python), LibreOffice (UNO), Krita and GIMP (scripting), Chromium (DevTools protocol), darktable (Lua) | Through the app's own scripting interface, with the app running without its interface | The app's output: the render viewport, the canvas, the document |
-| **3. Everything else** | Apps with no scripting interface | Runs on a hidden screen; the AI operates it the way today's computer-use agents do | Only the part of the hidden screen that matters (the canvas area), cropped and cleaned |
+| **1. The app's own interface** | Tools we write; Blender's official MCP server | Its MCP server or a Lumen-native interface | Its preview, plus controls on demand |
+| **2. A wrapped scripting API** | Blender (Python), LibreOffice (UNO), Krita and GIMP (scripting), Chromium (DevTools protocol), darktable (Lua) | Through the app's own scripting interface, wrapped as an MCP server, with the app running without its interface | The app's output: the render viewport, the canvas, the document |
+| **3. The accessibility tree** | Most GTK and Qt apps | Through the widgets the app describes for assistive technology | The part of the hidden screen that matters, cropped |
+| **4. Pixels** | Apps with neither | Runs on a hidden screen; the AI operates it the way today's computer-use agents do | Only the part of the hidden screen that matters (the canvas area), cropped and cleaned |
+| **5. You drive** | DRM-protected or automation-forbidding apps | Not at all | The full app |
 
-**Showing only the effect** means extracting the part of the app that shows the work: Blender's viewport, the photo canvas, the document page. For kinds 1 and 2 the app produces that image directly. For kind 3 Lumen crops it from the hidden screen.
+**Showing only the effect** means extracting the part of the app that shows the work: Blender's viewport, the photo canvas, the document page. On rungs 1 and 2 the app produces that image directly or says where it is. On rungs 3 and 4 Lumen crops it from the hidden screen.
 
 **An honest problem with the apps you named.** Photoshop, Lightroom and other Adobe apps do not run on Linux. Canva is a website. On a Linux-based Lumen:
-- Canva works through the browser engine (kind 2).
-- Photoshop and Lightroom would need a Windows or macOS sandbox running alongside, driven as kind 3. That is heavy, slow and has licensing questions.
+- Canva has its own MCP connector, working on designs in Canva's cloud, and also works through the browser engine (rung 2).
+- Adobe offers cloud connectors for ChatGPT and Claude, but they do not drive the desktop apps on this computer. Adobe has reportedly previewed a local MCP server for its desktop apps, in private beta from early 2027 (unconfirmed). Desktop Photoshop and Lightroom would need a Windows sandbox running alongside, driven through community scripting bridges or on rungs 3 and 4. That is heavy, slow and has licensing questions.
 - The demo should use open tools that run on Linux and can be scripted: Blender, Krita or GIMP, darktable, LibreOffice, Chromium. That is question 2 below.
 
 **Apps from other systems.** Any app can run in a sandbox of the system it was made for, on the same machine, and Lumen drives it from outside:
@@ -229,8 +233,8 @@ This is the most important technical idea and the hardest one. There are three k
 1. **Speed.** For small things ("less", "undo that", "brighter") the reply must arrive in under a second, or talking feels slower than clicking. That needs the small local model and direct app interfaces, not screenshots.
 2. **Reliability.** An agent that gets 9 of 10 edits right is still frustrating to watch. Previews and Rewind make mistakes cheap. They do not make them rare.
 3. **Talking to a person or to Lumen.** With an open microphone, every mistake is either ignoring you or acting on a sentence meant for someone else. This needs real testing with real people.
-4. **Apps without scripting interfaces** (kind 3) will always be slower and more fragile.
-5. **Commercial apps.** Adobe and others do not run on Linux, and vendors may not want their apps driven this way.
+4. **Apps without scripting interfaces** (rungs 3 and 4) will always be slower and more fragile.
+5. **Commercial apps.** Adobe and others do not run on Linux, and vendors may not want their apps driven this way. Some forbid it in their terms, and the law is unsettled (Amazon is suing Perplexity over its shopping agent). The best experience depends on vendors shipping MCP servers.
 6. **Cost.** A large model that follows everything you do all day is expensive. The local model must do most of the listening and routing.
 7. **Social comfort.** Talking to a computer in an open office or on a train is not always acceptable. Typing must be just as good.
 8. **Learning.** People must learn what they can ask. Early on, Lumen should show, at the right moment, what it could do ("You can say: do the same to the others").
