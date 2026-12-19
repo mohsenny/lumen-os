@@ -41,6 +41,7 @@ These are proposals in the blueprint that need an RFC before they are decisions.
 | Proposal | Chapter |
 |---|---|
 | MCP as the base of the capability bridge, with Lumen conventions (effect class, rewind hooks, preview, hit test) | [05](05-engines-and-sandboxes.md) |
+| The capability ladder: reach each app through its own interface, then a wrapped scripting API, then the accessibility tree, then pixels, else the person drives | [05](05-engines-and-sandboxes.md) |
 | A nested headless compositor per engine for hidden displays | [05](05-engines-and-sandboxes.md) |
 | cage plus a web shell for milestone 1; our own compositor from milestone 2 | [06](06-shell-and-compositor.md) |
 | Trusted surfaces drawn by the compositor, never by the web shell | [06](06-shell-and-compositor.md), [09](09-vault-identity-physical-yes.md) |
@@ -66,6 +67,7 @@ Collected from all chapters. The ones near the top block the most work.
 10. **Windows on ARM** in a nested VM: possible and legal? ([05](05-engines-and-sandboxes.md))
 11. **Initiative**: how to help without nagging? ([01](01-principles-and-interaction-model.md))
 12. **Children**: how does a child profile work in practice? ([12](12-security-and-threat-model.md))
+13. **Vendor cooperation**: the experience needs rung 1 or 2 interfaces. Which apps have them, and what does Lumen do when terms forbid automation? ([05](05-engines-and-sandboxes.md))
 
 ## How to contribute to this chapter
 
