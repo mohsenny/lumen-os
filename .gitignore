@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local Python environments and caches used by tools/
+tools/.venv-tts/
+tools/.hf-cache/
+tools/.uv-python/
+tools/.uv-cache/
+.venv/
+__pycache__/
+
+# Model weights (download them, do not commit them)
+models/
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local secrets
+.env
+.env.*
+tools/assets-cand/
+
+# Private working notes, not part of the project
+CLAUDE.md
+notes/
