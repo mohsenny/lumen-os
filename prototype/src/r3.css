@@ -206,13 +206,13 @@
 .tc-t { display: flex; flex-direction: column; }
 .tc-t b { font-size: 14px; font-weight: 600; } .tc-t span { font-size: 12.5px; color: var(--ink2); }
 
-/* Demo control: one small knob in the corner */
-.dir2 { position: fixed; right: 12px; bottom: 12px; z-index: 60; transition: opacity 0.4s; }
-.dir2.hide { opacity: 0; pointer-events: none; }
-.dknob { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; opacity: 0.28; transition: opacity 0.3s; }
-.dknob i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
-.dknob:hover, .dir2.on .dknob { opacity: 0.9; }
-.dpanel { position: absolute; right: 0; bottom: 28px; width: 316px; padding: 10px; border-radius: 22px; background: linear-gradient(180deg, rgba(28, 31, 44, 0.6), rgba(14, 16, 24, 0.66)); animation: panelin 0.4s var(--spring) both; transform-origin: 100% 100%; }
+/* Demo app: panel above its icon in the Open strip */
+.demo-tile { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #6d7cff, #4a55d8); box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3); }
+.using .demo-app.on .demo-tile { box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.35); }
+.using .demo-app.gone { opacity: 0; pointer-events: none; }
+.using { z-index: 61; }
+.dpanel { position: fixed; left: 18px; bottom: 70px; z-index: 61; width: 316px; padding: 10px; border-radius: 22px; background: linear-gradient(180deg, rgba(28, 31, 44, 0.6), rgba(14, 16, 24, 0.66)); animation: panelin 0.4s var(--spring) both; transform-origin: 0 100%; }
+.dhead { padding: 2px 10px 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink3); }
 .dchaps { display: flex; flex-direction: column; gap: 1px; margin-bottom: 8px; }
 .dchaps button { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 11px; color: var(--ink2); font-size: 13.5px; }
 .dchaps button:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
@@ -221,7 +221,12 @@
 .drow { display: flex; align-items: center; gap: 2px; }
 .drow .seg { margin-right: auto; }
 .dbtn.big { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
-.dpanel .dtrack { width: auto; margin: 12px 6px 6px; }
+.dscrub { display: flex; align-items: center; height: 22px; margin: 8px 4px 0; }
+.dscrub button { flex: 1; min-width: 0; height: 22px; display: grid; place-items: center; }
+.dscrub i { width: 2px; height: 8px; border-radius: 1px; background: rgba(255, 255, 255, 0.22); transition: background 0.2s, height 0.2s; }
+.dscrub button.past i { background: rgba(var(--acc-rgb), 0.85); }
+.dscrub button.now i { height: 16px; width: 3px; background: #fff; }
+.dscrub button:hover i { background: rgba(255, 255, 255, 0.8); height: 14px; }
 
 /* Documents: first pages of invented scans and PDFs */
 .doc { position: relative; display: inline-block; flex: none; overflow: hidden; border-radius: 2px; background: #fbfaf7; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.2); vertical-align: middle; }
@@ -351,3 +356,38 @@
 .ch-msg { display: flex; gap: 12px; }
 .ch-msg b { font-size: 14px; }
 .ch-msg p { margin: 3px 0 0; font-size: 14px; color: var(--ink2); }
+
+/* Round 5: the person's own apps, Gmail style mail, terminal */
+.ai-brand { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.3); }
+.ai-brand svg { width: 62%; height: 62%; }
+.pr-apps { display: flex; gap: 5px; margin-right: -4px; animation: fadein 0.6s var(--ease) both; }
+.tm { width: 100%; height: 100%; padding: 36px 44px; background: #0b0d12; font: 400 22px/1.65 'SF Mono', ui-monospace, Menlo, monospace; color: #d7dbe6; overflow: hidden; }
+.tm-l { white-space: pre; }
+.tm-p { color: #6fd3b8; margin-right: 14px; }
+.tm-l.ok { color: #7fe3a6; }
+.tm-l.dim { color: #8b93a8; }
+.tm-cur { display: inline-block; width: 13px; height: 26px; vertical-align: text-bottom; background: #d7dbe6; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.gm { position: absolute; inset: 0; background: #fff; color: #202124; font-family: Roboto, 'Google Sans', Inter, system-ui, sans-serif; }
+.gm-top { height: 92px; display: flex; align-items: center; gap: 36px; padding: 0 36px; border-bottom: 1px solid #e8eaed; }
+.gm-logo { display: flex; align-items: center; gap: 12px; font-size: 28px; color: #5f6368; width: 190px; }
+.gm-logo b { font-weight: 400; }
+.gm-search { flex: 1; max-width: 560px; height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 20px; border-radius: 26px; background: #eaf1fb; color: #5f6368; font-size: 19px; }
+.gm-watch { margin-left: auto; font-size: 17px; color: #5f6368; }
+.gm-watch.w-look i { background: #1a73e8; }
+.gm-tabs { display: flex; height: 62px; padding: 0 20px; border-bottom: 1px solid #e8eaed; }
+.gm-tabs span { display: flex; align-items: center; gap: 12px; padding: 0 30px; font-size: 18px; color: #5f6368; border-bottom: 3px solid transparent; }
+.gm-tabs span.on { color: #d93025; border-bottom-color: #d93025; font-weight: 500; }
+.gm-tabs em { font-style: normal; font-size: 13px; color: #fff; background: #d93025; padding: 2px 9px; border-radius: 10px; }
+.gm-row { height: 78px; display: flex; align-items: center; gap: 18px; padding: 0 30px; border-bottom: 1px solid #f1f3f4; background: #f6f8fc; font-size: 19px; animation: fadeup 0.7s var(--d) var(--ease) both; }
+.gm-row.unread { background: #fff; }
+.gm-box, .gm-star { color: #c4c7c5; flex: none; }
+.gm-star.on { color: #f4b400; fill: #f4b400; }
+.gm-from { width: 210px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #444746; }
+.gm-row.unread .gm-from, .gm-row.unread .gm-msg b { font-weight: 700; color: #202124; }
+.gm-msg { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; }
+.gm-msg b { font-weight: 400; flex: none; color: #444746; }
+.gm-msg > span { color: #5f6368; overflow: hidden; text-overflow: ellipsis; }
+.gm-chip { font-style: normal; flex: none; font-size: 14px; font-weight: 500; padding: 3px 11px; border-radius: 7px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, white); }
+.gm-time { flex: none; width: 60px; text-align: right; font-size: 16px; color: #5f6368; }
+.gm-row.unread .gm-time { font-weight: 700; color: #202124; }

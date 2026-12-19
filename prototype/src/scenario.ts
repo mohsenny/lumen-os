@@ -110,7 +110,7 @@ const PUSH: Ask = {
 const APP = ['csv', 'list', 'route'];
 
 const WORK: Step[] = [
-  { id: 'w-rest', dur: 3000, patch: { ...fresh, time: '09:10', date: TUE, acts: [mailLive], shelf: [], using: ['chrome', 'chat'], music: 'play', wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run' } },
+  { id: 'w-rest', dur: 3000, patch: { ...fresh, time: '09:10', date: TUE, acts: [mailLive], shelf: [], using: ['chrome', 'teams'], music: 'play', wview: 'recap', wfix: 0, wbtn: false, wcards: [], wrange: 'none', wcode: 'closed', wyou: false, tests: 'run' } },
   { id: 'w-hear', dur: hearFor(Q_WORK), patch: { presence: 'listening', attention: USER, hear: Q_WORK } },
   { id: 'w-think', dur: 1700, patch: { presence: 'thinking', attention: 'yesterday and today', hear: null } },
   {
@@ -241,7 +241,7 @@ const SEQ: Record<ChapterId, Step[]> = {
   work: [...lock('09:10'), ...WORK, settle],
   game: [...lock('21:40'), ...GAME, settle],
   citizen: [...lock('11:15', WED), ...CITIZEN, settle],
-  all: [...lock('08:05'), ...MORNING, pause('m-end'), ...WORK, pause('w-end'), ...lock('21:40'), ...GAME, pause('g-end'), ...lock('11:15', WED), ...CITIZEN, settle],
+  all: [...lock('08:05'), ...MORNING, pause('m-end'), ...WORK, pause('w-end'), ...GAME, pause('g-end'), ...CITIZEN, settle],
 };
 
 const BASE: Scene = {
@@ -261,6 +261,8 @@ const SCENES = Object.fromEntries(
 // Where each chapter begins inside Play all, for the progress track.
 export const MARKS = ['m-rest', 'w-rest', 'g-rest', 'rest'].map((id) => SEQ.all.findIndex((s) => s.id === id));
 
+// Steps before the desktop appears: the sign-in, skipped once the person is already in.
+export const SIGNIN_STEPS = 3;
 export const stepsOf = (c: ChapterId) => SEQ[c];
 export const steps = () => SEQ[ui.get().chapter];
 export const stepAt = (i: number) => { const s = steps(); return s[Math.max(0, Math.min(s.length - 1, i))]; };

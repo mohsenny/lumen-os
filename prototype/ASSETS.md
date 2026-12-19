@@ -22,9 +22,18 @@ Photos in `public/assets/`, resized to at most 600 px (the video frame 1280 px).
 | album-weave.jpg | Close-up of a blue and white woven fabric texture with a diagonal pattern and soft focus. | Elena Zheng | CC0 | https://wordpress.org/photos/photo/39469de9a7/ |
 | album-dune.jpg | rolling sand dunes desert Glamis | unknown | CC0 | https://www.rawpixel.com/image/3285870/free-photo-image-desert-sky-nature |
 
+## Avatars
+
+`public/assets/avatars/alex.svg` and `sam.svg`: [DiceBear](https://www.dicebear.com) Notionists style by Zoish (https://heyzoish.gumroad.com/l/notionists), CC0 1.0. Seeds "Alex" and "Felix", generated once and saved as files.
+
 ## Icons
 
-- Brand marks (Spotify, Google Chrome, Blender, Gmail, Mattermost, GitLab, VSCodium, Godot, Google Calendar, Jitsi, Firefox): [Simple Icons](https://simpleicons.org), CC0 1.0. Generated into `src/brands.ts`. The brands remain trademarks of their owners.
+- Brand marks (Spotify, Google Chrome, Blender, Gmail, GitLab, Godot, Google Calendar, Jitsi, Firefox): [Simple Icons](https://simpleicons.org), CC0 1.0. Generated into `src/brands.ts`.
+- Microsoft Teams: Simple Icons no longer carries Microsoft brands and the vendor's guidelines do not cover redrawing the mark, so `teams` in `src/brands.ts` is our own simplified, single colour redraw (a chat block with a T, a person and shoulders). Not an official asset.
+- Visual Studio Code: `vscode` in `src/brands.ts` is a simplified single colour redraw of the public mark, not the official file.
+- Terminal: our own prompt glyph (chevron and underscore), no third party mark.
+- All brand marks are trademarks of their owners, used here only to identify the apps.
+- The user's chosen apps per job (mail, calendar, chat, code, browser, music) live in `src/defaults.ts`.
 - Interface icons: [Lucide](https://lucide.dev), ISC licence, via `lucide-react`, rendered as inline SVG.
 
 ## Code libraries added in round 3

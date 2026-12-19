@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
+import { Inbox, Search, Square, Star, Tag, Users } from 'lucide-react';
 import type { Scene } from '../scenario';
+import { BrandPath } from './icons';
 
 export const PEOPLE: Record<string, { name: string; tone: string }> = {
   JB: { name: 'Jonas Berg', tone: 'linear-gradient(140deg, #5b8cff, #3fc8c0)' },
@@ -66,52 +68,42 @@ export function DayView() {
   );
 }
 
-const MergeGlyph = () => (
-  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="4.5" cy="3.5" r="1.6" /><circle cx="4.5" cy="12.5" r="1.6" /><circle cx="11.5" cy="12.5" r="1.6" /><path d="M4.5 5.1v5.8M11.5 10.9V7.5a3 3 0 0 0-3-3H7" /></svg>
-);
 export const DiffBar = ({ add, del }: { add: number; del: number }) => {
   const g = Math.round((add / Math.max(add + del, 1)) * 5);
   return <span className="dbar">{[0, 1, 2, 3, 4].map((i) => <i key={i} className={i < g ? 'a' : add + del ? 'd' : ''} />)}</span>;
 };
 
+const GM_ROWS: { who: string; name: string; subj: string; snip: string; time: string; label?: [string, string]; unread?: boolean; star?: boolean }[] = [
+  { who: 'JB', name: 'Jonas Berg', subj: 'Review: recurring invoices (!45)', snip: 'Can you review my recurring invoices change? It touches the billing job.', time: '07:48', label: ['Review', '#d93025'], unread: true, star: true },
+  { who: 'ID', name: 'Ines Duarte', subj: 'Re: LED-142 export to CSV', snip: 'Yes to tax columns. Dates as ISO, please.', time: '08:01', label: ['Answer', '#188038'], unread: true },
+  { who: 'ML', name: 'Brightline Weekly', subj: 'Six small habits for calmer releases', snip: 'This week: feature flags, boring deploys and one honest retro.', time: '06:30', label: ['Newsletter', '#1a73e8'] },
+  { who: 'NH', name: 'Ledgerly CI', subj: 'Pipeline passed for !47', snip: 'All 48 checks passed on branch led-142-csv in 6 min 12 s.', time: '06:12', label: ['Notification', '#a142f4'] },
+  { who: 'MH', name: 'Harbour Coffee', subj: 'Your receipt from Harbour Coffee', snip: 'Thank you for your order. Total 7.40 EUR, paid by card.', time: 'Mon', label: ['Receipt', '#e37400'] },
+  { who: 'ML', name: 'Marta Lind', subj: '1:1 on Tuesday', snip: 'Moving it to 16:00 if that works. Bring the roadmap notes.', time: 'Mon' },
+];
+
 export function MailView({ stage }: { stage: Scene['mail'] }) {
   return (
-    <div className="mv dark">
-      <div className="mv-head">
-        <div>
-          <div className="cz-eyebrow">Mail</div>
-          <div className="mv-title">2 need you</div>
-        </div>
-        <div className={`mv-watch w-${stage}`}><i /><span>{stage === 'quiet' ? 'Watching' : stage === 'look' ? 'Reading' : 'Checked 08:05'}</span></div>
+    <div className="gm">
+      <div className="gm-top">
+        <span className="gm-logo"><BrandPath brand="gmail" size={34} /><b>Gmail</b></span>
+        <span className="gm-search"><Search size={20} /><span>Search mail</span></span>
+        <div className={`mv-watch gm-watch w-${stage}`}><i /><span>{stage === 'quiet' ? 'Watching' : stage === 'look' ? 'Reading' : 'Checked 08:05'}</span></div>
       </div>
-
-      <div className="ml-card" style={{ top: 150, '--d': '0.3s' } as CSSProperties}>
-        <Face who="JB" s={64} />
-        <div className="ml-mid">
-          <div className="ml-from"><b>Jonas Berg</b><span>07:48</span><em className="tag acc">Review</em></div>
-          <div className="ml-line">Can you review my recurring invoices change?</div>
-        </div>
-        <div className="ml-obj"><span className="mg"><MergeGlyph /></span><div><b>!45 Recurring invoices</b><span>+214 −38 <DiffBar add={214} del={38} /></span></div></div>
-      </div>
-
-      <div className="ml-card" style={{ top: 322, '--d': '0.55s' } as CSSProperties}>
-        <Face who="ID" s={64} />
-        <div className="ml-mid">
-          <div className="ml-from"><b>Ines Duarte</b><span>08:01</span><em className="tag green">Answer</em></div>
-          <div className="ml-line">Yes to tax columns. Dates as ISO, please.</div>
-        </div>
-        <div className="ml-obj"><span className="tk">LED</span><div><b>LED-142</b><span>Export invoices to CSV</span></div></div>
-      </div>
-
-      <div className="ml-rest" style={{ '--d': '0.85s' } as CSSProperties}>
-        <span className="env"><i /><i /><i /></span>
-        <b>+14</b>
-        <span className="lbl">can wait</span>
-        <span className="pills">
-          <span><i style={{ background: '#7aa2ff' }} />6 newsletters</span>
-          <span><i style={{ background: '#b99cff' }} />5 notifications</span>
-          <span><i style={{ background: '#6fd3b8' }} />3 receipts</span>
-        </span>
+      <div className="gm-tabs"><span className="on"><Inbox size={19} />Primary<em>2 new</em></span><span><Tag size={19} />Promotions</span><span><Users size={19} />Social</span></div>
+      <div className="gm-list">
+        {GM_ROWS.map((r, i) => (
+          <div key={r.subj} className={`gm-row ${r.unread ? 'unread' : ''}`} style={{ '--d': `${0.25 + i * 0.12}s` } as CSSProperties}>
+            <Square size={19} className="gm-box" />
+            <Star size={19} className={`gm-star ${r.star ? 'on' : ''}`} />
+            <span className="gm-from">{r.name}</span>
+            <span className="gm-msg">
+              {r.label && <em className="gm-chip" style={{ '--c': r.label[1] } as CSSProperties}>{r.label[0]}</em>}
+              <b>{r.subj}</b><span> - {r.snip}</span>
+            </span>
+            <span className="gm-time">{r.time}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

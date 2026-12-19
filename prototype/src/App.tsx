@@ -7,6 +7,7 @@ import { Wallpaper } from './ui/Wallpaper';
 import { Lock } from './ui/Lock';
 import { Desktop } from './ui/Desktop';
 import { Director } from './ui/Director';
+import { OpenStrip } from './ui/Edges';
 
 
 function useRunner() {
@@ -86,6 +87,7 @@ export function App() {
   const step = useUi((s) => s.step);
   const chap = useUi((s) => s.chapter);
   const scene = sceneAt(step, chap);
+  useEffect(() => { if (scene.screen === 'desktop') ui.set({ signedIn: true }); }, [scene.screen]);
   useRunner();
   useKeys();
   useIdleCursor();
@@ -94,6 +96,7 @@ export function App() {
       <Wallpaper locked={scene.screen === 'lock'} time={scene.time} />
       <Lock scene={scene} />
       {scene.screen === 'desktop' && <Desktop scene={scene} />}
+      <OpenStrip using={scene.screen === 'desktop' ? scene.using : []} />
       <Director />
     </>
   );

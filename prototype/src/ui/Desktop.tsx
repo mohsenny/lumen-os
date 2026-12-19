@@ -9,7 +9,7 @@ import { Previews } from './Previews';
 import { StatusCorner } from './Status';
 import { SystemView } from './SystemView';
 import { AppsSheet, FullApp } from './Apps';
-import { OpenStrip, Shelf, TimelyCard } from './Edges';
+import { Shelf, TimelyCard } from './Edges';
 
 export function Desktop({ scene }: { scene: Scene }) {
   const step = useUi((s) => s.step);
@@ -30,10 +30,9 @@ export function Desktop({ scene }: { scene: Scene }) {
       <StatusCorner scene={scene} />
       <TimelyCard id={scene.card} />
       {scene.shelf.length > 0 && <Shelf items={scene.shelf} />}
-      <OpenStrip using={scene.using} />
       <Previews scene={live} focus={focus} />
       <Captions hear={scene.hear} say={scene.say} step={step} />
-      <Presence state={scene.presence} attention={scene.attention} phrase={scene.phrase} />
+      <Presence state={scene.presence} attention={scene.attention} phrase={scene.phrase} acts={scene.acts} />
       {panel === 'system' && <SystemView scene={live} />}
       {panel === 'apps' && <AppsSheet />}
       {app && <div className="full-wrap" onClick={(e) => { e.stopPropagation(); ui.set({ app: null }); }}><FullApp id={app} scene={scene} /></div>}

@@ -11,7 +11,7 @@ type Load = { engines: (Brand | string)[]; cpu: number; mem: number; gpu: number
 const LOAD: Record<string, Load> = {
   mail: { engines: ['gmail', 'Lumen model'], cpu: 4, mem: 18, gpu: 0, req: 64, cost: 0.21, ram: '310 MB' },
   calendar: { engines: ['gcal'], cpu: 2, mem: 9, gpu: 0, req: 6, cost: 0.03, ram: '120 MB' },
-  ledgerly: { engines: ['codium', 'Node 22', 'Lumen model'], cpu: 38, mem: 46, gpu: 4, req: 212, cost: 1.84, ram: '2.1 GB' },
+  ledgerly: { engines: ['vscode', 'Node 22', 'Lumen model'], cpu: 38, mem: 46, gpu: 4, req: 212, cost: 1.84, ram: '2.1 GB' },
   tests: { engines: ['Vitest'], cpu: 52, mem: 22, gpu: 0, req: 9, cost: 0.06, ram: '640 MB' },
   ci: { engines: ['gitlab'], cpu: 3, mem: 6, gpu: 0, req: 4, cost: 0.02, ram: '80 MB' },
   render: { engines: ['blender', 'Cycles'], cpu: 24, mem: 38, gpu: 88, req: 3, cost: 0.02, ram: '3.4 GB' },
@@ -26,7 +26,7 @@ const NAME: Record<string, string> = {
   chars: 'Character models', blender: 'Nomad restyle', citizen: 'Citizenship', city: 'Registration certificate',
 };
 const FALLBACK: Load = { engines: ['Lumen model'], cpu: 5, mem: 10, gpu: 0, req: 10, cost: 0.05, ram: '200 MB' };
-const BRANDS = new Set(['gmail', 'gcal', 'codium', 'gitlab', 'blender', 'chrome', 'spotify', 'godot', 'chat', 'jitsi', 'firefox']);
+const BRANDS = new Set(['gmail', 'gcal', 'vscode', 'gitlab', 'blender', 'chrome', 'spotify', 'godot', 'teams', 'jitsi', 'firefox']);
 
 function useSeries(base: number, on: boolean, n = 40) {
   const [s, setS] = useState(() => Array.from({ length: n }, (_, i) => base * (0.75 + 0.25 * Math.sin(i * 0.7 + base))));

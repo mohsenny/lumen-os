@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AppKind } from '../scenario';
-import { CalendarDays, CodeXml, FlaskConical, Images, Mail as MailIcon } from 'lucide-react';
+import { FlaskConical, Images } from 'lucide-react';
 import { BRANDS, type Brand } from '../brands';
+import { DEFAULT_APPS, type Role } from '../defaults';
 
 export const Check = ({ s = 12 }: { s?: number }) => (
   <svg width={s} height={s} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5" /></svg>
@@ -32,19 +33,26 @@ export const BrandPath = ({ brand, fill, size = '100%' }: { brand: Brand; fill?:
 );
 
 const LUCIDE = { size: '68%', strokeWidth: 1.8, color: '#fff', absoluteStrokeWidth: false } as const;
-const GLYPH: Record<AppKind, ReactNode> = {
+const GLYPH: Partial<Record<AppKind, ReactNode>> = {
   cube: <BrandPath brand="blender" fill="#fff" size="66%" />,
   ci: <BrandPath brand="gitlab" fill="#fff" size="62%" />,
   photos: <Images {...LUCIDE} />,
-  mail: <MailIcon {...LUCIDE} />,
-  calendar: <CalendarDays {...LUCIDE} />,
-  code: <CodeXml {...LUCIDE} />,
   tests: <FlaskConical {...LUCIDE} />,
 };
 
-export const AppIcon = ({ icon, size = 26 }: { icon: AppKind; size?: number }) => (
-  <span className={`appicon ai-${icon}`} style={{ width: size, height: size }}>{GLYPH[icon]}</span>
+// Kinds that are a job the person has chosen an app for: they show that app.
+const ROLE: Partial<Record<AppKind, Role>> = { mail: 'mail', calendar: 'calendar', code: 'code' };
+
+// The app's own mark in its own colour, on white.
+export const AppMark = ({ brand, size = 22 }: { brand: Brand; size?: number }) => (
+  <span className="appicon ai-brand" style={{ width: size, height: size }}><BrandPath brand={brand} /></span>
 );
+
+export const AppIcon = ({ icon, size = 26 }: { icon: AppKind; size?: number }) => {
+  const role = ROLE[icon];
+  if (role) return <AppMark brand={DEFAULT_APPS[role]} size={size} />;
+  return <span className={`appicon ai-${icon}`} style={{ width: size, height: size }}>{GLYPH[icon]}</span>;
+};
 
 // An app tile: the brand mark in white on its own colour, lit from above.
 export const BrandTile = ({ brand, size = 40 }: { brand: Brand; size?: number }) => (

@@ -3,6 +3,7 @@ import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
 import type { Scene } from '../scenario';
 import { ui, useUi } from '../store';
 import { BRANDS, type Brand } from '../brands';
+import { DEFAULT_APPS as D } from '../defaults';
 import { BrandTile } from './icons';
 import { DayView, MailView } from './Morning';
 import { CiView, LedgerlyView } from './Work';
@@ -12,9 +13,9 @@ const Viewport = lazy(() => import('./Game').then((m) => ({ default: m.Viewport 
 
 // The installed engines. Lumen works through them; any of them can be opened in full.
 export const APPS: { id: Brand; name: string }[] = [
-  { id: 'chrome', name: 'Browser' }, { id: 'gmail', name: 'Mail' }, { id: 'gcal', name: 'Calendar' }, { id: 'chat', name: 'Team chat' },
-  { id: 'codium', name: 'Code' }, { id: 'gitlab', name: 'GitLab' }, { id: 'blender', name: 'Blender' }, { id: 'godot', name: 'Godot' },
-  { id: 'spotify', name: 'Spotify' }, { id: 'jitsi', name: 'Calls' }, { id: 'firefox', name: 'Firefox' },
+  { id: D.browser, name: 'Browser' }, { id: D.mail, name: 'Mail' }, { id: D.calendar, name: 'Calendar' }, { id: D.chat, name: 'Team chat' },
+  { id: D.code, name: 'Code' }, { id: 'terminal', name: 'Terminal' }, { id: 'gitlab', name: 'GitLab' }, { id: 'blender', name: 'Blender' },
+  { id: 'godot', name: 'Godot' }, { id: D.music, name: 'Spotify' }, { id: 'jitsi', name: 'Calls' }, { id: 'firefox', name: 'Firefox' },
 ];
 
 export function AppsSheet() {
@@ -107,17 +108,45 @@ function ChatApp() {
   );
 }
 
+const TERM: { p?: boolean; t: string; c?: string }[] = [
+  { p: true, t: 'lumen status' },
+  { t: 'Lumen 0.9.2  on-device model ready', c: 'ok' },
+  { t: 'mail      Gmail            watching, 2 need you' },
+  { t: 'calendar  Google Calendar  3 meetings today' },
+  { t: 'code      VS Code          ledgerly, branch led-142-csv', },
+  { t: 'sandbox   2 running, 0 outside the allowed list', c: 'ok' },
+  { p: true, t: 'git -C ~/ledgerly log --oneline -3' },
+  { t: 'a41c9e2 Format dates as ISO 8601 in the CSV export', c: 'dim' },
+  { t: '7be03d1 Add Export CSV button to the invoice list', c: 'dim' },
+  { t: '0c5fa88 Rate limit the invoice search', c: 'dim' },
+  { p: true, t: 'npm test -- --run' },
+  { t: 'Test Files  9 passed (9)', c: 'ok' },
+  { t: '     Tests  48 passed (48)', c: 'ok' },
+];
+
+function TerminalApp() {
+  return (
+    <div className="tm">
+      {TERM.map((l, i) => (
+        <div key={i} className={`tm-l ${l.c ?? ''}`}>{l.p && <span className="tm-p">alex@lumen ~ %</span>}<span>{l.t}</span></div>
+      ))}
+      <div className="tm-l"><span className="tm-p">alex@lumen ~ %</span><i className="tm-cur" /></div>
+    </div>
+  );
+}
+
 function body(id: string, scene: Scene): ReactNode {
   switch (id) {
     case 'chrome': case 'firefox': return <VideoSite />;
     case 'gmail': return <MailView stage="quiet" />;
     case 'gcal': return <DayView />;
-    case 'codium': return <LedgerlyView scene={{ ...scene, wview: 'app', wbtn: true }} />;
+    case 'vscode': return <LedgerlyView scene={{ ...scene, wview: 'app', wbtn: true }} />;
     case 'gitlab': return <CiView />;
     case 'blender': return <Suspense fallback={null}><Viewport shown final /></Suspense>;
     case 'godot': return <GameBuild />;
     case 'spotify': return <Player />;
-    case 'chat': return <ChatApp />;
+    case 'terminal': return <TerminalApp />;
+    case 'teams': return <ChatApp />;
     default: return <PhotosView />;
   }
 }

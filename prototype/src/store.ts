@@ -32,7 +32,8 @@ type Ui = {
   focus: string | null | undefined; // undefined: follow the script
   seen: string[];
   hold: boolean; // the person took over a step that would otherwise run by itself
-  controls: boolean; // the demo controls are open
+  controls: boolean; // the Demo panel is open
+  signedIn: boolean; // the person has passed the sign-in once
   panel: Panel; // a system surface opened from the status corner
   app: string | null; // an app opened in full
   musicOff: boolean; // the person paused the music themselves
@@ -43,7 +44,7 @@ type Ui = {
 // With sound on, the browser only allows speech after a gesture, so playback waits for the first key or click.
 const asked = new URLSearchParams(location.search).get('chapter');
 const firstChapter: ChapterId = asked === 'morning' || asked === 'work' || asked === 'game' || asked === 'citizen' ? asked : 'all';
-export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted, hidden: false, focus: undefined, seen: [], hold: false, controls: false, panel: null, app: null, musicOff: false, stopped: [], held: [] });
+export const ui = createStore<Ui>({ chapter: firstChapter, voice: null, step: 0, mode: 'guided', paused: !muted, hidden: false, focus: undefined, seen: [], hold: false, controls: false, signedIn: false, panel: null, app: null, musicOff: false, stopped: [], held: [] });
 
 export function useUi<U>(pick: (s: Ui) => U): U {
   return useSyncExternalStore(ui.subscribe, () => pick(ui.get()));

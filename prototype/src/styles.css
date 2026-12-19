@@ -59,10 +59,8 @@ body.idle, body.idle * { cursor: none !important; }
 .lk-user:hover { transform: translateY(-2px); }
 .lk-user.dim { opacity: 0.55; }
 .lk-name { font-size: 15px; font-weight: 500; color: var(--ink); }
-.av { display: grid; place-items: center; border-radius: 50%; width: 88px; height: 88px; font-size: 26px; font-weight: 500; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.95); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.4); }
-.av-alex { background: linear-gradient(140deg, #6c7cff 0%, #9a6cff 55%, #3fb5c9 120%); }
-.av-sam { background: linear-gradient(140deg, #e08a5f, #c4568c); }
-.av.big { width: 150px; height: 150px; font-size: 44px; }
+.av { display: block; object-fit: cover; background: #2a2d3c; border-radius: 50%; width: 88px; height: 88px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 40px rgba(0, 0, 0, 0.4); }
+.av.big { width: 150px; height: 150px; }
 .av.sm { width: 26px; height: 26px; font-size: 10px; box-shadow: none; }
 .lk-user .av { outline: 1px solid rgba(255, 255, 255, 0.16); outline-offset: 5px; }
 .lk-face { display: flex; flex-direction: column; align-items: center; gap: 22px; animation: fadeup 0.8s var(--ease) both; }
@@ -75,16 +73,15 @@ body.idle, body.idle * { cursor: none !important; }
 .ticks line { stroke: rgba(255, 255, 255, 0.16); stroke-width: 2.2; stroke-linecap: round; animation: tick 0.5s var(--ease) both; }
 @keyframes tick { to { stroke: var(--acc); } }
 .lk-face.ok .ticks line { animation: none; stroke: var(--green); transition: stroke 0.4s; }
-.face-ok { position: absolute; width: 64px; height: 64px; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.face-ok { position: absolute; left: 131px; top: 131px; width: 40px; height: 40px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px #0d0f17; stroke: #05140c; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); }
 .face-ok path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.lk-face.ok .face-ok { opacity: 1; transition: opacity 0.2s; }
+.lk-face.ok .face-ok { opacity: 1; transform: none; transition: opacity 0.2s, transform 0.5s var(--spring); }
 .lk-face.ok .face-ok path { animation: draw 0.5s 0.1s var(--ease) forwards; }
-.lk-face.ok .av.big { filter: brightness(0.75) saturate(0.8); transition: filter 0.4s; }
 .lk-face.ok .face { animation: pop 0.6s var(--spring); }
 @keyframes pop { 40% { transform: scale(1.04); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .lk-msg { font-size: 17px; font-weight: 500; }
-.lk-alt { font-size: 13px; color: var(--ink2); padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); transition: background 0.3s; }
+.lk-alt { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink2); border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); transition: background 0.3s; }
 .lk-alt:hover { background: rgba(255, 255, 255, 0.11); }
 @keyframes fadeup { from { opacity: 0; transform: translateY(14px); } }
 
