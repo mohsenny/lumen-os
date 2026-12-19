@@ -1,6 +1,6 @@
 # Lumen
 
-Lumen is an open design for an AI-first operating system, built on Linux. You talk to your computer and it does the work: the AI operates your apps directly, out of sight, and you see the effect as it happens. Today it is a clickable prototype and a detailed blueprint, and we are looking for people to build the real thing with us.
+Lumen is an open design for an AI-first operating system, built on Linux. You talk to your computer and it does the work: the AI operates your apps through their own interfaces, out of sight, and you see the effect as it happens. Today it is a clickable prototype and a detailed blueprint, and we are looking for people to build the real thing with us.
 
 <!-- DEMO: replace this comment with a demo video or GIF of the prototype, for example:
 ![Lumen prototype: the citizenship application scenario](docs/media/demo.gif)
@@ -9,17 +9,31 @@ Lumen is an open design for an AI-first operating system, built on Linux. You ta
 
 ## The core idea
 
-Today's AI assistants are drivers on top of operating systems built for hands and eyes. They read the screen and click like a fast person. Every app draws its full interface only for a machine to read it back, and the agent fights you for one mouse.
+AI that operates apps is not new. Assistants such as ChatGPT, Claude, Gemini and Copilot already work with apps through structured interfaces, above all the Model Context Protocol (MCP): with Blender's own MCP server, an assistant builds a scene through Blender's Python API without a single click. Where no such interface exists, computer use reads the screen and clicks, on Mac and Windows today. Windows, Android and Apple are starting to build pieces of this into their systems.
 
-Lumen goes the other way. The operating system is built so that the AI operates apps directly, through their engines, and **you see effects, not tools**: the photo changing, the form filling in, the model turning. Every activity has a live preview. Anything serious (paying, submitting, deleting) waits for your fingerprint or click. Everything else can be undone, system-wide. Touch the mouse and you are in control at once.
+What Lumen adds is making that layer the operating system's own job, and the main way the computer is used. Lumen treats app capability interfaces as a first-class system service, wrapped in system-level sandboxing, per-activity permissions, snapshots and Rewind across every app, previews extracted by the system, and one assistant that is always present. The interface is built around the effect of the work (the photo changing, the form filling in, the model turning), not around app windows and menus. Elsewhere these pieces exist one at a time, per product or in preview, on systems whose interface is still built for hands and eyes.
+
+Anything serious (paying, submitting, deleting) waits for your fingerprint or click. Every local change can be undone, system-wide. Touch the mouse and you are in control at once.
 
 What makes it different:
 
 - **The AI is part of the system**, not an app: one voice, one memory, aware of what you look at and what is running.
 - **Activities, not windows**: each goal has a preview and a visible state in the activity bar.
-- **Apps run without their interface**, driven through scripting interfaces where they exist, on hidden screens where they do not.
-- **Secrets the model never sees**: the Vault types passwords straight into the page.
-- **Rewind** for every change, in every app.
+- **Apps run without their interface**, reached through the best interface each one offers (see below).
+- **Secrets the model never sees**: the Vault types passwords straight into the page or the app.
+- **Rewind** for every local change, in every app. What has left the computer (a sent message, a payment) cannot be rewound, and Lumen says so.
+
+### How Lumen talks to an app
+
+Through the highest rung of a capability ladder that the app supports:
+
+1. **The app's own interface**: it ships an MCP server or a Lumen-native one. Best: fast and typed.
+2. **A wrapped scripting API**: Blender Python, LibreOffice UNO, Krita Python, GIMP Script-Fu, the Chrome DevTools Protocol, wrapped as an MCP server by Lumen or the community.
+3. **The accessibility tree**: AT-SPI on Linux. Works without an API, but fragile.
+4. **Pixels**: computer use on a hidden virtual display. Slowest and least reliable.
+5. **You drive**: the full app, when nothing else is possible or allowed (DRM, terms that forbid automation).
+
+The Lumen experience needs rung 1 or 2. Rungs 3 and 4 are fallbacks. That makes cooperation from app vendors a real risk, and the details are in [Engines and sandboxes](docs/blueprint/05-engines-and-sandboxes.md).
 
 The full picture is in the [proposal](docs/proposal.md) and the [blueprint](docs/blueprint/README.md).
 
