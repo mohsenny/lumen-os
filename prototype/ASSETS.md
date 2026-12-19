@@ -1,0 +1,32 @@
+# Assets
+
+Photos in `public/assets/`, resized to at most 600 px (the video frame 1280 px). All are CC0 or public domain (PDM), found through Openverse. No photo shows an identifiable person as the user. Documents, the CSV and the character renders are drawn in code and invented.
+
+| File | Title at source | Author | Licence | Source |
+|---|---|---|---|---|
+| beach-1.jpg | Tropical Beach | Joe deSousa | CC0 | https://stocksnap.io/photo/tropical-beach-9FM2TZZYP4 |
+| beach-2.jpg | Tropical Beach | Joe deSousa | CC0 | https://stocksnap.io/photo/tropical-beach-HWWGZ3RNXT |
+| beach-3.jpg | Tropical Beach | Matt Moloney | CC0 | https://stocksnap.io/photo/tropical-beach-4ASM8GQGNN |
+| beach-4.jpg | Tropical Beach | Joe deSousa | CC0 | https://stocksnap.io/photo/tropical-beach-I6WYGD7TNZ |
+| beach-5.jpg | Es Caló de's Moro (Mallorca, Spain) | Carlos ZGZ | CC0 | https://www.flickr.com/photos/31810462@N07/17247454065 |
+| beach-6.jpg | Beach Sea | Sergei Gussev | CC0 | https://stocksnap.io/photo/beach-sea-SXKEQEZFOJ |
+| ref-dunes.jpg | Free sand dunes, desert image | unknown | CC0 | https://www.rawpixel.com/image/5916961/image-public-domain-free-landscape |
+| ref-ripples.jpg | Free sand dunes, desert image | unknown | CC0 | https://www.rawpixel.com/image/5917279/photo-image-public-domain-free-landscape |
+| ref-cloth.jpg | Brentano - Chantal, Portfolio Collection Fall 2011 | Brentano fabrics | PDM | https://www.flickr.com/photos/42298505@N02/6024141627 |
+| ref-scarves.jpg | Brentano - Bravo, Cotillion, Maestro, Coloratura & Finale - Symphonic Collection 2013 | Brentano fabrics | PDM | https://www.flickr.com/photos/42298505@N02/8465574104 |
+| video-cooking.jpg | Making a big pot of vegetarian green bean soup, wooden paddle spoon, young woman in a brown shirt, pot, kitchen, Breitenbush Hot Springs, Breitenbush, Oregon, USA | Wonderlane | CC0 | https://www.flickr.com/photos/71401718@N00/6231888661 |
+| thumb-stew.jpg | 20160923-AMS-LSC-0166 | USDAgov | PDM | https://www.flickr.com/photos/41284017@N08/31337339631 |
+| thumb-bread.jpg | Bread Baking in Oven | unknown | CC0 | https://www.rawpixel.com/image/5970485/bread-baking-oven |
+| thumb-dunes.jpg | Free sand dunes, desert image | unknown | CC0 | https://www.rawpixel.com/image/5917297/image-public-domain-free-landscape |
+| thumb-lookout.jpg | Adirondack Mountains - Whiteface Mountain - Lake Placid - New York - | Onasill - Bill Badzo - 149 Million Views - Thank Y | PDM | https://www.flickr.com/photos/7156765@N05/51461034500 |
+| album-weave.jpg | Close-up of a blue and white woven fabric texture with a diagonal pattern and soft focus. | Elena Zheng | CC0 | https://wordpress.org/photos/photo/39469de9a7/ |
+| album-dune.jpg | rolling sand dunes desert Glamis | unknown | CC0 | https://www.rawpixel.com/image/3285870/free-photo-image-desert-sky-nature |
+
+## Icons
+
+- Brand marks (Spotify, Google Chrome, Blender, Gmail, Mattermost, GitLab, VSCodium, Godot, Google Calendar, Jitsi, Firefox): [Simple Icons](https://simpleicons.org), CC0 1.0. Generated into `src/brands.ts`. The brands remain trademarks of their owners.
+- Interface icons: [Lucide](https://lucide.dev), ISC licence, via `lucide-react`, rendered as inline SVG.
+
+## Code libraries added in round 3
+
+- three.js, MIT, for the Game chapter.
