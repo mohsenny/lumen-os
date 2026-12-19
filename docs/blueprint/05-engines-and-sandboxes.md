@@ -4,15 +4,23 @@ Status: **Draft**. This is the most important technical chapter and the hardest 
 
 ## The idea
 
-The apps you know keep doing the real work, but they run without their interface. We call an app in this role an **engine**. The AI drives the engine directly. The person sees the effect as a preview. Any engine can be shown in full on request ("show me Blender itself") as an escape hatch.
+The apps you know keep doing the real work, but they run without their interface. We call an app in this role an **engine**. The AI drives the engine through the best interface the engine offers. The person sees the effect as a preview. Any engine can be shown in full on request ("show me Blender itself") as an escape hatch.
 
-There are three kinds of engines:
+### The capability ladder
 
-| Kind | Example | How Lumen drives it | What you see |
-|---|---|---|---|
-| **1. Built for Lumen** | Notes, a simple photo editor, a booking engine | A direct interface listing every action the app can take | Its own preview surface, plus controls on demand |
-| **2. Scriptable apps** | Blender (Python), LibreOffice (UNO), GIMP and Krita (scripting), Chromium (DevTools protocol), darktable (Lua) | Through the app's own scripting interface | The app's output: render viewport, canvas, document page |
-| **3. Everything else** | Apps with no scripting interface | On a hidden display, operated the way computer-use agents do it today: accessibility tree first, pixels and synthetic input as a fallback | Only the part of the hidden display that matters, cropped |
+How does Lumen talk to an app? Through the highest rung of this ladder that the app supports. Lumen can mix rungs inside one app: for example Blender's Python API for edits, and Blender's viewport cropped from a hidden display for the live preview.
+
+| Rung | How Lumen talks to the app | Examples | Preview comes from | Reliability | Speed |
+|---|---|---|---|---|---|
+| **1. Native interface** | The app ships its own MCP server, or a Lumen-native capability interface | Blender's official MCP server (from Blender Lab), Google's Chrome DevTools MCP server, tools written for Lumen | The app itself: its own surface, a `render_preview` call, or its window cropped to bounds the app reports | High. Typed, and kept up by the vendor | Fast: one call per action |
+| **2. Wrapped scripting API** | The app has a scripting or plug-in API. Lumen or the community wraps it as an MCP server | Blender (Python), LibreOffice (UNO), Krita (Python), GIMP 3 (Python, Script-Fu), darktable (Lua), Chromium (Chrome DevTools Protocol), Firefox (WebDriver BiDi), apps with a D-Bus interface | The app's own render or export, or its window on a hidden display cropped to the canvas the adapter names | Good. The API reaches the engine, but adapters break when the API changes, and scripting often covers less than the interface | Fast to medium |
+| **3. Accessibility tree** | No API, but the app describes its widgets for assistive technology: AT-SPI2 on Linux, UI Automation in a Windows sandbox, accessibility services on Android | Most GTK and Qt apps; Windows apps in the sandbox | A crop of the hidden display, using the bounds of the canvas widget from the tree | Fragile. Coverage varies a lot between apps; labels change between versions and languages | Medium: each step needs a model call |
+| **4. Pixels** | Computer use on a hidden virtual display: a vision model reads that display and sends synthetic input to it, never to the person's own input | Apps with custom-drawn interfaces and poor accessibility | A crop chosen by a per-app profile or by a vision model | Lowest. Breaks on redesigns, pop-ups and timing | Slowest: seconds per action |
+| **5. The person drives** | None of the above is possible, acceptable or allowed | DRM-protected players, games with anti-cheat, apps whose terms forbid automation, anything the person prefers to do | The app itself, shown in full | As good as the app | The person's speed |
+
+Rungs 3 and 4 are fallbacks, not the plan. They are what today's computer-use agents rely on when nothing better exists, and they stay slow and fragile in Lumen too. The experience Lumen aims for (a sub-second "less", live previews, fine-grained Rewind) needs rung 1 or 2. That makes vendor cooperation a real risk. See [When the vendor says no](#when-the-vendor-says-no).
+
+MCP is not the only structured way into an app. Apple has App Intents, Android has AppFunctions, Windows has COM and UI Automation, Linux apps have D-Bus and their own scripting APIs, browsers have CDP and WebDriver BiDi. Lumen uses MCP at its own capability bridge because it is the interface vendors already build for ChatGPT, Claude, Gemini, Copilot and Windows, so asking a vendor for a Lumen adapter is rarely a special request. Adapters translate everything else into it.
 
 Apps from other systems run in a sandbox of the system they were made for:
 
@@ -21,62 +29,73 @@ Apps from other systems run in a sandbox of the system they were made for:
 - **Windows apps**: a Windows VM with a small Lumen bridge inside. You never see Windows.
 - **macOS apps**: not possible on a PC. See the licensing limit below.
 
-Why not rewrite everything as kind 1? Because the value of these apps is decades of work in their engines. Lumen's job is to remove the interface, not the engine.
+Why not rewrite everything for rung 1? Because the value of these apps is decades of work in their engines. Lumen's job is to remove the interface, not the engine.
 
 ## How it differs from today's operating systems
 
-- On today's systems an app is its window. There is no standard way to run a desktop app without its interface and still see its work.
-- Automation interfaces exist (AppleScript and the Accessibility API on macOS, UI Automation and COM on Windows, D-Bus and AT-SPI on Linux) but each is separate, partial, and built for scripts or assistive technology, not for an AI that must also show the effect.
-- Computer-use agents treat every app as kind 3: they read pixels and click. This is universal but slow and fragile.
-- Lumen prefers the most direct interface available (kind 1, then 2, then 3), gives all of them one shape (the capability bridge), and separates "where the app draws" from "what the person sees".
+- **Assistants already drive apps without clicking.** The Model Context Protocol (MCP) is the common standard. ChatGPT, Claude, Gemini, Microsoft Copilot and many developer tools support it, and since December 2025 it is governed by the Agentic AI Foundation under the Linux Foundation. Apps ship their own servers: Blender's developers publish an official one that works through Blender's Python API, and Canva and Adobe offer cloud connectors. Computer use is the fallback: OpenAI's guide says to prefer an app's plug-in or MCP server where one exists, and Claude tries connectors first, then the browser, then the screen.
+- **The operating systems are moving the same way.** Windows 11 has an on-device registry of MCP servers, built-in connectors for File Explorer and Settings, and an agent workspace where agents work under their own account on a separate desktop (preview, opt-in). Android has AppFunctions, an on-device interface modelled on MCP, plus a UI automation framework with a live view and takeover. Apple's App Intents let Siri act inside apps and, in the 27 releases, understand what is on screen. Assumption, as far as we could find: Siri does not speak MCP.
+- **None of them makes this the whole system.** The window, the menu and the pointer stay the main interface. A structured interface is optional for each app. Each path (MCP server, intents, computer use) has its own permissions, its own preview or none, and no shared undo. Computer use on the person's own desktop competes with the person: on Windows it takes over the pointer and keyboard; on a Mac it works in the background but needs Screen Recording and Accessibility access to the whole session.
+- **Lumen** makes the ladder the operating system's job: one bridge for every rung, one policy check, one audit log, one Rewind, one preview pipeline, and a sandbox around every engine that holds even when an adapter runs arbitrary code. That last point is not theoretical: the official Blender MCP server warns that it runs model-generated code with no guards and recommends a virtual machine.
 
 ## Implementation on Linux
 
 ### The capability bridge
 
-Every engine is exposed to the orchestrator through one interface. The Model Context Protocol (MCP) is a good fit as a starting point: it defines tools with JSON Schema inputs, resources, and notifications, over stdio or HTTP, and many tools already speak it. Each engine gets an **engine adapter** that is an MCP server.
+Every engine is exposed to the orchestrator through one interface. The Model Context Protocol (MCP) is a good fit as a starting point: it defines tools with JSON Schema inputs, resources, progress notifications and requests for input from the person (elicitation), over stdio or HTTP, and most AI products already speak it. An engine on rung 1 brings its own MCP server. For rungs 2 to 4, Lumen runs an **engine adapter** that is an MCP server.
 
 What Lumen needs beyond plain MCP, proposed as conventions on top of it:
 
 | Need | Proposal |
 |---|---|
-| Effect class per capability | `read`, `reversible_write`, `outward`, `irreversible`. MCP's tool annotations (such as `readOnlyHint` and `destructiveHint`) are hints from the server and cannot be trusted; Lumen keeps its own effect class per capability in a signed adapter manifest and enforces it at the bridge. |
+| Effect class per capability | `read`, `reversible_write`, `outward`, `irreversible`. MCP's tool annotations (such as `readOnlyHint` and `destructiveHint`) are hints from the server, and the MCP specification itself says to treat them as untrusted; Lumen keeps its own effect class per capability in a signed adapter manifest and enforces it at the bridge. |
 | Rewind hooks | `checkpoint()` before a write, `restore(id)`, or a declaration that the engine's state lives entirely in files that Rewind snapshots. |
-| Preview | Which surface or region is the preview, and a `render_preview(size)` call for engines that can produce an image directly. |
+| Preview | Which surface or region is the preview, and a `render_preview(size)` call for engines that can produce an image directly. MCP Apps (the first official MCP extension, January 2026) lets a tool return an interactive HTML view for a chat window. Lumen needs a live surface or pixels, so the preview stream stays outside MCP. |
 | Hit test | `hit_test(x, y)` returns the semantic object at a point, for gaze and pointer deixis. |
 | Controls on demand | Parameter metadata rich enough to render a control: range, step, unit, current value. |
 | Change description | `describe_changes(since)` for takeover hand-back. |
-| Progress | Notifications with a fraction done and a short label, for the activity bar. |
+| Progress | MCP already has progress notifications, and its Tasks extension covers long-running work. Lumen adds only a convention for a short label, for the activity bar. |
+| Requests | MCP elicitation lets a server ask the person for input. Lumen routes it to a request card drawn by the compositor, never by the engine. |
 
 The bridge itself is a broker in the orchestrator's trust domain. It holds the connection to each adapter, checks every call against the activity's grants and policy, writes the audit record, triggers the Rewind checkpoint, and only then forwards the call. Adapters never talk to each other directly.
 
-### Kind 1: built for Lumen
+### Rung 1: the app's own interface
 
-- Written against a small Lumen SDK that generates the MCP adapter from typed definitions.
-- Draws its preview as a normal Wayland surface that the compositor places on the Canvas.
-- Fastest path and best experience. Used for the simple core tools (notes, a basic photo editor, the booking engine of the demo).
+- An app that ships an MCP server is used as it is, behind the bridge. The bridge does not trust its self-description (see effect class above) and runs it inside the engine's sandbox.
+- **Blender** is the clearest example today. Blender Lab publishes an official MCP server (version 1.0 in April 2026, GPL, for Blender 5.1 and later): an add-on inside Blender plus a separate MCP server process, talking over a local TCP socket, that runs Python through the `bpy` API. A community server, MCP for Blender, covers older versions. Neither gives a live viewport by itself; the viewport still comes from a hidden display (rung 2 below).
+- **Chromium**: Google publishes the Chrome DevTools MCP server.
+- **Vendor cloud connectors** (Canva, Adobe) work on files in the vendor's cloud, not on an app running on this computer. Lumen treats them as web services under the same rules, not as engines.
+- **Tools written for Lumen** use a small Lumen SDK that generates the MCP server from typed definitions, and draw their preview as a normal Wayland surface that the compositor places on the Canvas. Used for the simple core tools (notes, a basic photo editor, the booking engine of the demo).
+- Fastest path and best experience.
 
-### Kind 2: scriptable apps, with concrete notes
+### Rung 2: scripting APIs, wrapped, with concrete notes
 
 Each of these is a separate spike. Statements marked "assumption" must be checked.
 
-- **Blender.** `blender --background --python script.py` runs without a window and exposes the full `bpy` API. Rendering in background mode works with Cycles on the CPU. Assumption: EEVEE in background mode needs a working GPU context (EGL on Linux in recent versions). The interactive viewport only exists with a window. Two designs: (a) background mode plus repeated quick renders for the preview, simple but not live; (b) Blender with its normal interface on a hidden display, driven through `bpy` from an add-on that runs a small socket server inside Blender, with the compositor cropping the 3D viewport region. Option (b) gives a live viewport and is the likely choice for milestone 3.
+- **Blender.** `blender --background --python script.py` runs without a window and exposes the full `bpy` API. Rendering in background mode works with Cycles on the CPU. Assumption: EEVEE in background mode needs a working GPU context (EGL on Linux in recent versions). The interactive viewport only exists with a window. Two designs: (a) background mode plus repeated quick renders for the preview, simple but not live; (b) Blender with its normal interface on a hidden display, driven through `bpy` from an add-on that runs a small socket server inside Blender (the pattern both Blender MCP servers already use), with the compositor cropping the 3D viewport region. Option (b) gives a live viewport and is the likely choice for milestone 3.
 - **LibreOffice.** `soffice --headless` with the UNO API (Python through `pyuno`) can open, edit and export documents. Page previews are exports to PNG or PDF, or the document window on a hidden display.
-- **GIMP 3.** Python 3 plug-ins through GObject Introspection, and a batch mode. Assumption: batch mode is fine for one-off edits but slow for interactive tweaks; a resident plug-in that listens on a socket is the better pattern.
-- **Krita.** Python scripting API. Assumption: scripting needs the main application running, so Krita would run on a hidden display.
+- **GIMP 3.** Python 3 plug-ins through GObject Introspection, Script-Fu, and a batch mode. Assumption: batch mode is fine for one-off edits but slow for interactive tweaks; a resident plug-in that listens on a socket is the better pattern.
+- **Krita.** Python scripting API inside the application. `kritarunner` runs scripts without a window, but it has no windows or actions, cannot run while the Krita interface is running, and is thinly documented. For interactive work Krita would run on a hidden display.
 - **darktable.** Lua scripting inside the application, and `darktable-cli` for headless export. Good for "apply this style to these six photos".
-- **Chromium.** The Chrome DevTools Protocol, usually through Playwright or Puppeteer. WebDriver BiDi is the newer cross-browser standard. See [chapter 07](07-web-agent.md).
+- **Chromium and Firefox.** The Chrome DevTools Protocol for Chromium, usually through Playwright or Puppeteer. WebDriver BiDi is the cross-browser standard and the only remote protocol Firefox still supports. See [chapter 07](07-web-agent.md).
 
-Common pattern: a small adapter process that speaks MCP outward and the app's native scripting inward, often through a plug-in loaded inside the app.
+Common pattern: a small adapter process that speaks MCP outward and the app's native scripting inward, often through a plug-in loaded inside the app. Community MCP servers already exist for several of these apps. Assumption: their quality and maintenance vary; review each before adopting it.
 
-### Kind 3: everything else
+### Rung 3: the accessibility tree
 
-Order of preference:
+- GTK and Qt apps expose AT-SPI2 over D-Bus: a tree of widgets with roles, names, states and actions. An adapter can turn that into capabilities ("press the button named Export").
+- Act through accessible actions (press, set a value, move focus), not by clicking at coordinates. On Wayland, AT-SPI has no global screen coordinates and cannot synthesise pointer input. GNOME's Newton project, a Wayland-native successor, works with coordinates relative to each surface and is still experimental. Because each engine has its own nested compositor, Lumen can map surface coordinates itself.
+- Fragile. Custom-drawn canvases and many Electron apps expose little, and labels change between versions and languages. Assumption: coverage varies a lot between apps; to be measured.
 
-1. **Accessibility tree.** GTK and Qt apps expose AT-SPI2 over D-Bus: a tree of widgets with roles, names, states and actions. An adapter can turn that into capabilities ("press the button named Export"). Much more robust than pixels where it is complete. Assumption: coverage varies a lot between apps.
-2. **Pixels and synthetic input.** A vision model reads the hidden display and plans clicks and key presses. Slowest and most fragile; the universal fallback.
+### Rung 4: pixels
 
-Synthetic input goes only to the hidden display of that engine, never to the person's real input stream. Options: the virtual pointer and virtual keyboard Wayland protocols in a nested compositor we control, or libei (the newer freedesktop library for emulated input).
+- A vision model reads the hidden display and plans clicks and key presses. The universal fallback, and the slowest and least reliable rung: every step needs a model call and a fresh look at the screen.
+- Current products are getting faster (OpenAI's Skydive, launched December 2026, streams the desktop to the model as live video and reports tasks about five times faster than its earlier computer use) but a model still looks at the screen before each step. Assumption: that stays well above the sub-second response a word like "less" needs.
+- Synthetic input goes only to the hidden display of that engine, never to the person's real input stream. Options: the virtual pointer and virtual keyboard Wayland protocols in a nested compositor we control, or libei (the newer freedesktop library for emulated input).
+
+### Rung 5: the person drives
+
+- The app is shown in full, inside its sandbox. Lumen takes no action inside it. The sandbox, the file snapshots and the Presence (which can explain and point) still work.
 
 ### Hidden displays
 
@@ -96,7 +115,7 @@ Buffers move as DMA-BUF where possible, so the main compositor can show the prev
 
 The preview is the part of the app that shows the work: Blender's 3D viewport, the photo canvas, the document page. Ways to find that region:
 
-1. The engine adapter says so (kind 1 and most kind 2).
+1. The engine or its adapter says so (rung 1 and most of rung 2).
 2. The accessibility tree gives the bounds of the canvas widget.
 3. A per-app crop profile, maintained in the repository (for example "Krita: the canvas widget").
 4. A vision model finds the content region, as a last resort.
@@ -135,6 +154,13 @@ Flatpak is worth a closer look as the packaging format for engines: it already s
 
 Apple's macOS licence allows macOS virtual machines only on Apple-branded hardware. A Lumen PC cannot legally run Mac apps in a sandbox. Mac-only apps (Final Cut Pro, Logic Pro) are out of reach on a PC. Not a technical limit; a licensing one. On a Mac host, an open question is whether a bridge running on the host macOS (outside the Lumen VM) could drive Mac apps through the macOS Accessibility API. That would be a bridge, not a sandbox.
 
+### When the vendor says no
+
+- **Terms of use.** An app's licence or a website's terms can forbid automated use. Open-source apps on rungs 1 and 2 have no such problem. For proprietary apps and websites it is a real risk, and the law is unsettled: Amazon sued Perplexity in November 2025 over its Comet browser agent shopping for users; an injunction granted in March 2026 was vacated by the US Ninth Circuit in August 2026, and the case continues. Proposal: Lumen never disguises an agent as a person, drops to rung 5 when a vendor explicitly refuses automation, and records in the audit log which rung each action used.
+- **DRM.** Lumen never works around copy protection. Protected video usually shows as black in screen capture or refuses to play in a virtual machine (assumption: depends on the DRM level and platform). Such apps run on rung 5.
+- **Anti-cheat.** Games with anti-cheat usually refuse to run in a virtual machine or with synthetic input. Rung 5.
+- **No cooperation at all.** Lumen still works, slowly, on rungs 3 and 4, and the person can always drive. The honest consequence: Lumen's best experience is limited to apps with a rung 1 or 2 interface. For the demo that means the open-source apps in decision D11. For commercial apps it depends on vendors shipping MCP servers, which many now do for ChatGPT and Claude anyway.
+
 ## Open questions
 
 - Is MCP the right base, or do we need our own protocol with MCP as a compatibility layer? Main concerns: latency of JSON over stdio for high-rate calls (slider drags), and streaming previews (which should not go through MCP at all).
@@ -142,6 +168,8 @@ Apple's macOS licence allows macOS virtual machines only on Apple-branded hardwa
 - How do we keep per-app crop profiles from rotting as apps update?
 - Who writes and signs adapter manifests? Can third parties publish adapters?
 - How much of the Windows story works on ARM at all?
+- Which rung is each of the twenty most used Linux desktop apps on today?
+- What exactly does Lumen do when an app's terms forbid automation but the person asks for it?
 
 ## How to contribute to this chapter
 
@@ -149,4 +177,5 @@ Apple's macOS licence allows macOS virtual machines only on Apple-branded hardwa
 - **Spike**: an MCP adapter for LibreOffice or darktable with ten capabilities and effect classes.
 - **Spike**: a nested headless compositor that exports its buffers to a parent compositor.
 - **Research**: AT-SPI2 coverage of five common GTK and Qt apps. How much of each app can be driven without pixels?
+- **Research**: a table of common Linux desktop apps and the highest rung each supports today, with links to any MCP server.
 - **RFC**: the Lumen conventions on top of MCP (effect class, rewind hooks, preview, hit test).
