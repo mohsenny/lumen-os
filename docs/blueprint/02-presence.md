@@ -84,7 +84,7 @@ Components and trade-offs:
 
 - **Audio server**: PipeWire, the standard on current Linux desktops. WirePlumber is its session manager and knows which device is active.
 - **Headphone detection**: wired headphones show up as a port change (jack detection) through PipeWire or ALSA. Bluetooth headsets show up as a new device and profile. Detecting whether headphones are *worn* (not just connected) needs an in-ear sensor that the operating system can read; for most Bluetooth headsets that information is not available to Linux. Assumption: we treat "connected and selected as output" as "on", and accept the edge case.
-- **Echo cancellation**: PipeWire ships an echo-cancel module based on the WebRTC audio processing library. Needed only for speakers mode.
+- **Echo cancellation**: PipeWire ships an [echo-cancel module](https://docs.pipewire.org/page_module_echo_cancel.html) based on the WebRTC audio processing library. Needed only for speakers mode.
 - **Voice activity detection**: Silero VAD (small neural model, runs on CPU in a few milliseconds per frame) or the older WebRTC VAD (very cheap, less accurate).
 - **Wake word** (for the "say its name" option): openWakeWord is open source and trainable on custom words. Porcupine (Picovoice) is accurate but proprietary.
 - **Speaker recognition**: speaker embeddings such as ECAPA-TDNN (available through SpeechBrain) or the models in WeSpeaker. Enrol each person with a short sample, compare embeddings per utterance with a threshold. pyannote handles diarization (who spoke when) when several people talk. Speaker recognition identifies; it never authorises ([chapter 09](09-vault-identity-physical-yes.md)).

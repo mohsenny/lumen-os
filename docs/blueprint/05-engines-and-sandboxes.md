@@ -127,7 +127,7 @@ Every engine runs in its own sandbox with only the files and network its activit
 
 | Technology | Isolation | Cost | Use for |
 |---|---|---|---|
-| bubblewrap (used by Flatpak) | Namespaces, seccomp | Very low | Most Linux engines |
+| [bubblewrap](https://github.com/containers/bubblewrap) (used by Flatpak) | Namespaces, seccomp | Very low | Most Linux engines |
 | Podman or systemd-nspawn containers | Namespaces, cgroups, own filesystem | Low | Engines with complex dependencies |
 | Landlock | Kernel file access rules a process applies to itself | Very low | Defence in depth inside adapters |
 | microVMs (Firecracker, Cloud Hypervisor, crosvm, libkrun) | Separate kernel | Higher; GPU access is hard | Untrusted engines, the web agent's browser if we want strong isolation |
@@ -135,7 +135,7 @@ Every engine runs in its own sandbox with only the files and network its activit
 
 Files reach the sandbox through Memory ([chapter 08](08-memory-and-rewind.md)): bind mounts of exactly the objects the activity was granted, so Rewind covers them. Network access is per sandbox through its own network namespace and a filtering proxy, so "edit the photos" has no network at all.
 
-Flatpak is worth a closer look as the packaging format for engines: it already ships Blender, GIMP, Krita, darktable and LibreOffice, with bubblewrap sandboxing and portals. Trade-off: Flatpak's permission model is designed for apps with a person in front of them, and portal dialogs would need to be replaced by Lumen requests.
+Flatpak is worth a closer look as the packaging format for engines: [Flathub](https://flathub.org/) already ships Blender, GIMP, Krita, darktable and LibreOffice, with bubblewrap sandboxing and portals. Trade-off: Flatpak's permission model is designed for apps with a person in front of them, and portal dialogs would need to be replaced by Lumen requests.
 
 ### Android apps
 

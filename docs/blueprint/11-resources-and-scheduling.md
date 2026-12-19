@@ -50,7 +50,7 @@ A first set, owned by a resource manager inside the orchestrator or a separate s
 
 Linux pieces worth knowing:
 
-- **systemd-oomd** acts on PSI to kill cgroups before the kernel's own out-of-memory killer. Lumen should configure it so that it never kills the focused activity or system services.
+- **[systemd-oomd](https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html)** acts on PSI to kill cgroups before the kernel's own out-of-memory killer. Lumen should configure it so that it never kills the focused activity or system services.
 - **sched_ext**, merged into the mainline kernel in 6.12, allows CPU schedulers written as BPF programs. A Lumen-aware scheduler that knows the focused activity is a possible later experiment; weights are enough to start.
 - **CRIU** (checkpoint and restore in userspace) can save a process tree to disk and restore it. Assumption: it is fragile with GPU state and many desktop apps, so treat it as a research option, not a foundation.
 

@@ -35,7 +35,7 @@ The prototype in `prototype/` shows a first version of most of these. Where the 
 
 | Option | Language | What it is | Trade-off for Lumen |
 |---|---|---|---|
-| **wlroots** | C | A modular library for building Wayland compositors; used by Sway and many others | Mature, widely used, many protocols implemented. C means manual memory safety. |
+| **[wlroots](https://gitlab.freedesktop.org/wlroots/wlroots)** | C | A modular library for building Wayland compositors; used by [Sway](https://github.com/swaywm/sway) and many others | Mature, widely used, many protocols implemented. C means manual memory safety. |
 | **Smithay** | Rust | A library of building blocks for Wayland compositors; [used by COSMIC and niri](https://github.com/Smithay/smithay) | Memory safety, active community. More assembly required than wlroots. |
 | **Mir** | C++ | Canonical's compositor library; also used for kiosk products | Stable, kiosk-friendly. Smaller community for custom shells (assumption). |
 | **Weston** | C | The reference compositor, with a kiosk shell | Good for experiments, less suited as a long-term base for a custom shell (assumption). |

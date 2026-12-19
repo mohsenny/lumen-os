@@ -77,7 +77,7 @@ Components and trade-offs:
 - A btrfs **snapshot** of a subvolume is instant and copy-on-write: it costs almost nothing until data changes.
 - **Per-activity subvolumes** keep snapshots small and let one activity be rewound without touching others.
 - **Reflink copies** (`cp --reflink`) clone single files without copying data, for snapshots finer than a subvolume.
-- Snapper (from openSUSE) automates snapshot creation and cleanup and is a useful reference.
+- [Snapper](http://snapper.io/) (from openSUSE) automates snapshot creation and cleanup and is a useful reference.
 - Retention: keep every snapshot for the current day, then thin out (hourly, daily). Disk use is bounded by a quota and shown in the System view.
 - Alternatives: ZFS has excellent snapshots but is not in the mainline kernel because of licence incompatibility; it is a viable choice only as an out-of-tree module. bcachefs has snapshot support but was [removed from the mainline kernel](https://lwn.net/Articles/1040120/) in Linux 6.18 and now ships as an out-of-tree DKMS module, so it is not a base to build on. LVM thin snapshots work on any file system but are block-level and coarser.
 - Consistency: SQLite databases inside a snapshot need a checkpoint first (or the SQLite backup API) so the snapshot is not taken mid-write.
