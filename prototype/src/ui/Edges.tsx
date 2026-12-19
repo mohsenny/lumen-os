@@ -83,14 +83,17 @@ export function TimelyCard({ id }: { id: string | null }) {
 export function OpenStrip({ using }: { using: string[] }) {
   const open = useUi((s) => s.controls);
   const hidden = useUi((s) => s.hidden);
+  const [hint, setHint] = useState(() => { try { return !localStorage.getItem('lumen-demo-hint'); } catch { return false; } });
+  const seeHint = () => { setHint(false); try { localStorage.setItem('lumen-demo-hint', '1'); } catch { /* storage unavailable */ } };
   if (recording && !using.length) return null;
   return (
     <div className="lq using" onClick={(e) => e.stopPropagation()}>
       {using.map((id) => (
         <button key={id} onClick={() => ui.set({ app: id })} aria-label={id}><BrandTile brand={id as Brand} size={26} /></button>
       ))}
-      {!recording && <button className={`demo-app ${open ? 'on' : ''} ${hidden ? 'gone' : ''}`} onClick={() => ui.set({ controls: !open })} aria-label="Demo" aria-expanded={open}>
+      {!recording && <button className={`demo-app ${open ? 'on' : ''} ${hidden ? 'gone' : ''} ${hint && !open ? 'hint' : ''}`} onClick={() => { ui.set({ controls: !open }); seeHint(); }} aria-label="Demo controls" aria-expanded={open}>
         <span className="demo-tile"><CirclePlay size={17} strokeWidth={1.8} /></span>
+        {!open && <span className="demo-tip" role="tooltip">{hint ? 'Start the demo here' : 'Demo controls'}</span>}
       </button>}
     </div>
   );
