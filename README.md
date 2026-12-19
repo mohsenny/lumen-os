@@ -1,4 +1,4 @@
-# Lumen
+# Lumen OS
 
 **An open design for an AI-first operating system, built on Linux.**
 
@@ -6,9 +6,18 @@
 [![Docs licence: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 [![Status: concept and prototype](https://img.shields.io/badge/status-concept%20and%20prototype-orange.svg)](#what-exists-today)
 
-[![Watch the Lumen demo: a day with an AI-first operating system (4 min 41 s)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/poster.jpg)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/lumen-demo.mp4)
+[![Watch the Lumen demo: a day with an AI-first operating system (4 min 41 s)](docs/media/poster.jpg)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/lumen-demo.mp4)
 
 [Watch the demo video (4 min 41 s)](https://github.com/mohsenny/lumen-os/releases/download/v0.1.0/lumen-demo.mp4) · [Try it in your browser](https://mohsenny.github.io/lumen-os/)
+
+| | |
+|---|---|
+| ![Morning: three meetings on a timeline and the two emails that matter, spoken by Lumen](docs/media/screens/01-morning.jpg) | ![Lumen proposes an order for the work session; the person changes it by voice](docs/media/screens/02-plan.jpg) |
+| **Morning.** "Any emails or appointments today?" Three meetings on a timeline, the two emails that matter, the rest counted. | **Lumen proposes, you decide.** A plan for the work session, reordered by voice: "export before the reply, review prep later". |
+| ![The running app gets an Export CSV button while the Plan tracks progress and a fingerprint confirms the push](docs/media/screens/03-work.jpg) | ![A Blender-style viewport in wireframe: a cloak and scarf drawn onto the character](docs/media/screens/04-blender-wireframe.jpg) |
+| **Effects, not tools.** The app changes live, the Plan updates itself, and pushing the branch needs a fingerprint. | **An app without its interface.** Blender runs hidden; the cloak and scarf appear as wireframe first. |
+| ![The same character rendered with sand colours and soft shadows](docs/media/screens/05-blender-rendered.jpg) | ![A government portal filled in by Lumen, documents uploaded, one requested from the city](docs/media/screens/06-citizenship.jpg) |
+| **Rendered.** Clay, then materials, then a progressive render, the way Blender shows it. | **The web, done for you.** Lumen signs in with the Vault, uploads the documents and requests the missing one. |
 
 ## What is Lumen
 

@@ -24,7 +24,10 @@ export function Lock({ scene }: { scene: Scene }) {
 
       <div className="lk-users">
         {!alt && (
-          <div className={`lk-face ${scene.lock === 'ok' ? 'ok' : ''}`} onClick={() => { if (scene.lock === 'pick') next(); }}>
+          <div className={`lk-face ${scene.lock === 'ok' ? 'ok' : ''}`} onClick={() => {
+            if (scene.lock === 'ok') return;
+            if (scene.lock === 'pick') { next(); setTimeout(toWelcome, 1600); } else toWelcome();
+          }}>
             <div className="face">
               <svg className="ticks" viewBox="0 0 200 200">
                 {TICKS.map((i) => {
